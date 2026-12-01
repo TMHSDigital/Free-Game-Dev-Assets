@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-24",
+  "generated": "2026-12-01",
   "thumbs": {
     "3dmodelscc0-city": {
       "source": "https://3dmodelscc0.itch.io/city-environment-pack",
@@ -89,6 +89,15 @@
       "hash": "c7e12320d828b3a3",
       "width": 392,
       "height": 236,
+      "license": "CC0"
+    },
+    "avramania-free-collection": {
+      "source": "https://avramania.itch.io/free-collection",
+      "image": "https://img.itch.zone/aW1nLzMxNDA2NTE5LmpwZw==/original/UIZaHS.jpg",
+      "fetched": "2026-12-01",
+      "hash": "1ae44d365c34a42c",
+      "width": 640,
+      "height": 360,
       "license": "CC0"
     },
     "barnabe-wild-lowpoly-rigged": {
@@ -225,6 +234,15 @@
       "width": 640,
       "height": 336,
       "license": "CC-BY-4.0"
+    },
+    "freedoom": {
+      "source": "https://freedoom.github.io",
+      "image": "https://freedoom.github.io/mugshot.png",
+      "fetched": "2026-12-01",
+      "hash": "0120ee55633e99c4",
+      "width": 576,
+      "height": 696,
+      "license": "BSD-3-Clause"
     },
     "gameart2d-freebies": {
       "source": "https://www.gameart2d.com/freebies.html",
