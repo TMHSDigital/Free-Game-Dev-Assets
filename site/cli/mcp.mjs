@@ -9,7 +9,7 @@
  *   { "command": "npx", "args": ["-y", "github:TMHSDigital/Free-Game-Dev-Assets", "mcp"] }
  */
 import readline from "node:readline";
-import { checkLicense, getAsset, listStacks, searchAssets } from "../lib/catalog-query.mjs";
+import { checkLicense, getAsset, InvalidEngineError, listStacks, searchAssets } from "../lib/catalog-query.mjs";
 import { loadData } from "./data.mjs";
 import { readArgs, runsAsMain } from "../lib/cli.mjs";
 
@@ -25,7 +25,7 @@ export const TOOLS = [
         license: { type: "string", description: "A licence value (CC0, CC-BY-4.0, MIT...), SPDX id, or licence family" },
         commercial: { type: "boolean", description: "Only sources usable in a commercial game (including per-file ones)" },
         no_attribution: { type: "boolean", description: "Only sources that need no credit line" },
-        engine: { type: "string", description: "godot, unity or unreal: hide sources made only for other engines" },
+        engine: { type: "string", enum: ["godot", "unity", "unreal"], description: "Hide sources made only for other engines" },
         format: { type: "string", description: "A file format, e.g. glb, png, ttf" },
         limit: { type: "integer", minimum: 1, maximum: 100 },
       },
@@ -41,7 +41,7 @@ export const TOOLS = [
     description: "Whether a catalog entry fits a use: commercial or not, and the engine it ships in. Returns problems to resolve and what it owes.",
     inputSchema: {
       type: "object",
-      properties: { id: { type: "string" }, commercial: { type: "boolean", default: true }, engine: { type: "string" } },
+      properties: { id: { type: "string" }, commercial: { type: "boolean", default: true }, engine: { type: "string", enum: ["godot", "unity", "unreal"] } },
       required: ["id"],
     },
   },
@@ -54,13 +54,21 @@ export function callTool(data, name, args = {}) {
   if (name === "search_assets") {
     // The schema documents 1 to 100; a client that ignores it is clamped.
     const limit = Number.isFinite(args.limit) ? Math.min(100, Math.max(1, Math.floor(args.limit))) : undefined;
-    return text(searchAssets(data, { q: args.query || "", category: args.category, license: args.license, commercial: args.commercial, noAttribution: args.no_attribution, engine: args.engine, format: args.format, limit }));
+    try {
+      return text(searchAssets(data, { q: args.query || "", category: args.category, license: args.license, commercial: args.commercial, noAttribution: args.no_attribution, engine: args.engine, format: args.format, limit }));
+    } catch (err) {
+      if (!(err instanceof InvalidEngineError)) throw err;
+      return { content: [{ type: "text", text: err.message }], isError: true };
+    }
   }
   if (name === "get_asset") {
     const a = getAsset(data, args.id);
     return a ? text(a) : { content: [{ type: "text", text: `No entry "${args.id}".` }], isError: true };
   }
-  if (name === "check_license") return text(checkLicense(data, args.id, { commercial: args.commercial !== false, engine: args.engine }));
+  if (name === "check_license") {
+    const result = checkLicense(data, args.id, { commercial: args.commercial !== false, engine: args.engine });
+    return result.error === "invalid_engine" ? { ...text(result), isError: true } : text(result);
+  }
   if (name === "list_stacks") return text(listStacks(data));
   return { content: [{ type: "text", text: `Unknown tool ${name}` }], isError: true };
 }

@@ -69,6 +69,7 @@ export async function main(argv = process.argv.slice(2), out = (s) => process.st
   }
   if (cmd === "check") {
     const r = checkLicense(data, rest[0], { commercial: !o["non-commercial"], engine: o.engine });
+    if (r.error === "invalid_engine") throw new Error(r.problems[0]);
     print(r, `${r.ok ? "OK" : "CHECK"}: ${rest[0]}${r.problems.length ? `\n  - ${r.problems.join("\n  - ")}` : ""}${r.owes.length ? `\n  owes: ${r.owes.join("; ")}` : ""}`);
     return r.ok ? 0 : 1;
   }
