@@ -8,7 +8,7 @@ Unreal's free content changed a lot after the Unreal Marketplace became Fab in O
 
 - `engine_lock: unreal` marks a licence that only permits use in Unreal Engine-based products. Epic writes this on a Fab listing as "UE-Only Content - Licensed for Use Only with Unreal Engine-based Products". The site shows a **UE only** badge. An entry without it may still be *made for* Unreal; it just carries no engine restriction that we could read.
 - `ue_versions` is the engine range the source itself states (a Fab listing's "Unreal Engine versions" field, a README, a `.uplugin` or release names). Each entry's Notes say where it came from. It is not a range we tested.
-- Unreal plugins are filed in `tools/` with the `unreal` subcategory and the `unreal-plugin` format. Unreal projects and content packs use the `Unreal` format. The site's Format filter has an **Unreal Engine** group covering both.
+- Unreal plugins are filed in `tools/` with the `unreal` subcategory and `delivery: [unreal-plugin]`. Unreal projects and content packs use `delivery: [unreal-project]`. The site's Engine and Delivery filters cover both.
 
 ## The copyleft trap
 
