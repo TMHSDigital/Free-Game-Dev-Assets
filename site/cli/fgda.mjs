@@ -15,17 +15,19 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { checkLicense, getAsset, listStacks, searchAssets } from "../lib/catalog-query.mjs";
 import { loadData } from "./data.mjs";
+import { main as runMcp } from "./mcp.mjs";
 
 const USAGE = `usage: fgda search [words] [--license L] [--category C] [--commercial] [--no-attribution] [--engine E] [--format F] [--limit N]
        fgda get <id>
        fgda check <id> [--engine E] [--non-commercial]
        fgda stacks
+       fgda mcp [--data <file|https URL>]
 options: --data <file|https URL>  --json`;
 
 const line = (a) =>
   `${a.id}  ${a.name}\n  ${a.license}${a.commercial === true ? ", commercial OK" : a.commercial === "varies" ? ", per-file" : a.commercial === false ? ", NOT commercial" : ", commercial ?"}${a.attribution_required === true ? ", credit required" : a.attribution_required === false ? ", no credit" : ""}${a.engine_lock ? `, ${a.engine_lock} only` : ""}; ${a.status}; read ${a.verified || "never"}\n  ${a.page}`;
 
-export async function main(argv = process.argv.slice(2), out = (s) => process.stdout.write(`${s}\n`)) {
+export async function main(argv = process.argv.slice(2), out = (s) => process.stdout.write(`${s}\n`), runMcpServer = runMcp) {
   const { values: o, positionals } = parseArgs({
     args: argv,
     allowPositionals: true,
@@ -49,6 +51,7 @@ export async function main(argv = process.argv.slice(2), out = (s) => process.st
     out(USAGE);
     return o.help ? 0 : 2;
   }
+  if (cmd === "mcp") return runMcpServer(o.data ? ["--data", o.data] : []);
   const data = await loadData(o.data);
   const print = (value, text) => out(o.json ? JSON.stringify(value, null, 2) : text);
   if (cmd === "search") {
@@ -80,7 +83,7 @@ export async function main(argv = process.argv.slice(2), out = (s) => process.st
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main().then((code) => process.exit(code), (err) => {
+  main().then((code) => { if (code !== undefined) process.exit(code); }, (err) => {
     console.error(err.message);
     process.exit(2);
   });
