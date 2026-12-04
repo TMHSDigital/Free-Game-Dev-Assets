@@ -125,6 +125,7 @@ desktop, [sim-daltonism](sim-daltonism.md) is a live lens on macOS and iOS,
 | [cheetah-texture-packer](cheetah-texture-packer.md) | Cheetah Texture Packer | LGPL-3.0-only | active |
 | [ezspritesheet](ezspritesheet.md) | EzSpriteSheet | GPL-3.0-only | needs-review |
 | [gdx-texture-packer-gui](gdx-texture-packer-gui.md) | GDX Texture Packer GUI | Apache-2.0 | active |
+| [spritesheet-dev](spritesheet-dev.md) | SpriteSheet.dev | custom | needs-review |
 | [imagealpha](imagealpha.md) | ImageAlpha | GPL-2.0-only | active |
 | [pnggauntlet](pnggauntlet.md) | PNGGauntlet | custom | active |
 | [pngyu](pngyu.md) | Pngyu | BSD | needs-review |
