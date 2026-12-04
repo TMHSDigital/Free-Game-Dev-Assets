@@ -2908,6 +2908,11 @@ await section("catalog queries, CLI and MCP (#115)", async () => {
     const json = [];
     eq("cli: search exits 0", await main(["search", "pixel", "--license", "cc-by", "--json", "--data", file], (s) => json.push(s)), 0);
     eq("cli: --json is parseable", JSON.parse(json.join("\n"))[0].id, "b");
+    const { main: mcpMain } = await import("../cli/mcp.mjs");
+    eq("mcp: server entry point is importable", typeof mcpMain, "function");
+    let mcpArgs;
+    eq("cli: mcp subcommand starts the server", await main(["mcp", "--data", file], () => {}, async (args) => { mcpArgs = args; return 0; }), 0);
+    eq("cli: mcp forwards the data option", mcpArgs.join(" "), `--data ${file}`);
   } finally {
     fsm.rmSync(file, { force: true });
   }
