@@ -102,9 +102,19 @@ export const QUERY_FOLDS = [
  */
 export function wordTest(word) {
   const forms = [word];
-  if (word.length > 3 && word.endsWith("s")) forms.push(word.slice(0, -1));
-  for (const f of [...forms]) forms.push(...(SYNONYMS[f] || []));
-  const alt = forms.map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+
+  if (word.length > 3 && word.endsWith("s") && !word.endsWith("ss")) {
+    forms.push(word.slice(0, -1));
+  }
+
+  for (const f of [...forms]) {
+    forms.push(...(SYNONYMS[f] || []));
+  }
+
+  const alt = forms
+    .map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("|");
+
   return new RegExp(`(?:^|[^\\p{L}\\p{N}])(?:${alt})`, "u");
 }
 
