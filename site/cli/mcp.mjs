@@ -4,8 +4,9 @@
  * no dependencies: newline-delimited JSON-RPC 2.0, the tools capability
  * only. Tools: search_assets, get_asset, check_license, list_stacks.
  *   node site/cli/mcp.mjs [--data <file|https URL>]
+ * Or through the CLI: fgda mcp [--data <file|https URL>]
  * Client config (Claude Desktop, Cursor and others):
- *   { "command": "node", "args": ["/path/to/Free-Game-Dev-Assets/site/cli/mcp.mjs"] }
+ *   { "command": "npx", "args": ["-y", "github:TMHSDigital/Free-Game-Dev-Assets", "mcp"] }
  */
 import path from "node:path";
 import readline from "node:readline";
@@ -85,9 +86,9 @@ export function handle(msg, data) {
   }
 }
 
-async function main() {
-  const i = process.argv.indexOf("--data");
-  const data = await loadData(i === -1 ? undefined : process.argv[i + 1]);
+export async function main(argv = process.argv.slice(2)) {
+  const i = argv.indexOf("--data");
+  const data = await loadData(i === -1 ? undefined : argv[i + 1]);
   const rl = readline.createInterface({ input: process.stdin });
   rl.on("line", (raw) => {
     if (!raw.trim()) return;
