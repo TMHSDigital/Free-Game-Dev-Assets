@@ -2739,7 +2739,7 @@ await section("needs-review open question (#211)", async () => {
   eq("delivery filter: a desktop app fails Web app", pf({ status: "active", delivery: ["desktop-app"] }, { ...FD, delivery: "web" }), false);
   eq("delivery filter: no delivery fails a chosen group", pf({ status: "active", formats: ["PNG"] }, { ...FD, delivery: "godot" }), false);
   // Every merged tag spelling still finds an entry tagged with the kept one (#96).
-   const tagAliases = JSON.parse(fsTest.readFileSync(new URL("../value-aliases.json", import.meta.url), "utf8")).tags;
+  const tagAliases = JSON.parse(fsTest.readFileSync(new URL("../value-aliases.json", import.meta.url), "utf8")).tags;
   const { searchFields: sf, scoreFields: sc, queryTests: qt } = await import("./search.mjs");
 
   // Plural handling must not truncate words ending in "ss" (#337).
@@ -2916,6 +2916,50 @@ await section("catalog queries, CLI and MCP (#115)", async () => {
     const json = [];
     eq("cli: search exits 0", await main(["search", "pixel", "--license", "cc-by", "--json", "--data", file], (s) => json.push(s)), 0);
     eq("cli: --json is parseable", JSON.parse(json.join("\n"))[0].id, "b");
+    const { main: mcpMain } = await import("../cli/mcp.mjs");
+    eq("mcp: server entry point is importable", typeof mcpMain, "function");
+    let mcpArgs;
+    eq("cli: mcp subcommand starts the server", await main(["mcp", "--data", file], () => {}, async (args) => { mcpArgs = args; return 0; }), 0);
+    eq("cli: mcp forwards the data option", mcpArgs.join(" "), `--data ${file}`);
+    // A bad line or a throwing tool gets a JSON-RPC error and the server lives on (#341).
+    const { replyTo, callTool: ct } = await import("../cli/mcp.mjs");
+    const reply = (raw, d = data) => JSON.parse(replyTo(raw, d));
+    eq("mcp: a blank line gets no reply", replyTo("  ", data), null);
+    eq("mcp: text that is not JSON is a parse error", reply("{nope").error.code, -32700);
+    for (const raw of ["null", "7", '"x"', "[]", "true"]) eq(`mcp: ${raw} is an invalid request`, reply(raw).error.code, -32600);
+    eq("mcp: a notification gets no reply", replyTo(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }), data), null);
+    const thrown = reply(JSON.stringify({ jsonrpc: "2.0", id: 9, method: "tools/call", params: { name: "search_assets", arguments: {} } }), null);
+    eq("mcp: a throwing tool call is an internal error", thrown.error.code, -32603);
+    eq("mcp: and keeps the request id", thrown.id, 9);
+    eq("mcp: a valid call still answers", reply(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" })).id, 1);
+    const hits = (limit) => JSON.parse(ct({ ...data, entries: Array.from({ length: 130 }, (_, i) => ({ ...data.entries[0], id: `e${i}` })) }, "search_assets", { limit }).content[0].text).length;
+    eq("mcp: limit is capped at 100", hits(5000), 100);
+    eq("mcp: limit below 1 becomes 1", hits(0), 1);
+    let flagError = "";
+    await mcpMain(["--dta", file]).catch((err) => { flagError = err.message; });
+    has("mcp: a mistyped flag stops with the usage line", flagError, "usage: fgda mcp");
+    // The run guard compares real paths, so a bin symlink still runs the CLI (#334).
+    const { runsAsMain } = await import("./cli.mjs");
+    const cliUrl = new URL("../cli/fgda.mjs", import.meta.url);
+    const cliPath = (await import("node:url")).fileURLToPath(cliUrl);
+    eq("run guard: the file itself", runsAsMain(cliUrl.href, cliPath), true);
+    eq("run guard: another script", runsAsMain(cliUrl.href, file), false);
+    eq("run guard: no script", runsAsMain(cliUrl.href, undefined), false);
+    const link = `${osm.tmpdir()}/fgda-cli-link-${process.pid}`;
+    let linked = false;
+    try {
+      fsm.symlinkSync(cliPath, link);
+      linked = true;
+    } catch {
+      // Windows without the symlink privilege: the real-path cases above still run.
+    }
+    if (linked) {
+      try {
+        eq("run guard: through a symlink", runsAsMain(cliUrl.href, link), true);
+      } finally {
+        fsm.rmSync(link, { force: true });
+      }
+    }
   } finally {
     fsm.rmSync(file, { force: true });
   }

@@ -4,15 +4,14 @@
  * no dependencies: newline-delimited JSON-RPC 2.0, the tools capability
  * only. Tools: search_assets, get_asset, check_license, list_stacks.
  *   node site/cli/mcp.mjs [--data <file|https URL>]
+ * Or through the CLI: fgda mcp [--data <file|https URL>]
  * Client config (Claude Desktop, Cursor and others):
- *   { "command": "node", "args": ["/path/to/Free-Game-Dev-Assets/site/cli/mcp.mjs"] }
+ *   { "command": "npx", "args": ["-y", "github:TMHSDigital/Free-Game-Dev-Assets", "mcp"] }
  */
-import path from "node:path";
 import readline from "node:readline";
-import { fileURLToPath } from "node:url";
 import { checkLicense, getAsset, listStacks, searchAssets } from "../lib/catalog-query.mjs";
 import { loadData } from "./data.mjs";
-import { cliArgs } from "../lib/cli.mjs";
+import { readArgs, runsAsMain } from "../lib/cli.mjs";
 
 export const TOOLS = [
   {
@@ -53,8 +52,8 @@ export const TOOLS = [
 export function callTool(data, name, args = {}) {
   const text = (v) => ({ content: [{ type: "text", text: JSON.stringify(v, null, 2) }] });
   if (name === "search_assets") {
-    // Clamp limit to documented range 1..100
-    const limit = typeof args.limit === "number" ? Math.min(100, Math.max(1, Math.floor(args.limit))) : undefined;
+    // The schema documents 1 to 100; a client that ignores it is clamped.
+    const limit = Number.isFinite(args.limit) ? Math.min(100, Math.max(1, Math.floor(args.limit))) : undefined;
     return text(searchAssets(data, { q: args.query || "", category: args.category, license: args.license, commercial: args.commercial, noAttribution: args.no_attribution, engine: args.engine, format: args.format, limit }));
   }
   if (name === "get_asset") {
@@ -88,44 +87,53 @@ export function handle(msg, data) {
   }
 }
 
-/** Process one JSON-RPC message and write the reply (if any) to stdout. */
-function processLine(raw, data) {
-  if (!raw.trim()) return;
+/**
+ * One line of input to the reply to write, or null for none (a blank line or
+ * a notification). A line that is not JSON, a message that is not an object
+ * and a handler that throws each get a JSON-RPC error; none ends the server.
+ */
+export function replyTo(raw, data) {
+  if (!raw.trim()) return null;
+  const error = (id, code, message) => JSON.stringify({ jsonrpc: "2.0", id, error: { code, message } });
   let msg;
   try {
     msg = JSON.parse(raw);
   } catch {
-    process.stdout.write(`${JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } })}\n`);
-    return;
+    return error(null, -32700, "Parse error");
   }
-  // JSON-RPC 2.0 requires the top-level message to be an object.
-  if (!msg || typeof msg !== "object" || Array.isArray(msg)) {
-    process.stdout.write(`${JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request: top-level message must be an object" } })}\n`);
-    return;
-  }
-  let answer;
+  // JSON-RPC 2.0 messages are objects; batches (arrays) are not supported.
+  if (!msg || typeof msg !== "object" || Array.isArray(msg)) return error(null, -32600, "Invalid Request: the message must be an object");
   try {
-    answer = handle(msg, data);
+    const answer = handle(msg, data);
+    return answer ? JSON.stringify(answer) : null;
   } catch (err) {
-    process.stdout.write(`${JSON.stringify({ jsonrpc: "2.0", id: msg.id ?? null, error: { code: -32603, message: String(err) } })}\n`);
-    return;
+    return error(msg.id ?? null, -32603, err instanceof Error ? err.message : String(err));
   }
-  if (answer) process.stdout.write(`${JSON.stringify(answer)}\n`);
 }
 
-async function main() {
-  const { values: { data: dataPath } } = cliArgs(
-    { data: { type: "string", short: "d" } },
-    "node site/cli/mcp.mjs [--data <file|https URL>]"
-  );
-  const data = await loadData(dataPath);
+const USAGE = "fgda mcp [--data <file|https URL>]  (or: node site/cli/mcp.mjs [--data <file|https URL>])";
+
+/** Starts the stdio server; resolves once it is listening and stays alive on stdin. A bad flag throws with the usage line. */
+export async function main(argv = process.argv.slice(2)) {
+  let values;
+  try {
+    ({ values } = readArgs(argv, { data: { type: "string", short: "d" } }));
+  } catch (err) {
+    throw new Error(`${err.message}
+usage: ${USAGE}`);
+  }
+  const data = await loadData(values.data);
   const rl = readline.createInterface({ input: process.stdin });
-  rl.on("line", (raw) => processLine(raw, data));
+  rl.on("line", (raw) => {
+    const reply = replyTo(raw, data);
+    if (reply) process.stdout.write(`${reply}
+`);
+  });
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (runsAsMain(import.meta.url)) {
   main().catch((err) => {
     console.error(err.message);
-    process.exit(1);
+    process.exit(2);
   });
 }
