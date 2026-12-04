@@ -102,11 +102,13 @@ still `needs-review` (with its open question), so a build can stop on it. In a c
 does the same and reads `site/dist/data.json` when a build is there; `--data <file or https URL>` picks another copy.
 
 `site/cli/mcp.mjs` is a Model Context Protocol server (stdio, no dependencies) with the tools `search_assets`,
-`get_asset`, `check_license` and `list_stacks`. In Claude Desktop, Cursor or another MCP client, from a clone:
+`get_asset`, `check_license` and `list_stacks`. Start it without cloning the repository by using this client configuration in Claude Desktop, Cursor or another MCP client:
 
 ```json
-{ "mcpServers": { "free-game-dev-assets": { "command": "node", "args": ["/path/to/Free-Game-Dev-Assets/site/cli/mcp.mjs"] } } }
+{ "mcpServers": { "free-game-dev-assets": { "command": "npx", "args": ["-y", "github:TMHSDigital/Free-Game-Dev-Assets", "mcp"] } } }
 ```
+
+This runs the `mcp` subcommand exposed by the existing `fgda` CLI. To use a local file or another data URL, append `--data` and its value after `mcp` in the arguments.
 
 ## How to cite
 
