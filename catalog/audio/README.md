@@ -68,6 +68,7 @@ you sell or redistribute the IR files as a standalone product.
 | [sfxmint](sfxmint.md) | SFXMint | CC0 | yes | needs-review |
 | [yetiancai-cozy-ui-sfx-lite](yetiancai-cozy-ui-sfx-lite.md) | Cozy UI SFX Free Lite (yetiancai) | custom | yes | needs-review |
 | [mutopia](mutopia.md) | Mutopia Project | varies | yes | per-item |
+| [csaf-hearthlight-00-cozy-sfx-sampler](csaf-hearthlight-00-cozy-sfx-sampler.md) | CSAF Hearthlight 00 Cozy Sound Effects Sampler | custom | yes | needs-review |
 
 † Zapsplat's basic (free) tier requires attribution; Premium does not.
 
