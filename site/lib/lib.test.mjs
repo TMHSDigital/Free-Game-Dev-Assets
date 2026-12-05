@@ -2310,6 +2310,12 @@ await section("reject branches and the guide page (#266)", async () => {
   eq("guide page: description clipped to 160", desc.length <= 160, true);
   has("guide page: edit link", html, 'href="https://github.com/o/r/blob/main/docs/g.md"');
   has("guide page: h1 without titleId has no id", page({ rendered: { title: "T", firstParagraph: "p", html: "" } }), "<h1>T</h1>");
+  const { guideTocHtml } = await import("./guide-page.mjs");
+  const three = '<h2 id="a">A</h2><p>x</p><h2 id="b">B <code>c</code></h2><h2 id="d">D &amp; E</h2>';
+  has("guide toc: links each h2", guideTocHtml(three), '<li><a href="#b">B c</a></li>');
+  has("guide toc: keeps entities", guideTocHtml(three), '<a href="#d">D &amp; E</a>');
+  eq("guide toc: none under three headings", guideTocHtml('<h2 id="a">A</h2><h2 id="b">B</h2>'), "");
+  has("guide page: toc beside a long guide", page({ rendered: { title: "T", firstParagraph: "p", html: three } }), '<nav class="guide-toc" aria-labelledby="toc-title">');
 
   const { plainText } = await import("./guide-render.mjs");
   eq("plainText: links and emphasis stripped", plainText("See **[the guide](a.md)** and `code`\n now"), "See the guide and code now");

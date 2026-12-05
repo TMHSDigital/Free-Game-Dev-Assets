@@ -62,14 +62,15 @@
   /* Keyboard shortcuts, on every page. None fires while you are typing in a
      field, or with Ctrl, Cmd or Alt held (those belong to the browser).
        /      focus the search box in the header
-       j / k  next / previous result (any page with entry cards)
-       s      add the focused result to the shortlist, or take it off
+       j / k  next / previous result (any page with entry cards); on an
+              entry page, the next / previous entry in its category
+       s      add the focused result (or this entry) to the shortlist, or take it off
        ?      list these keys */
   const KEYS = [
     ["/", "Search"],
-    ["j", "Next result"],
-    ["k", "Previous result"],
-    ["s", "Add the current result to your shortlist, or remove it"],
+    ["j", "Next result, or the next entry"],
+    ["k", "Previous result, or the previous entry"],
+    ["s", "Add the current result or entry to your shortlist, or remove it"],
     ["?", "Show these shortcuts"],
     ["Esc", "Clear the search, or close this list"],
   ];
@@ -89,7 +90,12 @@
   const visibleCards = () => [...document.querySelectorAll(".entry-card")].filter((c) => c.offsetParent !== null);
   const moveBy = (step) => {
     const cards = visibleCards();
-    if (!cards.length) return;
+    if (!cards.length) {
+      // An entry page: its pager links the neighbours in the category.
+      const near = document.querySelector(`.page-pager a[rel="${step > 0 ? "next" : "prev"}"]`);
+      if (near) location.href = near.href;
+      return;
+    }
     const at = cards.indexOf(document.activeElement && document.activeElement.closest(".entry-card"));
     const next = cards[at < 0 ? (step > 0 ? 0 : cards.length - 1) : Math.min(cards.length - 1, Math.max(0, at + step))];
     const link = next.querySelector(".entry-link") || next.querySelector("a");
@@ -113,7 +119,7 @@
       e.preventDefault();
       moveBy(e.key === "j" ? 1 : -1);
     } else if (e.key === "s") {
-      const toggle = el && el.closest(".entry-card")?.querySelector(".shortlist-toggle");
+      const toggle = (el && el.closest(".entry-card")?.querySelector(".shortlist-toggle")) || document.querySelector(".entry-aside .shortlist-toggle:not([hidden])");
       if (!toggle) return;
       e.preventDefault();
       toggle.click();
@@ -124,5 +130,34 @@
   });
   document.addEventListener("click", (e) => {
     if (e.target.closest && e.target.closest("[data-keys-help]")) showHelp();
+  });
+
+  // A guide's "On this page" list marks the section being read: the last
+  // heading that has scrolled past the top of the screen. theme.js runs in
+  // the head, before the page is parsed, so this waits for it.
+  document.addEventListener("DOMContentLoaded", () => {
+    const toc = document.querySelector(".guide-toc");
+    if (!toc) return;
+    const links = [...toc.querySelectorAll("a[href^='#']")];
+    const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+    let ticking = false;
+    const mark = () => {
+      ticking = false;
+      let at = 0;
+      heads.forEach((h, i) => {
+        if (h.getBoundingClientRect().top <= 120) at = i;
+      });
+      links.forEach((a, i) => (i === at ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    };
+    addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(mark);
+      },
+      { passive: true }
+    );
+    mark();
   });
 })();

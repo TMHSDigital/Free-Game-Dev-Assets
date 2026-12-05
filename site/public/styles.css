@@ -2975,3 +2975,75 @@ body.card-focus .to-top {
     columns: 14rem 2;
   }
 }
+
+/* Guide pages: the body lines up with the title, and long guides get an
+   "On this page" list beside them on wide screens (theme.js marks the
+   section in view). */
+.guide-body {
+  padding: 0;
+}
+
+.guide-toc {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .section.guide-page {
+    width: min(100%, 72rem);
+  }
+
+  .guide-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    column-gap: 3rem;
+    align-items: start;
+  }
+
+  .guide-main {
+    min-width: 0;
+  }
+
+  .guide-toc {
+    display: block;
+    position: sticky;
+    top: calc(var(--header-h) + 1.25rem);
+    max-height: calc(100vh - var(--header-h) - 2.5rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    border-left: 1px solid var(--line);
+  }
+
+  .guide-toc .side-head {
+    margin: 0 0 0.5rem 0.9rem;
+  }
+
+  .guide-toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .guide-toc a {
+    display: block;
+    margin-left: -1px;
+    padding: 0.25rem 0.5rem 0.25rem 0.9rem;
+    border-left: 2px solid transparent;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .guide-toc a:hover {
+    color: var(--ink);
+  }
+
+  .guide-toc a[aria-current="true"] {
+    border-left-color: var(--ink);
+    color: var(--ink);
+  }
+}
+
+.guide-body h2[id] {
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}

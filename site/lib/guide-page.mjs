@@ -7,6 +7,24 @@ export function guidePageUrl(site, id) {
   return `${String(site.siteUrl).replace(/\/+$/, "")}/guide/${id}/`;
 }
 
+/**
+ * "On this page": the guide's h2 headings as links, for guides long enough
+ * to need it (three or more). Empty otherwise.
+ */
+export function guideTocHtml(html) {
+  const heads = [...String(html).matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({
+    id: m[1],
+    text: m[2].replace(/<[^>]+>/g, "").trim(),
+  }));
+  if (heads.length < 3) return "";
+  return `<nav class="guide-toc" aria-labelledby="toc-title">
+        <h2 class="side-head" id="toc-title">On this page</h2>
+        <ol>
+          ${heads.map((h) => `<li><a href="#${h.id}">${h.text}</a></li>`).join("\n          ")}
+        </ol>
+      </nav>`;
+}
+
 export function guidePageHtml({ guide, rendered, site, stamp, total, hasCard, modified = null }) {
   const url = guidePageUrl(site, guide.id);
   const title = `${guide.title} | ${site.title}`;
@@ -46,10 +64,15 @@ export function guidePageHtml({ guide, rendered, site, stamp, total, hasCard, mo
         <span aria-current="page">${esc(guide.title)}</span>
       </nav>
       <h1${rendered.titleId ? ` id="${esc(rendered.titleId)}"` : ""}>${esc(plainText(rendered.title))}</h1>
+      <div class="guide-layout">
+      <div class="guide-main">
       <div class="entry-body guide-body">
 ${rendered.html}
       </div>
       <p class="page-actions"><a class="btn-ghost" href="${esc(edit)}" rel="noopener noreferrer">Edit this guide on GitHub</a></p>
+      </div>
+      ${guideTocHtml(rendered.html)}
+      </div>
     </main>
     ${siteFooterHtml({ root: "../../", stamp, total, credit: false })}
   </body>
