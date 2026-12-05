@@ -3,8 +3,8 @@
  * in this browser. Loaded as a plain blocking script in <head> so the colours
  * are right before the first paint; the Content-Security-Policy allows no
  * inline script, so this file is it. The header button switches between the
- * two. It also registers the offline service worker (sw.js). Pages work
- * without it.
+ * two. It also registers the offline service worker (sw.js) and the keyboard
+ * shortcuts every page shares (below). Pages work without it.
  */
 (() => {
   // This script's own URL: sw.js sits beside it at the site root.
@@ -57,5 +57,72 @@
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
       navigator.serviceWorker.register(new URL("sw.js", here)).catch(() => {});
     }
+  });
+
+  /* Keyboard shortcuts, on every page. None fires while you are typing in a
+     field, or with Ctrl, Cmd or Alt held (those belong to the browser).
+       /      focus the search box in the header
+       j / k  next / previous result (any page with entry cards)
+       s      add the focused result to the shortlist, or take it off
+       ?      list these keys */
+  const KEYS = [
+    ["/", "Search"],
+    ["j", "Next result"],
+    ["k", "Previous result"],
+    ["s", "Add the current result to your shortlist, or remove it"],
+    ["?", "Show these shortcuts"],
+    ["Esc", "Clear the search, or close this list"],
+  ];
+  let help = null;
+  const showHelp = () => {
+    if (!help) {
+      help = document.createElement("dialog");
+      help.className = "keys-help";
+      help.setAttribute("aria-labelledby", "keys-help-title");
+      const rows = KEYS.map(([k, what]) => `<div><dt><kbd>${k}</kbd></dt><dd>${what}</dd></div>`).join("");
+      help.innerHTML = `<h2 id="keys-help-title">Keyboard shortcuts</h2><dl>${rows}</dl><form method="dialog"><button class="btn-ghost">Close</button></form>`;
+      document.body.append(help);
+    }
+    if (help.open) help.close();
+    else if (typeof help.showModal === "function") help.showModal();
+  };
+  const visibleCards = () => [...document.querySelectorAll(".entry-card")].filter((c) => c.offsetParent !== null);
+  const moveBy = (step) => {
+    const cards = visibleCards();
+    if (!cards.length) return;
+    const at = cards.indexOf(document.activeElement && document.activeElement.closest(".entry-card"));
+    const next = cards[at < 0 ? (step > 0 ? 0 : cards.length - 1) : Math.min(cards.length - 1, Math.max(0, at + step))];
+    const link = next.querySelector(".entry-link") || next.querySelector("a");
+    if (!link) return;
+    link.focus({ preventScroll: true });
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    next.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+  };
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+    const el = document.activeElement;
+    const typing = el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable);
+    if (typing) return;
+    if (e.key === "/") {
+      const box = document.querySelector(".header-search input");
+      if (!box) return;
+      e.preventDefault();
+      box.focus();
+      box.select();
+    } else if (e.key === "j" || e.key === "k") {
+      e.preventDefault();
+      moveBy(e.key === "j" ? 1 : -1);
+    } else if (e.key === "s") {
+      const toggle = el && el.closest(".entry-card")?.querySelector(".shortlist-toggle");
+      if (!toggle) return;
+      e.preventDefault();
+      toggle.click();
+    } else if (e.key === "?") {
+      e.preventDefault();
+      showHelp();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (e.target.closest && e.target.closest("[data-keys-help]")) showHelp();
   });
 })();

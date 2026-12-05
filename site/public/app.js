@@ -818,23 +818,10 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
     window.addEventListener("resize", onScroll, { passive: true });
     onScroll();
 
-    // "/" focuses search, Escape leaves it. Suppressed whenever the user is
-    // already typing somewhere.
+    // Escape clears the search. "/" and the other keys are in theme.js,
+    // which every page loads.
     document.addEventListener("keydown", (e) => {
       const el = document.activeElement;
-      const typing =
-        el &&
-        (el.tagName === "INPUT" ||
-          el.tagName === "TEXTAREA" ||
-          el.tagName === "SELECT" ||
-          el.isContentEditable);
-      // Ctrl+/ and Cmd+/ belong to the browser and its extensions.
-      if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        e.preventDefault();
-        search.focus();
-        search.select();
-        return;
-      }
       if (e.key === "Escape" && el === search && search.value) {
         search.value = "";
         state.q = "";

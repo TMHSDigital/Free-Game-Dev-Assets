@@ -2549,3 +2549,55 @@ body.card-focus .to-top {
     margin-top: 0.85rem;
   }
 }
+
+/* Keyboard shortcuts (theme.js): the list opened by ? or the footer link,
+   and a clear mark on the result j and k move to. */
+.keys-help {
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--control-line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.keys-help::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+
+.keys-help h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+.keys-help dl {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0 0 1rem;
+}
+
+.keys-help dl div {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.keys-help dt,
+.keys-help dd {
+  margin: 0;
+}
+
+.keys-help kbd,
+.footer kbd {
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.entry-card:has(.entry-link:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

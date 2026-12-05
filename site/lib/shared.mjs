@@ -290,6 +290,8 @@ export function siteFooterHtml({ root, stamp, total, credit = true, current = nu
     `<a href="${root}guide/data/">Use the data</a>`,
     `<a href="${root}guide/changelog/">Changelog</a>`,
     current === "audit" ? null : `<a href="${root}audit/">Credits audit</a>`,
+    // Opens the shortcut list theme.js builds; the same list as the ? key.
+    `<button type="button" class="link-button" data-keys-help>Keyboard shortcuts</button>`,
   ].filter(Boolean);
   return `<footer class="footer">
       <p>Catalog metadata is CC0. Linked assets keep their own licences. This is the catalog's reading of each licence, not legal advice: re-check the live source before shipping.</p>
