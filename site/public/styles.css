@@ -183,6 +183,7 @@ code {
   align-items: center;
   padding: 0.55rem 0.9rem;
   border: 1px solid var(--ink);
+  border-radius: 4px;
   background: var(--ink);
   color: var(--surface);
   font: inherit;
@@ -822,7 +823,8 @@ input:focus-visible,
 
 .attribution .btn-ghost {
   justify-self: start;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
+  border-radius: 4px;
   background: transparent;
   color: var(--ink);
   padding: 0.35rem 0.6rem;
@@ -1167,7 +1169,8 @@ input:focus-visible,
   align-items: center;
   min-height: 44px;
   padding: 0.55rem 0.9rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
+  border-radius: 4px;
   background: transparent;
   color: var(--ink);
   font: inherit;
@@ -1546,7 +1549,8 @@ input:focus-visible,
 }
 
 .shortlist .btn-ghost {
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
+  border-radius: 4px;
   background: transparent;
   color: var(--ink);
   padding: 0.35rem 0.6rem;
@@ -2069,8 +2073,33 @@ body.card-focus .to-top {
   font-size: 0.95rem;
 }
 
+/* The secondary button, the same on every page (stack credits, shortlist,
+   the shortcuts dialog); the rules above size it where it needs more. */
 .btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   min-height: 36px;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--control-line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  background: var(--surface);
+  border-color: var(--ink);
+}
+
+.btn-ghost[hidden] {
+  display: none;
 }
 
 /* Stack pages: picks are cards; the need and the reason travel with each. */
@@ -2810,7 +2839,8 @@ body.card-focus .to-top {
 }
 
 .catalog .legend summary {
-  display: inline-block;
+  display: list-item;
+  width: fit-content;
   padding: 0.15rem 0;
   font-size: 0.85rem;
 }
