@@ -2653,3 +2653,7 @@ body.card-focus .to-top {
 .entry-strip {
   margin-bottom: 1rem;
 }
+
+.not-found-actions {
+  margin-top: 1.25rem;
+}

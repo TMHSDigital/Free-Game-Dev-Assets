@@ -40,7 +40,7 @@ The website rebuilds from frontmatter on deploy. Node 22 or newer is all you nee
 5. Run `node site/sync-counts.mjs` (`npm run counts`) whenever you add, remove or deprecate an entry: the counts include listed entries only, so `status: deprecated` changes them too. It updates every place the repo restates the entry count: both category count tables, the README badge and "Browse N sources" line, and `expectedEntryCount` in [`site/config.json`](site/config.json).
 6. Run `npm test && npm run validate` before you push; that is quick. CI then runs `npm run check` (the steps are listed under [What CI runs](#what-ci-runs)), and all of it must pass. Run `npm run check` yourself if you changed the site or want to preview your entry's page. The build renders your entry's page and fails if the body uses markdown the site does not support (tables, code fences, blockquotes, images, raw HTML, `###` headings, numbered lists) or links to a file that does not exist.
 7. Save files with LF line endings. `.editorconfig` and `.gitattributes` take care of it in most editors; the validator rejects a file that still contains a CR.
-8. Optional: add the `id` to `site/config.json` → `featured` to pin it under Safe starting points.
+8. Optional: add the `id` to `site/config.json` → `featured` to pin it under Safe first picks on the homepage.
 
 To add a starter stack (one pick per need for a kind of game), follow [`stacks/README.md`](stacks/README.md).
 
