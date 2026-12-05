@@ -2601,3 +2601,55 @@ body.card-focus .to-top {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
+
+/* Entry facts read left to right: label, then its value beside it, rather
+   than a value pushed to the far edge of the panel. */
+.facts {
+  gap: 0;
+  padding: 0;
+  border-radius: 6px;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.5rem 0.85rem;
+}
+
+.facts div + div {
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.facts dd {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.facts-panel h2 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.entry-credit {
+  font-family: var(--font);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 520px) {
+  .facts div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+}
+
+.entry-strip {
+  margin-bottom: 1rem;
+}
