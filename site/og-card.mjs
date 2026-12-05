@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * Retakes docs/images/readme/og-card.png, the README screenshot and the
- * site's social card: the top 1200x630 of the built home page, light mode,
- * no scrollbar, through headless Chrome (or Chromium, or Edge). No dependencies.
+ * site's social card: the top 1200x630 of the built home page in its default
+ * dark theme, no scrollbar, through headless Chrome (or Chromium, or Edge).
+ * No dependencies.
  *
  *   npm run build && node site/og-card.mjs [--out <file.png>]
  *
