@@ -1,6 +1,6 @@
 import { activeFilterChips, facetCounts, FILTER_DEFAULTS, FILTERS, gapIssueUrl, closestEntries, computeResults as computeResultsFor, passesFilters as passes, placementKey, queryTests as compileQuery, readState, scoreFields, searchFields, shouldGroup as shouldGroupFor, slugOf, sorterFor, SORTS, stateQuery, ENGINES, viewEvents } from "./search.js";
 import { CARD_LIMIT, LIST_LIMIT, entryCardHtml, escapeHtml, groupHeadingHtml, groupMoreHtml, PERSPECTIVE_LABELS } from "./cards.mjs";
-import { readStoredView, storeView } from "./views.js";
+import { chooseView as storeChosenView, readChosenView, readStoredView } from "./views.js";
 import { catalogCsv } from "./exports.js";
 import { isListed, PERSPECTIVES } from "./shared.mjs";
 
@@ -176,24 +176,11 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
    * on a category page), and a search reads as a list. The choice is also
    * stored for both kinds of category page (views.js), so they follow it.
    */
-  const VIEW_KEY = "fgda:view";
-  let chosenView = null;
-  try {
-    const v = localStorage.getItem(VIEW_KEY);
-    chosenView = v === "cards" || v === "list" ? v : null;
-  } catch {
-    // Storage can be unavailable; the configured views apply.
-  }
+  let chosenView = readChosenView();
 
   function chooseView(view) {
     chosenView = view;
-    try {
-      localStorage.setItem(VIEW_KEY, view);
-    } catch {
-      // The choice still holds for this visit.
-    }
-    storeView("cards", view);
-    storeView("list", view);
+    storeChosenView(view);
   }
 
   /** The view a category is showing right now. */

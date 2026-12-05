@@ -101,7 +101,7 @@ export function freshnessPageHtml({ stats, site, stamp, total, hasCard }) {
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to the list</a>
-    ${siteHeaderHtml({ root: "../", repo: site.repo })}
+    ${siteHeaderHtml({ root: "../", repo: site.repo, total })}
     <main class="section entry-page freshness-page" id="content">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="../#catalog">Catalog</a> <span aria-hidden="true">/</span>

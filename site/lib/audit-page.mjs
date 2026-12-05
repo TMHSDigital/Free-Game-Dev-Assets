@@ -20,7 +20,7 @@ export function auditPageHtml({ site, stamp, total, hasCard }) {
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to the audit</a>
-    ${siteHeaderHtml({ root: "../", repo })}
+    ${siteHeaderHtml({ root: "../", repo, total })}
     <main class="section entry-page audit-page" id="content">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="../#catalog">Catalog</a> <span aria-hidden="true">/</span>

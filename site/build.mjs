@@ -341,12 +341,15 @@ function writeEntryPages({ entries, bodies, config, stats, stamp, hasCard, now, 
 /** Writes dist/category/<id>/index.html for every configured category with a visible entry. */
 function writeCategoryPages({ entries, config, stats, stamp, hasCard, now, altDefs = [] }) {
   const written = [];
+  const categories = Object.entries(config.categories)
+    .map(([id, m]) => ({ id, label: m.label || id, n: entries.filter((e) => e.category === id).length }))
+    .filter((c) => c.n);
   for (const [cat, meta] of Object.entries(config.categories)) {
     const group = entries.filter((e) => e.category === cat);
     if (!group.length) continue;
     writeOut(
       path.join("category", cat, "index.html"),
-      categoryPageHtml({ cat, meta, entries: group, site: config.site, stamp, total: stats.listed, hasCard, now, alternatives: alternativesForCategory(altDefs, entries, cat) })
+      categoryPageHtml({ cat, meta, entries: group, site: config.site, stamp, total: stats.listed, hasCard, now, alternatives: alternativesForCategory(altDefs, entries, cat), categories })
     );
     written.push(`category/${cat}/index.html`);
   }

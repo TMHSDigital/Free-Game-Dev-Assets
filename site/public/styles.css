@@ -2375,6 +2375,7 @@ body.card-focus .to-top {
 }
 
 .results-bar .result-count {
+  width: auto;
   margin: 0;
   font-size: 0.9rem;
   font-weight: 600;
@@ -2826,4 +2827,53 @@ body.card-focus .to-top {
 .catalog .legend dl,
 .catalog .legend > p {
   padding-inline: 0;
+}
+
+/* Category pages: the filter box in the sidebar, and the heading the h1
+   already says kept for the outline only. */
+.page-filter-field {
+  display: block;
+  margin: 0 0.5rem 0.6rem;
+}
+
+.page-filter-field input {
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--control-line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.side-more {
+  margin: 0.75rem 0.5rem 0;
+  font-size: 0.88rem;
+}
+
+.side-more a {
+  color: var(--muted);
+}
+
+.side-more a:hover {
+  color: var(--ink);
+}
+
+.category-page .group-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.category-page .results-bar {
+  margin-top: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.category-page .entry-card[hidden] {
+  display: none;
 }

@@ -75,7 +75,7 @@ export function entryCardHtml(entry, { root = "", repo, now, view = "list", lead
     entry.grid_dimensions ? `<span class="tax">${esc(entry.grid_dimensions)}</span>` : "",
     entry.camera_perspective ? `<span class="tax">${esc(PERSPECTIVE_LABELS[entry.camera_perspective] || entry.camera_perspective)}</span>` : "",
   ].join("");
-  return `<article class="entry-card" data-view="${esc(view)}" id="entry-${esc(entry.id)}" data-id="${esc(entry.id)}" data-cat="${esc(entry.category)}" data-status="${esc(entry.status)}" style="--edge:${edgeVar(entry)}">
+  return `<article class="entry-card" data-view="${esc(view)}" id="entry-${esc(entry.id)}" data-id="${esc(entry.id)}" data-cat="${esc(entry.category)}" data-status="${esc(entry.status)}" data-commercial="${esc(String(entry.commercial))}" data-credit="${entry.attribution_required === false ? "no" : "yes"}" style="--edge:${edgeVar(entry)}">
   <div class="entry-thumb">${thumbHtml(entry, root, label)}</div>
   <div class="entry-body">
     ${lead}<div class="entry-top">

@@ -160,7 +160,7 @@ export function entryPageHtml({ entry, leadHtml, restHtml, deprecatedReasonHtml,
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to entry</a>
-    ${siteHeaderHtml({ root: "../../", repo: repo })}
+    ${siteHeaderHtml({ root: "../../", repo: repo, total })}
     <main class="section entry-page" id="content">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="../../#catalog" data-back-to-results>Catalog</a> <span aria-hidden="true">/</span>

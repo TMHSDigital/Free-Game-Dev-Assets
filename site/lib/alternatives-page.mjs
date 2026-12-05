@@ -101,7 +101,7 @@ export function alternativesPageHtml({ def, entries, categories, site, stamp, to
   </head>
   <body>
     <a class="skip-link" href="#entry-grid">Skip to the list</a>
-    ${siteHeaderHtml({ root: "../../", repo })}
+    ${siteHeaderHtml({ root: "../../", repo, total })}
     <main class="section category-page" id="content">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="../../#catalog">Catalog</a> <span aria-hidden="true">/</span>

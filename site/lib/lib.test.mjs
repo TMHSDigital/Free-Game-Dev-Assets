@@ -1477,6 +1477,14 @@ await section("block at line 1311", async () => {
   has("category page: footer credit line", html, "Preview images belong to their publishers and are shown under each entry's licence.");
   has("category page: loads the view toggle module", html, '<script type="module" src="../../category.js"></script>');
   eq("category page: page checks pass", checkPage(html, { file: "category/3d/index.html", kindOf: () => "file" }).join(), "");
+  const side = categoryPageHtml({ cat: "3d", meta: { label: "3D", blurb: "b", view: "cards" }, entries: [cardBase], site: { title: "T", tagline: "t", siteUrl: "https://s/", repo: "https://r" }, stamp: "2026-10-23", total: 5, hasCard: false, now: 0, categories: [{ id: "3d", label: "3D", n: 1 }, { id: "audio", label: "Audio", n: 4 }] });
+  has("category sidebar: current category marked", side, '<a class="chip is-active" href="../../category/3d/" aria-current="page">3D <span class="chip-count">1</span></a>');
+  has("category sidebar: other categories link", side, '<a class="chip" href="../../category/audio/">Audio <span class="chip-count">4</span></a>');
+  has("category sidebar: All counts the catalog", side, 'All <span class="chip-count">5</span>');
+  has("category page: filters wait for the script", side, '<div class="page-filters" id="page-filters" hidden>');
+  has("category page: header search counts sources", side, 'placeholder="Search 5 sources…"');
+  has("card: licence terms for the page filter", side, 'data-commercial="true" data-credit="');
+  eq("category sidebar: page checks pass", checkPage(side, { file: "category/3d/index.html", kindOf: () => "file" }).join(), "");
 });
 has("sitemap: category pages", sitemapXml({ site: { siteUrl: "https://s/" }, entries: [], stacks: [], stamp: "2026-10-23", categories: [{ id: "3d", lastmod: "2026-10-23" }] }), "<loc>https://s/category/3d/</loc>");
 

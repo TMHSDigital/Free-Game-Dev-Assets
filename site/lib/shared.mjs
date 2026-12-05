@@ -276,6 +276,47 @@ export function siteHeaderHtml({ root, repo, total = null }) {
 }
 
 /**
+ * The sidebar of a category page: every category as a link with its count
+ * (the current one marked), `tools` (the page's own filters) under it, then
+ * the same Start here and For agents links as the homepage sidebar.
+ * `categories` is [{ id, label, n }]; `total` counts All.
+ */
+export function categorySidebarHtml({ root, categories, current, total, tools = "" }) {
+  const cats = [
+    `<a class="chip" href="${root}#catalog">All <span class="chip-count">${Number(total) || 0}</span></a>`,
+    ...categories.map(
+      (c) =>
+        `<a class="chip${c.id === current ? " is-active" : ""}" href="${root}category/${esc(c.id)}/"${c.id === current ? ' aria-current="page"' : ""}>${esc(c.label)} <span class="chip-count">${Number(c.n) || 0}</span></a>`
+    ),
+  ];
+  return `<aside class="sidebar" id="sidebar" aria-label="Categories and filters">
+        <button type="button" class="filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filter-panel" hidden>Categories and filters</button>
+        <div class="controls" id="filter-panel">
+          <nav aria-labelledby="categories-title">
+            <h2 class="side-head" id="categories-title">Categories</h2>
+            <div class="side-cats">${cats.join("")}</div>
+          </nav>
+          ${tools}
+        </div>
+        <nav class="side-links" aria-labelledby="start-title">
+          <h2 class="side-head" id="start-title">Start here</h2>
+          <a href="${root}#stacks">Starter stacks</a>
+          <a href="${root}#starters">Safe first picks</a>
+          <a href="${root}#alternatives-title">Replace a paid tool</a>
+          <a href="${root}#guides">Guides</a>
+          <a href="${root}freshness/">Licence freshness</a>
+        </nav>
+        <nav class="side-links" aria-labelledby="agents-title">
+          <h2 class="side-head" id="agents-title">For agents and scripts</h2>
+          <a href="${root}guide/data/">Use the data</a>
+          <a href="${root}llms.txt">llms.txt</a>
+          <a href="${root}data.json">data.json</a>
+          <a href="${root}catalog.csv">catalog.csv</a>
+        </nav>
+      </aside>`;
+}
+
+/**
  * The footer every generated page shares. `credit: false` drops the preview
  * credit on pages that show no previews; `current: "freshness"` drops the
  * link to the page the reader is on. `repo` adds "Contribute on GitHub".

@@ -38,7 +38,7 @@ export function guidePageHtml({ guide, rendered, site, stamp, total, hasCard, mo
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to the guide</a>
-    ${siteHeaderHtml({ root: "../../", repo: site.repo })}
+    ${siteHeaderHtml({ root: "../../", repo: site.repo, total })}
     <main class="section entry-page guide-page" id="content">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="../../#catalog">Catalog</a> <span aria-hidden="true">/</span>

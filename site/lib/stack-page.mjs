@@ -132,7 +132,7 @@ export function stackPageHtml({ stack, sections, gapsHtml, leadHtml, owed, site,
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to stack</a>
-    ${siteHeaderHtml({ root: "../../", repo: repo })}
+    ${siteHeaderHtml({ root: "../../", repo: repo, total })}
     <main class="section entry-page stack-page" id="content">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="../../#catalog">Catalog</a> <span aria-hidden="true">/</span>
