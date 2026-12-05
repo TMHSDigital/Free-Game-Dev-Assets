@@ -132,6 +132,29 @@
     if (e.target.closest && e.target.closest("[data-keys-help]")) showHelp();
   });
 
+  // The header's Shortlist link, shown once something is on it. The list
+  // itself lives on the catalog page (#shortlist); shortlist.js announces
+  // changes, and another tab's changes arrive as a storage event.
+  const showShortlist = (n) => {
+    const link = document.querySelector(".nav-shortlist");
+    if (!link) return;
+    link.hidden = !n;
+    link.querySelector("[data-shortlist-count]").textContent = n ? String(n) : "";
+  };
+  const storedShortlist = () => {
+    try {
+      const ids = JSON.parse(localStorage.getItem("fgda:shortlist") || "[]");
+      return Array.isArray(ids) ? ids.length : 0;
+    } catch {
+      return 0;
+    }
+  };
+  document.addEventListener("DOMContentLoaded", () => showShortlist(storedShortlist()));
+  document.addEventListener("fgda:shortlist", (e) => showShortlist(e.detail));
+  addEventListener("storage", (e) => {
+    if (e.key === "fgda:shortlist") showShortlist(storedShortlist());
+  });
+
   // A guide's "On this page" list marks the section being read: the last
   // heading that has scrolled past the top of the screen. theme.js runs in
   // the head, before the page is parsed, so this waits for it.

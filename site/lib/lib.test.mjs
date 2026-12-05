@@ -1958,6 +1958,7 @@ await section("shared page chrome", async () => {
   lacks("chrome: only the homepage search drives the catalog in place", deep, 'id="search"');
   has("chrome: homepage header carries the catalog search", siteHeaderHtml({ root: "", repo: "x", total: 9 }), '<input id="search" name="q"');
   has("chrome: placeholder counts the sources", siteHeaderHtml({ root: "", repo: "x", total: 9 }), 'placeholder="Search 9 sources…"');
+  has("chrome: shortlist link waits for a shortlist", siteHeaderHtml({ root: "../../", repo: "x" }), '<a class="nav-shortlist" href="../../#shortlist" hidden>');
   has("chrome: header brand at depth 2", deep, '<a class="brand" href="../../">');
   has("chrome: header repo link", deep, 'href="https://github.com/o/r" rel="noopener noreferrer"');
   has("chrome: header brand at depth 1", siteHeaderHtml({ root: "../", repo: "x" }), '<a class="brand" href="../">');

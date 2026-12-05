@@ -3077,3 +3077,42 @@ body.card-focus .to-top {
 .guide-body h2[id] {
   scroll-margin-top: calc(var(--header-h) + 1rem);
 }
+
+/* The header's Shortlist link and its count. */
+.nav-shortlist .nav-count {
+  display: inline-block;
+  min-width: 1.3em;
+  margin-left: 0.2rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.topnav .nav-shortlist[hidden] {
+  display: none;
+}
+
+/* The shortlist panel on the catalog: quieter frame, and a jump to it
+   (the header link) clears the sticky header and results bar. */
+.catalog .shortlist {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--control-line);
+  border-radius: 6px;
+  scroll-margin-top: calc(var(--header-h) + 4.5rem);
+}
+
+.catalog .shortlist h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 959px) {
+  .catalog .shortlist {
+    scroll-margin-top: 0.75rem;
+  }
+}

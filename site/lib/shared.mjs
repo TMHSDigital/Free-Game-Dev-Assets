@@ -268,6 +268,7 @@ export function siteHeaderHtml({ root, repo, total = null }) {
         <a href="${root}#stacks">Stacks</a>
         <a href="${root}#guides">Guides</a>
         <a href="${root}guide/data/">For agents</a>
+        <a class="nav-shortlist" href="${root}#shortlist" hidden>Shortlist <span class="nav-count" data-shortlist-count></span></a>
         <a href="${esc(repo)}" rel="noopener noreferrer">GitHub</a>
         <button type="button" class="theme-toggle" id="theme-toggle" hidden>Light</button>
         <span class="nav-sponsor">${sponsorButtonHtml()}</span>

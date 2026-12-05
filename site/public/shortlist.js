@@ -18,6 +18,8 @@ function load() {
 }
 
 function save(ids) {
+  // The header's Shortlist link counts it (theme.js).
+  document.dispatchEvent(new CustomEvent("fgda:shortlist", { detail: ids.length }));
   try {
     localStorage.setItem(KEY, JSON.stringify(ids));
     return true;
@@ -178,6 +180,17 @@ window.addEventListener("storage", (e) => {
 
 syncButtons();
 renderPanel();
+
+// The header's Shortlist link opens the catalog at #shortlist. The panel
+// was hidden when the browser tried that jump, so make it now, clear of
+// the sticky header (scroll-margin), and move focus there.
+const panelNow = document.getElementById("shortlist");
+if (location.hash === "#shortlist" && panelNow && !panelNow.hidden) {
+  requestAnimationFrame(() => {
+    panelNow.scrollIntoView({ block: "start" });
+    panelNow.focus({ preventScroll: true });
+  });
+}
 
 // app.js renders the non-previewed cards lazily; their buttons get wired here.
 document.addEventListener("fgda:cards-rendered", syncButtons);
