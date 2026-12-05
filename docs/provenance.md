@@ -1,6 +1,6 @@
 # Provenance & license hygiene
 
-Free directories are useful — and a common place for **license laundering**: copyrighted AAA/ripped content re-uploaded as “CC0 / free for commercial use.” Downstream users can still be liable even if they acted in good faith.
+Free directories are useful, and a common place for **license laundering**: copyrighted AAA/ripped content re-uploaded as “CC0 / free for commercial use.” Downstream users can still be liable even if they acted in good faith.
 
 ## Trust signals (prefer these)
 
@@ -29,7 +29,7 @@ For every external pack you ship, keep:
 | Download date | `2026-07-19` |
 | Snapshot | Screenshot or archived copy of the listing page |
 
-This catalog’s frontmatter (`url`, `license`, `verified`, `status`) is the public version of that registry — not a substitute for your project’s internal notices file.
+This catalog’s frontmatter (`url`, `license`, `verified`, `status`) is the public version of that registry, not a substitute for your project’s internal notices file.
 
 ## Practical policy for this repo
 

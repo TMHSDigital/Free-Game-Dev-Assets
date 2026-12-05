@@ -16,9 +16,9 @@ A starting point for Godot 4 physics and destruction pipelines. Focus: **free or
 | Pro SFX (free annual dumps) | [Sonniss #GameAudioGDC](../catalog/audio/sonniss-gdc.md) | Commercial OK; no AI/ML training; no standalone resale |
 | Granular tech foley | [Freesound](../catalog/audio/freesound.md) | **Filter CC0 only** (fans, HDD whir, sparks, etc.) |
 | Music (no attribution) | [Abstraction Music Loop Bundle](../catalog/audio/tallbeard-abstraction-music-loop-bundle.md) | CC0 loops; listing names shipping a game you sell |
-| Music (with credit) | [Incompetech](../catalog/audio/incompetech.md) | CC-BY — avoid ND tracks elsewhere |
+| Music (with credit) | [Incompetech](../catalog/audio/incompetech.md) | CC-BY; avoid ND tracks elsewhere |
 
-Paid Sonniss impact packs can fill metal/glass destruction gaps on a small budget — they are **not** catalogued here as free.
+Paid Sonniss impact packs can fill metal/glass destruction gaps on a small budget, but they are **not** catalogued here as free.
 
 ## Godot 4 add-ons (free)
 
@@ -36,12 +36,12 @@ Paid Sonniss impact packs can fill metal/glass destruction gaps on a small budge
 | Utility AI | [LimboAI](../catalog/tools/limboai.md) (MIT) |
 | This catalog inside the editor, and a `CREDITS.md` for what you use | [Free Game Dev Assets for Godot](../catalog/tools/free-game-dev-assets-godot.md) (MIT; made by this catalog's maintainers) |
 
-Godot **4.4+** ships **Jolt Physics** as a built-in option — prefer the engine docs over third-party mirrors when configuring.
+Godot **4.4+** ships **Jolt Physics** as a built-in option. Prefer the engine docs over third-party mirrors when configuring.
 
 ## Art pipeline tips (Blender → Godot)
 
 - Export **glTF**; keep collision-friendly meshes (convex pieces / primitives) separate from render meshes where possible.
-- Blender **Cell Fracture** (and similar) for pre-baked debris — keep fragment counts modest for runtime physics (visual grit via particles).
+- Blender **Cell Fracture** (and similar) for pre-baked debris. Keep fragment counts modest for runtime physics (visual grit via particles).
 - Prefer trusted CC0 kits over anonymous “destructible mega packs.”
 
 ## Hygiene

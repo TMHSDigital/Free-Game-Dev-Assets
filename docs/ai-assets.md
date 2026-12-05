@@ -1,4 +1,4 @@
-# AI-generated assets — catalog policy
+# AI-generated assets: catalog policy
 
 Last reviewed 2026-11-03. Court rulings and platform rules on AI content change quickly: **re-verify** dates and rulings before relying on them.
 
@@ -6,7 +6,7 @@ Last reviewed 2026-11-03. Court rulings and platform rules on AI content change 
 
 1. **Prefer human-authored CC0 / clear commercial licenses** for default recommendations.
 2. **Label AI tooling** clearly (`tags: [ai-generated]`) when an entry is primarily generative.
-3. **Do not treat “public domain because AI” as a shipping strategy** — platform rules (Steam disclosure), training-data risk, and publicity/voice rights still apply.
+3. **Do not treat “public domain because AI” as a shipping strategy.** Platform rules (Steam disclosure), training-data risk, and publicity/voice rights still apply.
 4. **Exclude free-tier cloud TTS/voice** that is non-commercial (ElevenLabs-class) from “commercial OK” lists.
 5. **Prefer local permissive models** (Apache 2.0 / MIT) when synthetic VO is needed.
 
@@ -22,7 +22,7 @@ Last reviewed 2026-11-03. Court rulings and platform rules on AI content change 
   help of AI tools during development" and "Live-Generated", content made while the game
   runs, for which "you'll need to tell us what kind of guardrails you're putting on your
   AI to ensure it's not generating illegal content."
-- **US copyright**: research cites human-authorship requirements for registration; pure machine output may be unprotected — that does **not** clear third-party training-data or likeness claims.
+- **US copyright**: research cites human-authorship requirements for registration; pure machine output may be unprotected. That does **not** clear third-party training-data or likeness claims.
 - **Voice/likeness**: generating a real performer’s voice without rights is high risk regardless of model license.
 
 ## What an `ai-generated` entry obliges you to disclose

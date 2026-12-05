@@ -93,11 +93,11 @@ A pull request also gets a table on its run's summary page listing every licence
 ## License verification checklist
 
 - [ ] License text or badge visible on the source
-- [ ] Commercial use explicitly allowed (or marked false) — **free download ≠ commercial**
+- [ ] Commercial use explicitly allowed (or marked false): **free download ≠ commercial**
 - [ ] Interactive/game use confirmed, not just "commercial use" in the abstract (see [`docs/game-vs-video-licensing.md`](docs/game-vs-video-licensing.md))
 - [ ] Attribution / share-alike / NC / ND flags recorded
 - [ ] Marketplace EULA checked if Unity/Fab/Unreal/itch
-- [ ] Supplier looks reputable (not an anonymous laundering risk — see [`docs/provenance.md`](docs/provenance.md))
+- [ ] Supplier looks reputable (not an anonymous laundering risk; see [`docs/provenance.md`](docs/provenance.md))
 - [ ] Not on the [`docs/high-risk.md`](docs/high-risk.md) blocklist (MB-Lab, default Shadertoy, ND music, Unity Companion, GTA/FiveM rips, etc.)
 - [ ] Entry does not claim rights we don’t have
 - [ ] Tool entries distinguish **software license** from **exported asset** ownership
