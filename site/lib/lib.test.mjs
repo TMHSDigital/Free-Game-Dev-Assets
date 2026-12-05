@@ -1917,7 +1917,11 @@ await section("local preview server", async () => {
 await section("shared page chrome", async () => {
   const { siteHeaderHtml, siteFooterHtml, PREVIEW_CREDIT_LINE: credit } = await import("./shared.mjs");
   const deep = siteHeaderHtml({ root: "../../", repo: "https://github.com/o/r" });
-  for (const a of ["#catalog", "#stacks", "#starters", "#guides"]) has(`chrome: header links ${a} at depth 2`, deep, `href="../../${a}"`);
+  for (const a of ["#stacks", "#guides", "guide/data/"]) has(`chrome: header links ${a} at depth 2`, deep, `href="../../${a}"`);
+  has("chrome: header search opens the catalog at depth 2", deep, 'action="../../#catalog" method="get"');
+  lacks("chrome: only the homepage search drives the catalog in place", deep, 'id="search"');
+  has("chrome: homepage header carries the catalog search", siteHeaderHtml({ root: "", repo: "x", total: 9 }), '<input id="search" name="q"');
+  has("chrome: placeholder counts the sources", siteHeaderHtml({ root: "", repo: "x", total: 9 }), 'placeholder="Search 9 sources…"');
   has("chrome: header brand at depth 2", deep, '<a class="brand" href="../../">');
   has("chrome: header repo link", deep, 'href="https://github.com/o/r" rel="noopener noreferrer"');
   has("chrome: header brand at depth 1", siteHeaderHtml({ root: "../", repo: "x" }), '<a class="brand" href="../">');

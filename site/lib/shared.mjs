@@ -245,19 +245,29 @@ export function edgeVar(entry) {
 export const PREVIEW_CREDIT_LINE = "Preview images belong to their publishers and are shown under each entry's licence.";
 
 /**
- * The top bar every generated page shares. `root` is the relative path to the
- * site root from the page ("../../" for entry/, "../" for freshness/).
- * site/public/index.html keeps its own copy, since its links are in-page
- * anchors and app.js finds them by id.
+ * The top bar every page shares, search included. `root` is the relative path
+ * to the site root from the page ("../../" for entry/, "../" for freshness/,
+ * "" for the homepage). On the homepage the box is the catalog's own search
+ * (#search, which app.js filters as you type); elsewhere it is a form that
+ * opens the homepage with ?q=, which the catalog reads. Without JavaScript
+ * both submit the same way. `total` puts the source count in the placeholder.
  */
-export function siteHeaderHtml({ root, repo }) {
+export function siteHeaderHtml({ root, repo, total = null }) {
+  const home = !root;
+  const placeholder = total ? `Search ${total} sources…` : "Search the catalog…";
   return `<header class="topbar">
       <a class="brand" href="${root || "#top"}">Free Game Dev Assets</a>
+      <form class="header-search" id="search-form" role="search" action="${root || "./"}#catalog" method="get">
+        <label class="search-field">
+          <span class="sr-only">Search the catalog</span>
+          <input${home ? ' id="search"' : ""} name="q" maxlength="200" type="search" placeholder="${esc(placeholder)}" autocomplete="off" />
+          <kbd class="search-key" aria-hidden="true">/</kbd>
+        </label>
+      </form>
       <nav class="topnav" aria-label="Primary">
-        <a href="${root}#catalog">Catalog</a>
         <a href="${root}#stacks">Stacks</a>
-        <a href="${root}#starters">Starters</a>
         <a href="${root}#guides">Guides</a>
+        <a href="${root}guide/data/">For agents</a>
         <a href="${esc(repo)}" rel="noopener noreferrer">GitHub</a>
         <button type="button" class="theme-toggle" id="theme-toggle" hidden>Light</button>
         <span class="nav-sponsor">${sponsorButtonHtml()}</span>

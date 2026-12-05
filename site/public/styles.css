@@ -178,100 +178,6 @@ code {
   color: var(--ink);
 }
 
-.hero {
-  width: min(100%, var(--max));
-  margin: 0 auto;
-  padding: 2.75rem clamp(1rem, 3vw, 1.5rem) 1.5rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.hero h1 {
-  margin: 0;
-  max-width: 12ch;
-  font-size: clamp(2.4rem, 7vw, 3.6rem);
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-  font-weight: 700;
-}
-
-.hero-lead {
-  margin: 1rem 0 0;
-  max-width: 36rem;
-  color: var(--muted);
-  font-size: 1.05rem;
-}
-
-/* One real entry under the search: what every entry records. */
-.hero-example {
-  max-width: 34rem;
-  margin: 1.5rem auto 0;
-  padding: 0.9rem 1.1rem;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  text-align: left;
-}
-
-.hero-example figcaption {
-  font-family: var(--font);
-  font-size: 0.72rem;
-  color: var(--muted);
-}
-
-.hero-example p {
-  margin: 0;
-}
-
-.hero-example-name {
-  margin-top: 0.35rem !important;
-  font-weight: 600;
-}
-
-.hero-example-name a {
-  color: var(--ink);
-}
-
-.hero-example-facts {
-  font-family: var(--font);
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.hero-example-quote {
-  margin: 0.55rem 0;
-  padding-left: 0.7rem;
-  border-left: 3px solid var(--accent);
-  font-size: 1rem;
-}
-
-.hero-example-meta {
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-
-.hero-example-meta a:last-child {
-  white-space: nowrap;
-}
-
-.hero-search {
-  display: flex;
-  gap: 0.5rem;
-  max-width: 34rem;
-  margin: 1.35rem 0 0;
-}
-
-.hero-search .search-field {
-  flex: 1;
-  min-width: 0;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-  margin: 1.35rem 0 0;
-}
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -353,18 +259,6 @@ code {
   font-size: 0.82rem;
   color: var(--muted);
   white-space: nowrap;
-}
-
-.controls {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: grid;
-  gap: 0.65rem;
-  margin-bottom: 1rem;
-  padding: 0.75rem 0;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
 }
 
 .search-field input {
@@ -1166,79 +1060,6 @@ input:focus-visible,
 
   .to-top {
     padding: 0.5rem 0.7rem;
-  }
-}
-
-/* The filter disclosure exists for small screens, and for the docked bar on
-   wider ones (app.js adds .is-docked once the bar sticks to the top). app.js
-   unhides it and folds the panel; everything but the result count (the live
-   region) hides while folded. */
-.filters-toggle {
-  display: none;
-}
-
-.controls.is-docked .filters-toggle:not([hidden]) {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  min-height: 36px;
-  padding: 0.3rem 0.8rem;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.controls.is-docked.is-collapsed #category-filters,
-.controls.is-docked.is-collapsed #meta-filters > :not(.result-count) {
-  display: none;
-}
-
-@media (max-width: 640px) {
-  .filters-toggle:not([hidden]) {
-    display: inline-flex;
-    align-items: center;
-    justify-self: start;
-    min-height: 44px;
-    padding: 0.4rem 0.8rem;
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--ink);
-    font: inherit;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .filters-toggle::after {
-    content: "";
-    width: 0.4rem;
-    height: 0.4rem;
-    margin-left: 0.55rem;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    transform: translateY(-2px) rotate(45deg);
-  }
-
-  .filters-toggle[aria-expanded="true"]::after {
-    transform: translateY(2px) rotate(-135deg);
-  }
-
-  .controls.is-collapsed #category-filters,
-  .controls.is-collapsed #meta-filters > :not(.result-count) {
-    display: none;
-  }
-}
-
-/* On a phone the wrapped filter panel is about 530px tall, two thirds of the
-   screen, and pinning it left a strip for the entries. Small or short screens
-   scroll it away with the page instead; the floating Search button brings it back. */
-@media (max-width: 640px), (max-height: 600px) {
-  .controls {
-    position: static;
   }
 }
 
@@ -2082,149 +1903,11 @@ input:focus-visible,
   }
 }
 
-/* Hero (site refresh): the count and the promise in two lines, then a
-   filmstrip of real previews so the first screen shows assets. */
-.hero h1 {
-  max-width: 26ch;
-  font-size: clamp(1.9rem, 4.5vw, 2.75rem);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-.hero .freshness-line {
-  margin-top: 1rem;
-}
-
-/* The hero reads as one centred block over the full-width filmstrip. The
-   rule under it (and over the footer) is inset by the padding so it ends at
-   the content edge, like every other rule on the page. */
-.hero {
-  --pad-x: clamp(1rem, 3vw, 1.5rem);
-  text-align: center;
-  border-bottom: 0;
-  background: linear-gradient(var(--line), var(--line)) bottom center / calc(100% - 2 * var(--pad-x)) 1px no-repeat;
-}
-
-.hero h1,
-.hero-lead,
-.hero-search,
-.hero .freshness-line {
-  margin-inline: auto;
-}
-
-/* One line per sentence, each balanced on its own, so a narrow screen
-   never strands the last word of the promise. */
-.hero-line {
-  display: block;
-  text-wrap: balance;
-}
-
-.hero-actions {
-  justify-content: center;
-}
-
-.hero .freshness-line {
-  max-width: 40rem;
-}
-
-.filmstrip {
-  display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  gap: 4px;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.filmstrip li {
-  margin: 0;
-}
-
-.filmstrip a {
-  display: block;
-  aspect-ratio: 1;
-  border-radius: 6px;
-  overflow: hidden;
-  background: var(--line);
-}
-
-.filmstrip img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.filmstrip a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-@media (max-width: 640px) {
-  .filmstrip {
-    display: flex;
-    gap: 6px;
-    margin-inline: calc(-1 * clamp(1rem, 3vw, 1.5rem));
-    padding-inline: clamp(1rem, 3vw, 1.5rem);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  .filmstrip li {
-    flex: 0 0 72px;
-    scroll-snap-align: start;
-  }
-}
-
 /* A note is a note: no coloured side tab. */
 .filter-note {
   border: 1px solid var(--line);
   border-left: 1px solid var(--line);
   border-radius: 8px;
-}
-
-/* The header on a phone: brand on its own row, then the links, tall enough
-   to tap. They wrap rather than scroll, so Sponsor is never cut off out of
-   sight (a sideways scroll gave no cue that it was there). */
-@media (max-width: 640px) {
-  .topbar {
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 1rem;
-    padding-block: 0.5rem;
-  }
-
-  .brand {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .topnav {
-    flex: 1 0 100%;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 0 24px;
-    white-space: nowrap;
-  }
-
-  .topnav a:not(.sponsor-button) {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0;
-  }
-
-  .topnav .sponsor-button {
-    min-height: 44px;
-  }
-
-  .nav-sponsor {
-    display: inline-flex;
-    align-items: center;
-  }
 }
 
 /* The floating "Search" button sits bottom-left, away from the card links,
@@ -2427,4 +2110,442 @@ body.card-focus .to-top {
   align-items: baseline;
   margin: 0.25rem 0 0;
   font-size: 0.9rem;
+}
+
+
+/* ------------------------------------------------------------------ *
+ * Workbench layout: a sticky header with the search on every page;
+ * on the homepage a sidebar of categories, filters and shortcuts beside
+ * the results. Below 960px the sidebar folds behind a Filters button and
+ * the header scrolls away with the page.
+ * ------------------------------------------------------------------ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  min-height: var(--header-h);
+  padding: 0.45rem clamp(1rem, 2.5vw, 1.5rem);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  white-space: nowrap;
+  font-size: 0.98rem;
+}
+
+.header-search {
+  flex: 1 1 24rem;
+  max-width: 34rem;
+  margin: 0;
+}
+
+.header-search input {
+  padding: 0.42rem 2.4rem 0.42rem 0.7rem;
+  border: 1px solid var(--control-line);
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 0.92rem;
+}
+
+.header-search input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.topnav {
+  flex-wrap: nowrap;
+  margin-left: auto;
+  gap: 0.6rem 1rem;
+  white-space: nowrap;
+}
+
+.topnav a {
+  font-size: 0.88rem;
+}
+
+.workbench {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+.sidebar {
+  position: sticky;
+  top: var(--header-h);
+  align-self: start;
+  height: calc(100vh - var(--header-h));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.75rem 0.75rem 2rem;
+  border-right: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+
+.side-head {
+  margin: 1.1rem 0.5rem 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.controls > .side-head:first-child {
+  margin-top: 0.35rem;
+}
+
+.side-cats {
+  display: grid;
+  gap: 1px;
+}
+
+.side-cats .chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.3rem 0.5rem;
+  border: 0;
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: left;
+  text-decoration: none;
+}
+
+.side-cats .chip:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.side-cats .chip.is-active {
+  background: var(--raised);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--ink);
+}
+
+.side-cats .chip.is-empty:not(.is-active) {
+  border-style: none;
+  opacity: 1;
+  text-decoration: line-through;
+  text-decoration-color: var(--line);
+}
+
+.side-cats .chip-count {
+  margin-left: 0.5rem;
+  font-size: 0.85em;
+}
+
+.sidebar .meta-filters {
+  display: block;
+}
+
+.sidebar .filter-switches {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0 0.5rem;
+}
+
+.sidebar .check {
+  font-size: 0.88rem;
+}
+
+.more-filters {
+  margin-top: 0.75rem;
+}
+
+.more-filters > summary {
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.more-filters > summary:hover {
+  background: var(--surface);
+}
+
+.more-filters > .filter-switches {
+  margin: 0.4rem 0 0.6rem;
+}
+
+.sidebar .filter-selects {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0 0.5rem;
+}
+
+.sidebar .filter-selects .sort-field {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.2rem;
+}
+
+.sidebar .filter-selects .sort-field span {
+  font-size: 0.78rem;
+}
+
+.sidebar .filter-note {
+  margin: 0.5rem 0.5rem 0;
+  font-size: 0.8rem;
+}
+
+.side-links {
+  display: grid;
+  gap: 1px;
+}
+
+.side-links a {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.side-links a:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.sidebar .filters-toggle {
+  display: none;
+}
+
+.workbench > main {
+  min-width: 0;
+}
+
+.workbench .section {
+  width: auto;
+  max-width: 64rem;
+  margin: 0;
+  padding: 1.5rem clamp(1rem, 2.5vw, 2rem);
+}
+
+.workbench .catalog.section {
+  max-width: none;
+  padding-top: 1.25rem;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.intro-lead {
+  max-width: 44rem;
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+}
+
+.intro .freshness-line {
+  max-width: 44rem;
+  margin: 0.5rem 0 0;
+  text-align: left;
+}
+
+.results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 1.25rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.results-bar .result-count {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.results-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.catalog-blurb {
+  margin: 0.5rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.catalog .view-actions,
+.catalog .current-group,
+.catalog .active-filters {
+  margin-top: 0.5rem;
+}
+
+.catalog .legend {
+  margin: 0.75rem 0;
+}
+
+.catalog .shortlist {
+  margin: 0.75rem 0;
+}
+
+/* Anchors land below the sticky header, not under it. */
+.group-heading,
+.entry-card,
+.section {
+  scroll-margin-top: calc(var(--header-h) + 0.75rem);
+}
+
+/* The floating Search button is for small screens, where the header scrolls away. */
+@media (min-width: 960px) {
+  .to-top {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .topnav a[href$="#stacks"],
+  .topnav a[href$="#guides"] {
+    display: none;
+  }
+}
+
+@media (max-width: 959px) {
+  .topbar {
+    position: static;
+    flex-wrap: wrap;
+    padding-block: 0.4rem 0.6rem;
+  }
+
+  .header-search {
+    order: 3;
+    flex: 1 0 100%;
+    max-width: none;
+  }
+
+  .header-search input {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+
+  .topnav a:not(.sponsor-button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    overflow: visible;
+    padding: 0.75rem clamp(1rem, 2.5vw, 2rem);
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sidebar .filters-toggle:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--control-line);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .sidebar .filters-toggle::after {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-left: 0.55rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  .sidebar .filters-toggle[aria-expanded="true"]::after {
+    transform: translateY(2px) rotate(-135deg);
+  }
+
+  .sidebar.is-collapsed > :not(.filters-toggle) {
+    display: none;
+  }
+
+  .side-cats {
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  }
+
+  .side-cats .chip,
+  .side-links a {
+    min-height: 40px;
+    align-items: center;
+  }
+
+  .group-heading,
+  .entry-card,
+  .section {
+    scroll-margin-top: 0.75rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .topnav {
+    gap: 0 0.9rem;
+  }
+
+  .topnav a[href$="guide/data/"] {
+    display: none;
+  }
+}
+
+.intro .freshness-line {
+  font-size: 0.85rem;
+}
+
+.intro .freshness-line strong {
+  font-weight: 600;
+}
+
+.intro .freshness-line a {
+  color: var(--muted);
+}
+
+.intro .freshness-line a:hover {
+  color: var(--ink);
+}
+
+/* On a phone the first result should be on the first screen: the count and
+   the freshness notes stay on wider screens and on the freshness page. */
+@media (max-width: 640px) {
+  .intro .freshness-line,
+  .catalog-blurb {
+    display: none;
+  }
+
+  .intro-lead {
+    font-size: 0.95rem;
+  }
+
+  .results-bar {
+    margin-top: 0.85rem;
+  }
 }

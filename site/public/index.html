@@ -10,166 +10,131 @@
     />
     <!--HEAD_META-->
   </head>
-  <body>
-    <a class="skip-link" href="#catalog">Skip to catalog</a>
+  <body class="home">
+    <a class="skip-link" href="#catalog">Skip to results</a>
 
     <!--SITE_HEADER-->
 
-    <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title"><span class="hero-line"><!--HERO_COUNT--> free assets and tools.</span> <span class="hero-line">Every licence read at the source.</span></h1>
-        <p class="hero-lead">
-          3D, 2D, characters, animation, environment, audio, video, fonts,
-          shaders and tools, with commercial use and attribution spelled out per entry.
-        </p>
-        <!-- Without JavaScript this loads ?q=... at #catalog, which the catalog reads. -->
-        <form class="hero-search" id="hero-search-form" role="search" action="./#catalog" method="get">
-          <label class="search-field">
-            <span class="sr-only">Search the catalog</span>
-            <input id="hero-search" name="q" maxlength="200" type="search" placeholder="Pixel tileset, footsteps, CC0 fonts…" autocomplete="off" />
-          </label>
-          <button class="btn" type="submit">Search</button>
-        </form>
-        <p class="hero-actions">
-          <a class="text-link" href="#catalog">Browse the catalog</a>
-          <a class="text-link" href="#starters">Jump to safe starters</a>
-        </p>
-        <!--HERO_EXAMPLE-->
-        <p class="freshness-line"><!--FRESHNESS_LINE--> <!--NEW_LINE--></p>
-        <!--FILMSTRIP-->
-      </section>
-
-      <section class="section" id="stacks" aria-labelledby="stacks-title">
-        <div class="section-head">
-          <h2 id="stacks-title">Starter stacks</h2>
-          <p>One pick per need for a kind of game, and what the whole set owes.</p>
-        </div>
-        <ul class="stack-list"><!--STACK_ROWS--></ul>
-        <h3 class="guide-subhead" id="alternatives-title">Or start from a paid tool you want to replace</h3>
-        <ul class="guide-list" aria-labelledby="alternatives-title"><!--ALTERNATIVE_ROWS--></ul>
-      </section>
-
-      <section class="section" id="starters" aria-labelledby="starters-title">
-        <div class="section-head">
-          <h2 id="starters-title">Safe starting points</h2>
-          <p>High-signal CC0 / clearly permissive sources for early production.</p>
-        </div>
-        <table class="starter-table" id="starter-table">
-          <thead>
-            <tr>
-              <th scope="col">Need</th>
-              <th scope="col">Source</th>
-              <th scope="col">Licence</th>
-            </tr>
-          </thead>
-          <tbody><!--STARTER_ROWS--></tbody>
-        </table>
-      </section>
-
-      <section class="section" id="catalog" aria-labelledby="catalog-title">
-        <div class="section-head">
-          <h2 id="catalog-title">Catalog</h2>
-          <p id="catalog-blurb"><!--CATALOG_BLURB--></p>
-        </div>
-
-        <details class="legend">
-          <summary>What the labels mean</summary>
-          <dl>
-            <div><dt>active</dt><dd>Licence spot-checked at the source; the entry carries dated evidence.</dd></div>
-            <div><dt>needs-review</dt><dd>Useful, but a real question is open. Verify before you ship.</dd></div>
-            <div><dt>per-item</dt><dd>An aggregator: the licence is set per file or listing. Read each item's licence before you use it.</dd></div>
-            <div><dt>deprecated</dt><dd>Kept for history only. Hidden unless you turn it on.</dd></div>
-            <div><dt>commercial OK</dt><dd>The source grants commercial use.</dd></div>
-            <div><dt>per-file review</dt><dd>An aggregator. Some files qualify, some do not. Check each one.</dd></div>
-            <div><dt>commercial ?</dt><dd>The source does not say plainly. Treat as unresolved.</dd></div>
-            <div><dt>verified date</dt><dd>When someone last read the licence at the source. Older than a year is worth re-checking yourself.</dd></div>
-            <div><dt>camera view</dt><dd>Only 2D and UI entries record one; 3D sources are left out when a view is chosen.</dd></div>
-          </dl>
-          <p>Fuller guidance is in the <a href="#guides">guides</a>.</p>
-        </details>
-
-        <div class="controls" role="search">
-          <label class="search-field">
-            <span class="sr-only">Search catalog</span>
-            <input
-              id="search"
-              maxlength="200"
-              type="search"
-              placeholder="Name, license, tag, format…"
-              autocomplete="off"
-            />
-            <kbd class="search-key" aria-hidden="true">/</kbd>
-          </label>
-
-          <button type="button" class="filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="category-filters meta-filters" hidden>Filters</button>
-
-          <div class="filter-row" id="category-filters" role="group" aria-label="Filter by category"><!--CATEGORY_CHIPS--></div>
+    <div class="workbench">
+      <aside class="sidebar" id="sidebar" aria-label="Filters and shortcuts">
+        <button type="button" class="filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filter-panel" hidden>Filters</button>
+        <div class="controls" id="filter-panel">
+          <h2 class="side-head" id="categories-title">Categories</h2>
+          <div class="filter-row side-cats" id="category-filters" role="group" aria-labelledby="categories-title"><!--CATEGORY_CHIPS--></div>
 
           <div class="filter-row meta-filters" id="meta-filters" role="group" aria-label="Filter by status and terms">
+            <h2 class="side-head">Licence terms</h2>
             <div class="filter-switches">
-            <label class="check">
-              <input type="checkbox" id="filter-active" checked />
-              Active
-            </label>
-            <label class="check">
-              <input type="checkbox" id="filter-review" checked />
-              Needs review
-            </label>
-            <label class="check" title="Aggregators whose licence is set per file or listing">
-              <input type="checkbox" id="filter-peritem" checked />
-              Per item
-            </label>
-            <label class="check">
-              <input type="checkbox" id="filter-deprecated" />
-              Deprecated
-            </label>
-            <label class="check">
-              <input type="checkbox" id="filter-commercial" aria-describedby="commercial-note" />
-              Commercial OK
-            </label>
-            <label class="check">
-              <input type="checkbox" id="filter-no-attr" />
-              No attribution
-            </label>
+              <label class="check">
+                <input type="checkbox" id="filter-commercial" aria-describedby="commercial-note" />
+                Commercial OK
+              </label>
+              <label class="check">
+                <input type="checkbox" id="filter-no-attr" />
+                No attribution
+              </label>
             </div>
-            <div class="filter-selects">
-            <label class="check sort-field">
-              <span>Camera view</span>
-              <select id="perspective" aria-describedby="perspective-note">
-                <option value="any">Any (2D only when set)</option>
-              </select>
-            </label>
-            <label class="check sort-field" title="Licence family, from each entry's license field">
-              <span>Licence</span>
-              <select id="license-family">
-                <option value="any">Any</option>
-              </select>
-            </label>
-            <label class="check sort-field" title="How recently someone re-read the licence at the source (each entry's verified date)">
-              <span>Licence read</span>
-              <select id="fresh">
-                <option value="any">Any time</option>
-              </select>
-            </label>
-            <label class="check sort-field" title="Hides projects, addons and plugins for another engine and assets licensed for one engine only, and lists ones made for this engine first">
-              <span>Engine</span>
-              <select id="engine">
-                <option value="any">Any</option>
-              </select>
-            </label>
-            <label class="check sort-field" title="How the source reaches you: an app, a web tool, a library or an engine addon">
-              <span>Delivery</span>
-              <select id="delivery">
-                <option value="any">Any</option>
-              </select>
-            </label>
-            <label class="check sort-field" title="Entries offering at least one of these formats">
-              <span>Format</span>
-              <select id="format-group">
-                <option value="any">Any</option>
-              </select>
-            </label>
-            <label class="check sort-field">
+            <p class="filter-note" id="commercial-note" hidden>
+              Commercial OK also keeps per-file review sources: aggregators where
+              some files allow commercial use and some do not. Check the licence
+              of each file you take.
+            </p>
+
+            <details class="more-filters">
+              <summary>More filters</summary>
+              <div class="filter-switches">
+                <label class="check">
+                  <input type="checkbox" id="filter-active" checked />
+                  Active
+                </label>
+                <label class="check">
+                  <input type="checkbox" id="filter-review" checked />
+                  Needs review
+                </label>
+                <label class="check" title="Aggregators whose licence is set per file or listing">
+                  <input type="checkbox" id="filter-peritem" checked />
+                  Per item
+                </label>
+                <label class="check">
+                  <input type="checkbox" id="filter-deprecated" />
+                  Deprecated
+                </label>
+              </div>
+              <div class="filter-selects">
+                <label class="check sort-field" title="Licence family, from each entry's license field">
+                  <span>Licence</span>
+                  <select id="license-family">
+                    <option value="any">Any</option>
+                  </select>
+                </label>
+                <label class="check sort-field" title="How the source reaches you: an app, a web tool, a library or an engine addon">
+                  <span>Delivery</span>
+                  <select id="delivery">
+                    <option value="any">Any</option>
+                  </select>
+                </label>
+                <label class="check sort-field" title="Hides projects, addons and plugins for another engine and assets licensed for one engine only, and lists ones made for this engine first">
+                  <span>Engine</span>
+                  <select id="engine">
+                    <option value="any">Any</option>
+                  </select>
+                </label>
+                <label class="check sort-field" title="Entries offering at least one of these formats">
+                  <span>Format</span>
+                  <select id="format-group">
+                    <option value="any">Any</option>
+                  </select>
+                </label>
+                <label class="check sort-field">
+                  <span>Camera view</span>
+                  <select id="perspective" aria-describedby="perspective-note">
+                    <option value="any">Any (2D only when set)</option>
+                  </select>
+                </label>
+                <label class="check sort-field" title="How recently someone re-read the licence at the source (each entry's verified date)">
+                  <span>Licence read</span>
+                  <select id="fresh">
+                    <option value="any">Any time</option>
+                  </select>
+                </label>
+              </div>
+              <p class="filter-note" id="perspective-note" hidden>
+                Camera view keeps only the 2D and UI entries that record one
+                (top-down, 3/4, side-scroller or flat UI). 3D and character sources
+                carry no view and are left out while one is chosen.
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <nav class="side-links" aria-labelledby="start-title">
+          <h2 class="side-head" id="start-title">Start here</h2>
+          <a href="#stacks">Starter stacks</a>
+          <a href="#starters">Safe first picks</a>
+          <a href="#alternatives-title">Replace a paid tool</a>
+          <a href="#guides">Guides</a>
+          <a href="freshness/">Licence freshness</a>
+        </nav>
+        <nav class="side-links" aria-labelledby="agents-title">
+          <h2 class="side-head" id="agents-title">For agents and scripts</h2>
+          <a href="guide/data/">Use the data</a>
+          <a href="llms.txt">llms.txt</a>
+          <a href="data.json">data.json</a>
+          <a href="catalog.csv">catalog.csv</a>
+        </nav>
+      </aside>
+
+      <main id="top">
+        <section class="section catalog" id="catalog" aria-labelledby="catalog-title">
+          <div class="intro">
+            <h1 id="catalog-title">Free game assets and tools you can ship with</h1>
+            <p class="intro-lead"><!--HERO_COUNT--> sources. We read every licence at the source and quote it, so you know what you can sell and who to credit before you download anything.</p>
+            <p class="freshness-line"><!--FRESHNESS_LINE--> <!--NEW_LINE--></p>
+          </div>
+
+          <div class="results-bar">
+            <p class="result-count" id="result-count" aria-live="polite" tabindex="-1"><!--RESULT_COUNT--></p>
+            <label class="sort-field results-sort">
               <span>Sort</span>
               <select id="sort">
                 <option value="name">Name, best match first</option>
@@ -178,66 +143,96 @@
                 <option value="added">Recently added</option>
               </select>
             </label>
-            </div>
-            <p class="result-count" id="result-count" aria-live="polite" tabindex="-1"><!--RESULT_COUNT--></p>
-            <p class="view-actions" id="view-actions" hidden>
-              <button type="button" class="link-button" id="copy-view-link">Copy link to this view</button>
-              <button type="button" class="link-button" data-results-export="csv">Download these (CSV)</button>
-              <button type="button" class="link-button" data-results-export="json">Download these (JSON)</button>
-              <span class="copy-status" id="view-actions-status" role="status"></span>
-            </p>
-            <p class="current-group" id="current-group"></p>
           </div>
-
-          <p class="filter-note" id="perspective-note" hidden>
-            Camera view keeps only the 2D and UI entries that record one
-            (top-down, 3/4, side-scroller or flat UI). 3D and character sources
-            carry no view and are left out while one is chosen.
+          <p class="catalog-blurb" id="catalog-blurb"><!--CATALOG_BLURB--></p>
+          <p class="view-actions" id="view-actions" hidden>
+            <button type="button" class="link-button" id="copy-view-link">Copy link to this view</button>
+            <button type="button" class="link-button" data-results-export="csv">Download these (CSV)</button>
+            <button type="button" class="link-button" data-results-export="json">Download these (JSON)</button>
+            <span class="copy-status" id="view-actions-status" role="status"></span>
           </p>
-          <p class="filter-note" id="commercial-note" hidden>
-            Commercial OK also keeps per-file review sources: aggregators where
-            some files allow commercial use and some do not. Check the licence
-            of each file you take.
-          </p>
-
+          <p class="current-group" id="current-group"></p>
           <div class="filter-row active-filters" id="active-filters" hidden></div>
-        </div>
 
-        <section class="shortlist" id="shortlist" aria-labelledby="shortlist-title" tabindex="-1" hidden>
-          <h3 id="shortlist-title">Your shortlist (<span id="shortlist-count">0</span>)</h3>
-          <p class="filter-note">Kept in this browser only. The CREDITS file lists what these entries owe: credit lines, notices to keep, files to check one by one, and open questions.</p>
-          <ul class="shortlist-items" id="shortlist-items"></ul>
-          <div class="shortlist-owes" id="shortlist-owes" aria-label="What these entries owe"></div>
-          <p class="shortlist-actions">
-            <button type="button" class="btn-ghost" data-shortlist-action="md">Download CREDITS.md</button>
-            <button type="button" class="btn-ghost" data-shortlist-action="txt">Download CREDITS.txt</button>
-            <button type="button" class="btn-ghost" data-shortlist-action="opml" title="Import into a feed reader to hear when any of these licences changes">Follow licence changes (OPML)</button>
-            <button type="button" class="link-button" data-shortlist-action="clear">Clear shortlist</button>
+          <details class="legend">
+            <summary>What the labels mean</summary>
+            <dl>
+              <div><dt>active</dt><dd>Licence spot-checked at the source; the entry carries dated evidence.</dd></div>
+              <div><dt>needs-review</dt><dd>Useful, but a real question is open. Verify before you ship.</dd></div>
+              <div><dt>per-item</dt><dd>An aggregator: the licence is set per file or listing. Read each item's licence before you use it.</dd></div>
+              <div><dt>deprecated</dt><dd>Kept for history only. Hidden unless you turn it on.</dd></div>
+              <div><dt>commercial OK</dt><dd>The source grants commercial use.</dd></div>
+              <div><dt>per-file review</dt><dd>An aggregator. Some files qualify, some do not. Check each one.</dd></div>
+              <div><dt>commercial ?</dt><dd>The source does not say plainly. Treat as unresolved.</dd></div>
+              <div><dt>verified date</dt><dd>When someone last read the licence at the source. Older than a year is worth re-checking yourself.</dd></div>
+              <div><dt>camera view</dt><dd>Only 2D and UI entries record one; 3D sources are left out when a view is chosen.</dd></div>
+            </dl>
+            <p>Fuller guidance is in the <a href="#guides">guides</a>.</p>
+          </details>
+
+          <section class="shortlist" id="shortlist" aria-labelledby="shortlist-title" tabindex="-1" hidden>
+            <h2 id="shortlist-title">Your shortlist (<span id="shortlist-count">0</span>)</h2>
+            <p class="filter-note">Kept in this browser only. The CREDITS file lists what these entries owe: credit lines, notices to keep, files to check one by one, and open questions.</p>
+            <ul class="shortlist-items" id="shortlist-items"></ul>
+            <div class="shortlist-owes" id="shortlist-owes" aria-label="What these entries owe"></div>
+            <p class="shortlist-actions">
+              <button type="button" class="btn-ghost" data-shortlist-action="md">Download CREDITS.md</button>
+              <button type="button" class="btn-ghost" data-shortlist-action="txt">Download CREDITS.txt</button>
+              <button type="button" class="btn-ghost" data-shortlist-action="opml" title="Import into a feed reader to hear when any of these licences changes">Follow licence changes (OPML)</button>
+              <button type="button" class="link-button" data-shortlist-action="clear">Clear shortlist</button>
+            </p>
+            <p class="filter-note" id="shortlist-storage" hidden>This browser is not saving site data, so the shortlist lasts only until you leave the page.</p>
+          </section>
+
+          <div class="entry-list" id="entry-grid"><!--ENTRY_ROWS--></div>
+          <p class="empty" id="empty-state" hidden>
+            Nothing matches that.
+            <button type="button" class="link-button" id="empty-reset">Clear all filters</button>
+            or try fewer words.
+            <span class="empty-suggest" id="empty-suggest" hidden></span>
+            <span class="empty-next">
+              Still missing? <a id="empty-request" href="<!--REPO_URL-->/issues/new?template=request-asset.yml" rel="noopener noreferrer">Ask for it</a>,
+              or if you know a free source, <a id="empty-new-source" href="<!--REPO_URL-->/issues/new?template=new-source.yml" rel="noopener noreferrer">send it our way</a>.
+            </span>
           </p>
-          <p class="filter-note" id="shortlist-storage" hidden>This browser is not saving site data, so the shortlist lasts only until you leave the page.</p>
         </section>
 
-        <div class="entry-list" id="entry-grid"><!--ENTRY_ROWS--></div>
-        <p class="empty" id="empty-state" hidden>
-          No entries match these filters.
-          <button type="button" class="link-button" id="empty-reset">Clear all filters</button>
-          to see the whole catalog.
-          <span class="empty-suggest" id="empty-suggest" hidden></span>
-          <span class="empty-next">
-            Can't find it? <a id="empty-request" href="<!--REPO_URL-->/issues/new?template=request-asset.yml" rel="noopener noreferrer">Request this asset</a>,
-            or if you know a free source, <a id="empty-new-source" href="<!--REPO_URL-->/issues/new?template=new-source.yml" rel="noopener noreferrer">suggest it</a>.
-          </span>
-        </p>
-      </section>
+        <section class="section" id="stacks" aria-labelledby="stacks-title">
+          <div class="section-head">
+            <h2 id="stacks-title">Starter stacks</h2>
+            <p>Pick the kind of game you're making and get one source per need, plus what the whole set owes.</p>
+          </div>
+          <ul class="stack-list"><!--STACK_ROWS--></ul>
+          <h3 class="guide-subhead" id="alternatives-title">Replacing a paid tool?</h3>
+          <ul class="guide-list" aria-labelledby="alternatives-title"><!--ALTERNATIVE_ROWS--></ul>
+        </section>
 
-      <section class="section" id="guides" aria-labelledby="guides-title">
-        <div class="section-head">
-          <h2 id="guides-title">Guides</h2>
-          <p>Read before shipping a commercial build.</p>
-        </div>
-        <ul class="guide-list" id="guide-list"><!--GUIDE_ROWS--></ul>
-      </section>
-    </main>
+        <section class="section" id="starters" aria-labelledby="starters-title">
+          <div class="section-head">
+            <h2 id="starters-title">Safe first picks</h2>
+            <p>Sources with clear, permissive licences. Good for a first build when you don't want to think about it yet.</p>
+          </div>
+          <table class="starter-table" id="starter-table">
+            <thead>
+              <tr>
+                <th scope="col">Need</th>
+                <th scope="col">Source</th>
+                <th scope="col">Licence</th>
+              </tr>
+            </thead>
+            <tbody><!--STARTER_ROWS--></tbody>
+          </table>
+        </section>
+
+        <section class="section" id="guides" aria-labelledby="guides-title">
+          <div class="section-head">
+            <h2 id="guides-title">Guides</h2>
+            <p>Worth ten minutes before you ship anything commercial.</p>
+          </div>
+          <ul class="guide-list" id="guide-list"><!--GUIDE_ROWS--></ul>
+        </section>
+      </main>
+    </div>
 
     <!--SITE_FOOTER-->
 

@@ -504,17 +504,17 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
    * two meanings is how a filter row stops being readable.
    */
   function syncSpy() {
-    const controls = $(".controls");
+    const bar = $(".topbar");
     // Anchored jumps (chip links, #entry- permalinks) would otherwise land
-    // underneath the sticky filter bar. Its height varies with wrapping, so
-    // publish the measured value and let CSS scroll-margin use it. On small
-    // screens the bar is not sticky, and nothing needs clearing.
-    const stuck = !!controls && getComputedStyle(controls).position === "sticky";
+    // underneath the sticky header. Publish its measured height and let CSS
+    // scroll-margin use it. On small screens the header scrolls away, and
+    // nothing needs clearing.
+    const stuck = !!bar && getComputedStyle(bar).position === "sticky";
     document.documentElement.style.setProperty(
       "--sticky-h",
-      stuck ? `${Math.round(controls.getBoundingClientRect().height)}px` : "0px"
+      stuck ? `${Math.round(bar.getBoundingClientRect().height)}px` : "0px"
     );
-    const cutoff = (stuck ? controls.getBoundingClientRect().bottom : 0) + 8;
+    const cutoff = (stuck ? bar.getBoundingClientRect().bottom : 0) + 8;
     let found = null;
     for (const h of groupHeadings) {
       if (h.getBoundingClientRect().top <= cutoff) found = h.getAttribute("data-cat");
@@ -537,8 +537,8 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
       ticking = false;
       syncSpy();
       const btn = $("#to-top");
-      const controls = $(".controls")?.getBoundingClientRect();
-      // Keep the button out of the way while search or filters are on screen.
+      const controls = $(".topbar")?.getBoundingClientRect();
+      // Keep the button out of the way while the search box is on screen.
       const controlsVisible = controls && controls.top < window.innerHeight && controls.bottom > 0;
       if (btn) btn.hidden = window.scrollY < 600 || !!controlsVisible;
     });
@@ -662,12 +662,13 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
     const search = $("#search");
     search.value = state.q;
 
-    // The hero's search box runs the catalog search in place and moves to the
-    // results; without this script its form loads ?q= at #catalog instead.
-    $("#hero-search-form")?.addEventListener("submit", (e) => {
+    // The header search filters as you type. Enter keeps the view in the
+    // history and moves to the results; without this script the form loads
+    // ?q= at #catalog instead.
+    $("#search-form")?.addEventListener("submit", (e) => {
       e.preventDefault();
-      state.q = $("#hero-search").value;
-      search.value = state.q;
+      clearTimeout(searchTimer);
+      state.q = search.value;
       apply({ push: true });
       $("#catalog").scrollIntoView();
       $("#result-count").focus({ preventScroll: true });
@@ -789,49 +790,19 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
       $("#result-count").focus();
     });
 
-    // On a phone the filter panel is about 530px of chips and checkboxes
-    // between the search box and the first entry. It folds behind a button
-    // there (styles.css); on wider screens the button is not shown. Only
-    // with this script can the panel be folded, so no-script pages keep it.
-    const controls = $(".controls");
+    // On wide screens the filters sit in the sidebar. Below that (styles.css,
+    // 960px) the sidebar folds away behind the Filters button above the
+    // results, so the first entry is not pushed under a screen of chips.
+    // Only with this script can it fold, so no-script pages keep it open.
+    const sidebar = $("#sidebar");
     const toggle = $("#filters-toggle");
     toggle.hidden = false;
-    controls.classList.add("is-collapsed");
+    sidebar.classList.add("is-collapsed");
     toggle.addEventListener("click", () => {
-      const open = controls.classList.toggle("is-collapsed") === false;
+      const open = sidebar.classList.toggle("is-collapsed") === false;
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       onScroll();
     });
-
-    // On wider screens the bar stays sticky, and unfolded it covered about
-    // a quarter of a laptop screen. Once it docks at the top it folds to the
-    // search row and the Filters button, as on a phone; scrolling back up
-    // to it unfolds it again.
-    const wide = matchMedia("(min-width: 641px) and (min-height: 601px)");
-    const sentinel = document.createElement("div");
-    sentinel.setAttribute("aria-hidden", "true");
-    controls.before(sentinel);
-    const setDocked = (docked) => {
-      if (!wide.matches) {
-        controls.classList.remove("is-docked");
-        return;
-      }
-      if (docked === controls.classList.contains("is-docked")) return;
-      controls.classList.toggle("is-docked", docked);
-      controls.classList.toggle("is-collapsed", docked);
-      toggle.setAttribute("aria-expanded", docked ? "false" : "true");
-    };
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([e]) => setDocked(!e.isIntersecting && e.boundingClientRect.top < 0)).observe(sentinel);
-    }
-    wide.addEventListener?.("change", () => {
-      if (!wide.matches) controls.classList.remove("is-docked");
-      else controls.classList.remove("is-collapsed");
-    });
-    if (wide.matches) {
-      controls.classList.remove("is-collapsed");
-      toggle.setAttribute("aria-expanded", "true");
-    }
 
     const top = $("#to-top");
     // Returns to the catalog's search and filters, which on small screens have

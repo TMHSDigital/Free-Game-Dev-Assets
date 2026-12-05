@@ -17,13 +17,13 @@ import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
 import { BROWSER_MODULES, FONT_FILES, PAGE_MODULES, isListed, esc, latestAllowedDate, OG_CARD_NAME, opensearchXml, siteFooterHtml, siteHeaderHtml } from "./lib/shared.mjs";
 import { bodySearchText } from "./lib/search.mjs";
-import { filmstripHtml, groupedEntriesHtml } from "./lib/cards.mjs";
+import { groupedEntriesHtml } from "./lib/cards.mjs";
 import { guidePageHtml } from "./lib/guide-page.mjs";
 import { renderGuide } from "./lib/guide-render.mjs";
 import { categoryPageHtml } from "./lib/category-page.mjs";
 import { alternativesFor, alternativesForCategory, alternativesPageHtml, checkAlternatives } from "./lib/alternatives-page.mjs";
-import { filmstripPick, isAttributionLicence, previewCredit, thumbRelPath } from "./lib/thumbs.mjs";
-import { evidenceSection, summaryFromBody } from "./lib/frontmatter.mjs";
+import { isAttributionLicence, previewCredit, thumbRelPath } from "./lib/thumbs.mjs";
+import { summaryFromBody } from "./lib/frontmatter.mjs";
 import { readCatalog, idMatchesFile } from "./lib/entry-files.mjs";
 import { normalizeEntry, RENDER_REQUIRED } from "./lib/entry-fields.mjs";
 import { cliArgs } from "./lib/cli.mjs";
@@ -44,7 +44,7 @@ import { serviceWorkerJs, webManifest } from "./lib/offline.mjs";
 import { auditPageHtml } from "./lib/audit-page.mjs";
 import { changeEventsFromLog, changesFeedXml } from "./lib/changes.mjs";
 import { badgeSvg } from "./lib/badge.mjs";
-import { alternativeRowsHtml, ATTRIBUTION_RANK, categoryChipsHtml, guideRowsHtml, heroExampleHtml, headMetaHtml, licenseFamily, notFoundHtml, robotsTxt, stackRowsHtml, starterRowsHtml } from "./lib/home-page.mjs";
+import { alternativeRowsHtml, ATTRIBUTION_RANK, categoryChipsHtml, guideRowsHtml, headMetaHtml, licenseFamily, notFoundHtml, robotsTxt, stackRowsHtml, starterRowsHtml } from "./lib/home-page.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -579,10 +579,6 @@ function main() {
   const stamp = payload.generatedAt.slice(0, 10);
   const visible = entries.filter(isListed);
   const fresh = freshnessStats(entries, now);
-  // The hero filmstrip draws from the categories that default to cards.
-  const cardCategories = Object.entries(config.categories)
-    .filter(([, meta]) => meta.view === "cards")
-    .map(([cat]) => cat);
   const substitutions = {
     FRESHNESS_LINE: freshnessLineHtml(fresh, stamp, "freshness/"),
     NEW_LINE: newEntriesLineHtml(visible, stamp),
@@ -593,14 +589,8 @@ function main() {
     ENTRY_ROWS: groupedEntriesHtml(visible, config.categories, { root: "", repo: repoUrl, now }),
     // The headline counts what the catalog lists; deprecated entries are hidden by default.
     HERO_COUNT: String(visible.length),
-    FILMSTRIP: filmstripHtml(filmstripPick(visible, { count: 9, cardCategories }), { root: "" }),
     CATEGORY_CHIPS: categoryChipsHtml(visible, config.categories),
     GUIDE_ROWS: guideRowsHtml(config.guides),
-    // One real entry under the hero search, showing what each entry records.
-    HERO_EXAMPLE: (() => {
-      const pick = visible.find((e) => e.id === config.heroExample);
-      return pick ? heroExampleHtml(pick, evidenceSection(bodies.get(pick.id) || "")) : "";
-    })(),
     // Links to the alternatives pages (#189), with their live source counts.
     ALTERNATIVE_ROWS: (() => {
       const defs = JSON.parse(fs.readFileSync(ALTERNATIVES_PATH, "utf8")).pages;
@@ -611,7 +601,7 @@ function main() {
     // Deprecated entries are hidden until their switch is on, so they are not counted until then (app.js does the same).
     RESULT_COUNT: `${visible.length} of ${stats.listed} sources shown`,
     // The chrome every page shares (shared.mjs), so the homepage cannot drift from it (#253).
-    SITE_HEADER: siteHeaderHtml({ root: "", repo: repoUrl }),
+    SITE_HEADER: siteHeaderHtml({ root: "", repo: repoUrl, total: visible.length }),
     SITE_FOOTER: siteFooterHtml({ root: "", stamp, total: stats.listed, repo: repoUrl }),
     REPO_URL: esc(repoUrl),
   };
@@ -663,22 +653,9 @@ function main() {
   const categoryPages = writeCategoryPages({ entries: visible, config, stats, stamp, hasCard, now, altDefs });
   const altPages = writeAlternativesPages({ entries: visible, config, stats, stamp, hasCard, now, altDefs });
   const guidePages = writeGuidePages({ entries, config, stats, stamp, hasCard, modified });
-  const pageErrors = [
-    ...stackErrors,
-    ...pages.errors,
-    ...stackPages.errors,
-    ...guidePages.errors,
-    ...checkPages(["index.html", "freshness/index.html", ...pages.written, ...stackPages.written, ...categoryPages.written, ...guidePages.written]),
-  ];
-  if (pageErrors.length) {
-    console.error(`Page build failed (${pageErrors.length}):`);
-    for (const e of pageErrors.slice(0, 50)) console.error(`  - ${e}`);
-    process.exit(1);
-  }
-
-  // After the page gate: every body link has resolved by now, and the llms
-  // files read links with the same LINK_RE, so they cannot hit a link error
-  // of their own.
+  // Before the page gate, so the homepage can link llms.txt. The llms files
+  // read links with the same LINK_RE as the pages, and the gate below fails
+  // the build if any of those links is broken.
   writeOut("llms.txt", llmsTxt({ entries, site: config.site, categories: config.categories, stacks, guides: config.guides }));
   writeOut(
     "llms-full.txt",
@@ -691,6 +668,19 @@ function main() {
       stacks,
     })
   );
+
+  const pageErrors = [
+    ...stackErrors,
+    ...pages.errors,
+    ...stackPages.errors,
+    ...guidePages.errors,
+    ...checkPages(["index.html", "freshness/index.html", ...pages.written, ...stackPages.written, ...categoryPages.written, ...guidePages.written]),
+  ];
+  if (pageErrors.length) {
+    console.error(`Page build failed (${pageErrors.length}):`);
+    for (const e of pageErrors.slice(0, 50)) console.error(`  - ${e}`);
+    process.exit(1);
+  }
 
   // Pages of entries that left the catalog, and anything else an earlier
   // build wrote, go now; what remains is exactly a clean build's output.
