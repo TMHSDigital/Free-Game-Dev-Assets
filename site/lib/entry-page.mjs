@@ -156,6 +156,7 @@ export function entryPageHtml({ entry, leadHtml, restHtml, deprecatedReasonHtml,
     <meta name="description" content="${esc(seoDescription(entry, undefined, { scope }))}" />
     ${deprecated ? '<meta name="robots" content="noindex" />' : ""}
     ${baseHeadHtml({ site, title, description: desc, url, type: "article", hasCard, root: "../../", modules: PAGE_MODULES.entry, ownCard: entryCardRef(entry) })}
+    <link rel="alternate" type="application/json" title="${esc(entry.name)} as JSON" href="index.json" />
     <script type="application/ld+json">${scriptJson(jsonLd(entry, site, { categoryLabel }))}</script>
   </head>
   <body>
@@ -199,6 +200,7 @@ export function entryPageHtml({ entry, leadHtml, restHtml, deprecatedReasonHtml,
       <p class="page-links">
         <a href="${esc(`${repo}/blob/main/${entry.path}`)}" rel="noopener noreferrer">View the file on GitHub</a>
         <a href="${esc(issue)}" rel="noopener noreferrer">Report a problem with this entry</a>
+        <a href="index.json" type="application/json">This entry as JSON</a>
       </p>
       </aside>
       <div class="entry-content">${usedIn}${restHtml}</div>

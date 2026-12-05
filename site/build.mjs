@@ -330,6 +330,10 @@ function writeEntryPages({ entries, bodies, config, stats, stamp, hasCard, now, 
       });
       writeOut(path.join("entry", entry.id, "index.html"), html);
       written.push(`entry/${entry.id}/index.html`);
+      // The same record as in data.json, beside the page, for an agent or a
+      // script that has the page's address (the page links it).
+      writeOut(path.join("entry", entry.id, "index.json"), `${JSON.stringify(entry, null, 2)}
+`);
     } catch (err) {
       if (err instanceof MarkdownError || err instanceof LinkError) errors.push(err.message);
       else throw err;

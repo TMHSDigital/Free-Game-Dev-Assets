@@ -14,6 +14,7 @@ The same data is also on Hugging Face as [TMHS/free-game-dev-assets](https://hug
 | [`data.schema.json`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/data.schema.json) | JSON Schema (draft 2020-12) for `data.json`. The build fails if `data.json` does not match it |
 | [`plugin-feed.json`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/plugin-feed.json) | A slim catalog for editor plugins, with engine fit already worked out. See [Plugin feed](#plugin-feed) |
 | [`plugin-feed.schema.json`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/plugin-feed.schema.json) | JSON Schema for `plugin-feed.json`. The build fails if the feed does not match it |
+| `entry/<id>/index.json` | One entry's record, the same as its item in `data.json`, beside its page, such as [`entry/kenney/index.json`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/entry/kenney/index.json). Each entry page links its own (`<link rel="alternate" type="application/json">`) |
 | [`catalog.csv`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/catalog.csv) | One row per entry, for spreadsheets. Lists are joined with `; ` |
 | [`feed.xml`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/feed.xml) | Atom feed of newly added sources |
 | [`reverified.xml`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/reverified.xml) | Atom feed of entries whose licence was most recently re-read |

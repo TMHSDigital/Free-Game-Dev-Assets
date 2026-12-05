@@ -476,6 +476,8 @@ export function baseHeadHtml({ site, title, description, url, type = "website", 
     `<link rel="sitemap" type="application/xml" href="${esc(base)}/sitemap.xml" />`,
     `<link rel="alternate" type="application/atom+xml" title="${esc(site.title)}: new sources" href="${esc(base)}/feed.xml" />`,
     `<link rel="alternate" type="application/atom+xml" title="${esc(site.title)}: recently verified" href="${esc(base)}/reverified.xml" />`,
+    `<link rel="alternate" type="application/json" title="${esc(site.title)}: the catalog as JSON" href="${esc(base)}/data.json" />`,
+    `<link rel="alternate" type="text/plain" title="${esc(site.title)} for language models (llms.txt)" href="${esc(base)}/llms.txt" />`,
     // Dark is the default theme; theme.js updates this when the reader picks light.
     `<meta name="theme-color" content="#151619" />`,
     `<meta property="og:type" content="${esc(type)}" />`,

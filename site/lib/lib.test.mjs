@@ -233,6 +233,7 @@ const llmsEntries = [
   { ...base, id: "d1", name: "Gone", category: "2d", status: "deprecated" },
 ];
 const lt = llmsTxt({ entries: llmsEntries, site, categories: cats });
+has("llms: data section names the per-entry JSON", lt, "/entry/<id>/index.json");
 has("llms header", lt, "# Free Game Dev Assets\n\n> T");
 has("llms entry line", lt, "- [Alpha](https://x.test/s/entry/a1/): CC0; commercial OK; no credit required; active");
 lacks("llms skips deprecated", lt, "Gone");
@@ -1514,6 +1515,8 @@ await section("block at line 1338", async () => {
   has("entry page: shortlist toggle beside it", html, 'class="btn-ghost shortlist-toggle" data-shortlist="x"');
   has("entry page: copy link waits for the script", html, '<button type="button" class="btn-ghost" id="copy-page-link" hidden>Copy link</button>');
   has("entry page: facts and actions in the aside", html, '<aside class="entry-aside" aria-label="Licence and actions">');
+  has("entry page: links its JSON record", html, '<link rel="alternate" type="application/json" title="X Pack as JSON" href="index.json" />');
+  has("entry page: JSON link for people too", html, '<a href="index.json" type="application/json">This entry as JSON</a>');
   has("entry page: footer credit line", html, "Preview images belong to their publishers and are shown under each entry's licence.");
   eq("entry page: no strip without thumb", entryPageHtml({ ...common, entry: cardBase }).includes("entry-strip"), false);
   eq("entry page: page checks pass with strip", checkPage(html, { file: "entry/x/index.html", kindOf: () => "file" }).join(), "");
