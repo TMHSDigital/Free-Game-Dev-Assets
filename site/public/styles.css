@@ -38,134 +38,64 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Dark is the default; light is the reader's choice (theme.js sets
+   data-theme="light" on <html> and remembers it). The chrome is neutral
+   grey. Colour is kept for meaning: --ok (no strings), --warn (a condition
+   to meet) and --danger (restricted) mark licence status and nothing else. */
 :root {
-  --bg: #eef1f4;
-  --ink: #12151a;
-  --muted: #5a6472;
-  --line: #c5ccd6;
-  /* Form-control borders: 3:1 against --bg (WCAG 1.4.11), where --line is 1.4:1. */
-  --control-line: #767f8e;
-  --surface: #f7f8fa;
-  --accent: #1a4d3e;
-  --ok: #1a4d3e;
-  --warn: #8a5a12;
-  --danger: #8b2e2e;
-  --unknown: #5a6472;
+  --bg: #151619;
+  --ink: #e8e6e1;
+  --muted: #a3a6ad;
+  --line: #2c2e33;
+  /* Form-control borders: 3:1 against --bg (WCAG 1.4.11), where --line is not. */
+  --control-line: #6c6f77;
+  --surface: #1c1d21;
+  --raised: #24262b;
+  --accent: var(--ink);
+  --ok: #5fcf8e;
+  --warn: #e8b04a;
+  --danger: #f2837a;
+  --unknown: #a3a6ad;
   --font: "Public Sans", "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
   --max: 920px;
-  --fresh: #1a4d3e;
-  --aging: #8a5a12;
-  --stale: #8b2e2e;
-  color-scheme: light dark;
-}
-
-/* The catalog is read at night as often as not. Same tokens, restated: for
-   the system dark scheme unless the reader chose light, and whenever they
-   chose dark (theme.js sets data-theme on <html>; #111). */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1216;
-    --ink: #e8ecf1;
-    --muted: #9aa5b3;
-    --line: #2b323c;
-    --control-line: #616b7b;
-    --surface: #161b22;
-    --accent: #7fd4b4;
-    --ok: #7fd4b4;
-    --warn: #e0b060;
-    --danger: #f08a8a;
-    --unknown: #9aa5b3;
-    --fresh: #7fd4b4;
-    --aging: #e0b060;
-    --stale: #f08a8a;
-  }
-
-  :root:not([data-theme="light"]) .btn {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: #0f1216;
-  }
-
-  :root:not([data-theme="light"]) .btn:hover {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #0f1216;
-  }
-
-  :root:not([data-theme="light"]) .chip.is-active {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: #0f1216;
-  }
-
-}
-  :root[data-theme="dark"] {
-    --bg: #0f1216;
-    --ink: #e8ecf1;
-    --muted: #9aa5b3;
-    --line: #2b323c;
-    --control-line: #616b7b;
-    --surface: #161b22;
-    --accent: #7fd4b4;
-    --ok: #7fd4b4;
-    --warn: #e0b060;
-    --danger: #f08a8a;
-    --unknown: #9aa5b3;
-    --fresh: #7fd4b4;
-    --aging: #e0b060;
-    --stale: #f08a8a;
-  }
-
-  :root[data-theme="dark"] .btn {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: #0f1216;
-  }
-
-  :root[data-theme="dark"] .btn:hover {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #0f1216;
-  }
-
-  :root[data-theme="dark"] .chip.is-active {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: #0f1216;
-  }
-
-
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
+  --header-h: 3.25rem;
+  --sidebar-w: 15.5rem;
+  --fresh: var(--ok);
+  --aging: var(--warn);
+  --stale: var(--danger);
   color-scheme: dark;
 }
 
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --ink: #141414;
+  --muted: #5c5f66;
+  --line: #e2e2de;
+  --control-line: #84868c;
+  --surface: #f6f6f4;
+  --raised: #ececea;
+  --ok: #17713f;
+  --warn: #8a5806;
+  --danger: #a3271c;
+  --unknown: #5c5f66;
+  color-scheme: light;
+}
+
 .theme-toggle {
-  border: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
   background: none;
-  color: inherit;
-  font: inherit;
-  padding: 0;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-/* In the top bar it is one more nav item, so it looks like the links
-   beside it. */
-.topnav .theme-toggle {
-  color: var(--muted);
-  font-size: 0.92rem;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.topnav .theme-toggle:hover {
   color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.55rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  border-color: var(--control-line);
 }
 
 
@@ -282,7 +212,7 @@ code {
 }
 
 .hero-example figcaption {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.72rem;
   color: var(--muted);
 }
@@ -301,7 +231,7 @@ code {
 }
 
 .hero-example-facts {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.8rem;
   color: var(--muted);
 }
@@ -355,9 +285,9 @@ code {
 }
 
 .btn:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--muted);
+  border-color: var(--muted);
+  color: var(--bg);
 }
 
 .text-link {
@@ -401,11 +331,9 @@ code {
 }
 
 .starter-table th {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -421,7 +349,7 @@ code {
 }
 
 .starter-table .license {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.82rem;
   color: var(--muted);
   white-space: nowrap;
@@ -498,7 +426,7 @@ code {
 
 .result-count {
   margin: 0 0 0 auto;
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.75rem;
   color: var(--muted);
 }
@@ -556,7 +484,7 @@ code {
 }
 
 .entry-flags {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.72rem;
   color: var(--muted);
 }
@@ -571,7 +499,7 @@ code {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 0.75rem;
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.72rem;
   color: var(--muted);
 }
@@ -612,7 +540,7 @@ code {
 }
 
 .guide-list span {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.75rem;
   font-weight: 400;
   color: var(--muted);
@@ -848,7 +776,7 @@ input:focus-visible,
 }
 
 .legend dt {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.78rem;
   color: var(--ink);
 }
@@ -931,11 +859,9 @@ input:focus-visible,
 }
 
 .active-filters-label {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.72rem;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .chip-remove,
@@ -969,10 +895,8 @@ input:focus-visible,
 
 .attribution-label {
   margin: 0;
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--muted);
 }
 
@@ -1014,7 +938,7 @@ input:focus-visible,
 }
 
 .copy-status {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.75rem;
   color: var(--muted);
 }
@@ -1061,7 +985,7 @@ input:focus-visible,
 }
 
 .footer-stamp {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.75rem;
   color: var(--muted);
 }
@@ -1130,10 +1054,8 @@ input:focus-visible,
   border-bottom: 1px solid var(--line);
   background: var(--bg);
   font-size: 0.78rem;
-  font-family: var(--mono);
+  font-family: var(--font);
   font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -1163,7 +1085,7 @@ input:focus-visible,
    face at the chip's own colour (muted: 5.3:1 light, 7.5:1 dark). */
 .chip-count {
   margin-left: 0.15rem;
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.92em;
   font-variant-numeric: tabular-nums;
 }
@@ -1179,7 +1101,7 @@ input:focus-visible,
    second chip, which read as a second selected filter. */
 .current-group {
   margin: 0;
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.75rem;
   color: var(--muted);
 }
@@ -1364,11 +1286,9 @@ input:focus-visible,
 
 .facts-panel h2 {
   margin: 0 0 0.5rem;
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -1378,7 +1298,7 @@ input:focus-visible,
   margin: 0;
   padding: 0.75rem;
   border: 1px solid var(--line);
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.8rem;
 }
 
@@ -1529,11 +1449,9 @@ input:focus-visible,
 
 .owes > h2 {
   margin: 0 0 0.5rem;
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -1593,10 +1511,8 @@ input:focus-visible,
 }
 
 .pick .pick-need {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -1609,7 +1525,7 @@ input:focus-visible,
   margin-left: 0.4rem;
   padding: 0 0.3rem;
   border: 1px solid var(--warn);
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.72rem;
   font-weight: 500;
   color: var(--ink);
@@ -1617,7 +1533,7 @@ input:focus-visible,
 
 .pick .pick-licence {
   margin-top: 0.15rem;
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.78rem;
   color: var(--muted);
 }
@@ -1692,17 +1608,15 @@ input:focus-visible,
 }
 
 .fresh-table th {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 
 .fresh-table td:nth-child(1),
 .fresh-table td:nth-child(2) {
-  font-family: var(--mono);
+  font-family: var(--font);
   white-space: nowrap;
 }
 
@@ -1738,7 +1652,7 @@ input:focus-visible,
   .fresh-table td::before {
     content: attr(data-label);
     flex: 0 0 5.5rem;
-    font-family: var(--mono);
+    font-family: var(--font);
     font-size: 0.75rem;
     color: var(--muted);
   }
@@ -1786,7 +1700,7 @@ input:focus-visible,
 }
 
 .shortlist-licence {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.72rem;
   color: var(--muted);
 }
@@ -1821,7 +1735,7 @@ input:focus-visible,
   margin-left: 0.4rem;
   padding: 0 0.3rem;
   border: 1px solid var(--warn);
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.72rem;
   color: var(--ink);
   white-space: nowrap;
@@ -2018,7 +1932,7 @@ input:focus-visible,
 }
 
 .entry-tile-note {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 0.72rem;
   color: var(--muted);
 }
@@ -2454,8 +2368,6 @@ body.card-focus .to-top {
 .facts dt {
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 

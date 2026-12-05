@@ -1,45 +1,56 @@
 /**
- * Theme choice (#111): system, light or dark, kept in this browser. Loaded
- * as a plain blocking script in <head> so the colours are right before the
- * first paint; the Content-Security-Policy allows no inline script, so this
- * file is it. The header button cycles the three choices. It also registers
- * the offline service worker (sw.js). Pages work without it.
+ * Theme choice (#111): dark by default, light when the reader picks it, kept
+ * in this browser. Loaded as a plain blocking script in <head> so the colours
+ * are right before the first paint; the Content-Security-Policy allows no
+ * inline script, so this file is it. The header button switches between the
+ * two. It also registers the offline service worker (sw.js). Pages work
+ * without it.
  */
 (() => {
   // This script's own URL: sw.js sits beside it at the site root.
   const here = document.currentScript ? document.currentScript.src : document.baseURI;
   const KEY = "fgda:theme";
-  const CHOICES = ["system", "light", "dark"];
+  const BAR = { dark: "#151619", light: "#ffffff" };
+  // Anything but "light" (nothing stored, or an older "system" or "dark") is dark.
   const read = () => {
     try {
-      const v = localStorage.getItem(KEY);
-      return CHOICES.includes(v) ? v : "system";
+      return localStorage.getItem(KEY) === "light" ? "light" : "dark";
     } catch {
-      return "system";
+      return "dark";
     }
   };
   const apply = (choice) => {
-    if (choice === "system") document.documentElement.removeAttribute("data-theme");
-    else document.documentElement.setAttribute("data-theme", choice);
+    if (choice === "light") document.documentElement.setAttribute("data-theme", "light");
+    else document.documentElement.removeAttribute("data-theme");
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", BAR[choice]);
   };
-  apply(read());
+  let current = read();
+  apply(current);
 
   document.addEventListener("DOMContentLoaded", () => {
+    apply(current);
     const btn = document.getElementById("theme-toggle");
     if (btn) {
-      const label = (c) => `Theme: ${c}`;
+      // The button names the theme it switches to.
+      const show = (c) => {
+        const other = c === "light" ? "dark" : "light";
+        btn.textContent = other === "light" ? "Light" : "Dark";
+        btn.setAttribute("aria-label", `Switch to the ${other} theme`);
+      };
       btn.hidden = false;
-      btn.textContent = label(read());
+      show(current);
       btn.addEventListener("click", () => {
-        const next = CHOICES[(CHOICES.indexOf(read()) + 1) % CHOICES.length];
+        const next = current === "light" ? "dark" : "light";
+        current = next;
         try {
-          if (next === "system") localStorage.removeItem(KEY);
+          if (next === "dark") localStorage.removeItem(KEY);
           else localStorage.setItem(KEY, next);
         } catch {
           // Storage off: the choice lasts for this page only.
         }
         apply(next);
-        btn.textContent = label(next);
+        show(next);
       });
     }
     // Offline copy of the catalog.
