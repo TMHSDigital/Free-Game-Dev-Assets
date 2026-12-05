@@ -1508,10 +1508,12 @@ await section("block at line 1338", async () => {
   has("entry page: strip capped at twice its width", html, '<figure class="entry-strip" style="--thumb-max:');
   has("entry page: strip image loads first", html, 'loading="eager" fetchpriority="high"');
   has("entry page: credit line", html, '<figcaption class="entry-credit">Preview image from Kenney, shown under CC0. <a href="../../guide/for-publishers/#preview-images">About previews</a></figcaption>');
-  has("entry page: one primary action", html, '<p class="page-actions"><a class="btn" href="https://x.itch.io/p"');
+  has("entry page: one primary action", html, '<p class="page-actions">\n        <a class="btn" href="https://x.itch.io/p"');
   has("entry page: secondary links row", html, '<p class="page-links">');
-  eq("entry page: ghost buttons gone from actions", (html.match(/class="btn-ghost"/g) || []).length, 0);
-  has("entry page: shortlist toggle kept", html, 'class="link-button shortlist-toggle" data-shortlist="x"');
+  eq("entry page: the source is the only primary button", (html.match(/class="btn"/g) || []).length, 2);
+  has("entry page: shortlist toggle beside it", html, 'class="btn-ghost shortlist-toggle" data-shortlist="x"');
+  has("entry page: copy link waits for the script", html, '<button type="button" class="btn-ghost" id="copy-page-link" hidden>Copy link</button>');
+  has("entry page: facts and actions in the aside", html, '<aside class="entry-aside" aria-label="Licence and actions">');
   has("entry page: footer credit line", html, "Preview images belong to their publishers and are shown under each entry's licence.");
   eq("entry page: no strip without thumb", entryPageHtml({ ...common, entry: cardBase }).includes("entry-strip"), false);
   eq("entry page: page checks pass with strip", checkPage(html, { file: "entry/x/index.html", kindOf: () => "file" }).join(), "");

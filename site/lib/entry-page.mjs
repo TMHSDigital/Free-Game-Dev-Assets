@@ -104,10 +104,10 @@ export function entryPageHtml({ entry, leadHtml, restHtml, deprecatedReasonHtml,
     entry.engine_lock ? ["Engine lock", esc(ENGINE_LOCK_NOTES[entry.engine_lock] || entry.engine_lock)] : null,
     !entry.engine_lock && scope ? ["Engine", `Made for ${esc(scope)}: it only opens there.`] : null,
     entry.limits ? ["Limits", esc(entry.limits)] : null,
-    ["Licence text", `<a href="${esc(entry.license_url || entry.url)}" rel="noopener">${esc(String(entry.license_url || entry.url).replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a>`],
     ["Licence", `${esc(licence)} <a class="facts-guide" href="../../guide/licenses/">what it means</a>${SHIPPING_FAMILIES.has(entry.licenseFamily) ? ' <a class="facts-guide" href="../../guide/shipping/">shipping to stores</a>' : ""}`],
     ["Commercial use", esc(commercialLabel(entry.commercial))],
     ["Credit", esc(c.value)],
+    ["Licence text", `<a href="${esc(entry.license_url || entry.url)}" rel="noopener">${esc(String(entry.license_url || entry.url).replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a>`],
     ["Status", `${esc(entry.status)}: ${esc(STATUS_NOTES[entry.status] || "")}`],
     ...(entry.review ? [["Open question", esc(entry.review)]] : []),
     ...(entry.perItem ? [["Per item", esc(entry.perItem)]] : []),
@@ -170,8 +170,10 @@ export function entryPageHtml({ entry, leadHtml, restHtml, deprecatedReasonHtml,
       ${banner}
       <h1>${esc(entry.name)}</h1>
       <p class="entry-verdict"><span>${esc(licence)}</span> <span>${esc(commercialLabel(entry.commercial))}</span> <span>Credit: ${esc(c.value)}</span> <span class="verified is-${age.bucket}">${esc(age.days === null ? "verified date unknown" : `verified ${age.days}d ago`)}</span> <a class="btn" href="${esc(entry.url)}" rel="noopener noreferrer">Go to source</a></p>
+      <div class="entry-layout">
       ${strip}
       <div class="entry-lead">${leadHtml}</div>
+      <aside class="entry-aside" aria-label="Licence and actions">
       <section class="facts-panel" aria-labelledby="facts-title">
         <h2 id="facts-title">At a glance</h2>
         <dl class="facts">
@@ -179,7 +181,12 @@ export function entryPageHtml({ entry, leadHtml, restHtml, deprecatedReasonHtml,
         </dl>
         ${c.block}
       </section>
-      <p class="page-actions"><a class="btn" href="${esc(entry.url)}" rel="noopener noreferrer">Go to source</a></p>
+      <p class="page-actions">
+        <a class="btn" href="${esc(entry.url)}" rel="noopener noreferrer">Go to source</a>
+        <button type="button" class="btn-ghost shortlist-toggle" data-shortlist="${esc(entry.id)}" aria-pressed="false" hidden>Add to shortlist</button>
+        <button type="button" class="btn-ghost" id="copy-page-link" hidden>Copy link</button>
+        <span class="copy-status" id="page-link-status" role="status"></span>
+      </p>
       <details class="entry-badge">
         <summary>Link to this entry</summary>
         <p><img src="../../badge/${esc(entry.id)}.svg" alt="Licence read by Free Game Dev Assets" /></p>
@@ -192,10 +199,10 @@ export function entryPageHtml({ entry, leadHtml, restHtml, deprecatedReasonHtml,
       <p class="page-links">
         <a href="${esc(`${repo}/blob/main/${entry.path}`)}" rel="noopener noreferrer">View the file on GitHub</a>
         <a href="${esc(issue)}" rel="noopener noreferrer">Report a problem with this entry</a>
-        <button type="button" class="link-button shortlist-toggle" data-shortlist="${esc(entry.id)}" aria-pressed="false" hidden>Add to shortlist</button>
       </p>
-      ${usedIn}
-      <div class="entry-content">${restHtml}</div>
+      </aside>
+      <div class="entry-content">${usedIn}${restHtml}</div>
+      </div>
       ${pager}
     </main>
     ${siteFooterHtml({ root: "../../", stamp, total })}

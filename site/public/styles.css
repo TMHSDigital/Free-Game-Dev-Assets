@@ -2877,3 +2877,101 @@ body.card-focus .to-top {
 .category-page .entry-card[hidden] {
   display: none;
 }
+
+/* Entry pages: on wide screens the facts and the actions sit in a column
+   beside the description and the evidence, so "Go to source" and the
+   licence stay in view while reading. Narrower, they follow the lead. */
+.entry-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "strip" "lead" "aside" "content";
+}
+
+.entry-layout > .entry-strip {
+  grid-area: strip;
+}
+
+.entry-layout > .entry-lead {
+  grid-area: lead;
+}
+
+.entry-layout > .entry-aside {
+  grid-area: aside;
+}
+
+.entry-layout > .entry-content {
+  grid-area: content;
+}
+
+.entry-aside .page-actions {
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.entry-aside .page-links {
+  font-size: 0.88rem;
+}
+
+.entry-aside .entry-feed {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* Related entries: a list of names reads better in columns. */
+.entry-content #related + ul {
+  columns: 15rem 3;
+  column-gap: 2rem;
+  padding-left: 1.1rem;
+}
+
+.entry-content #related + ul li {
+  break-inside: avoid;
+}
+
+@media (min-width: 1100px) {
+  .section.entry-page {
+    width: min(100%, 76rem);
+  }
+
+  .entry-layout {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    grid-template-areas:
+      "strip aside"
+      "lead aside"
+      "content aside";
+    grid-template-rows: auto auto 1fr;
+    column-gap: 2.5rem;
+  }
+
+  .entry-aside {
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + 1rem);
+    max-height: calc(100vh - var(--header-h) - 2rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .entry-aside .facts div {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .entry-aside .facts dd {
+    font-size: 0.9rem;
+  }
+
+  .entry-aside .page-actions {
+    margin-top: 0.85rem;
+  }
+
+  .entry-aside .page-actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .entry-content #related + ul {
+    columns: 14rem 2;
+  }
+}
