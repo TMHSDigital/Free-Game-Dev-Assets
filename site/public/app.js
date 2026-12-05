@@ -1,6 +1,6 @@
-import { activeFilterChips, FILTER_DEFAULTS, FILTERS, gapIssueUrl, closestEntries, computeResults as computeResultsFor, passesFilters as passes, placementKey, queryTests as compileQuery, readState, scoreFields, searchFields, shouldGroup as shouldGroupFor, slugOf, sorterFor, SORTS, stateQuery, ENGINES, viewEvents } from "./search.js";
+import { activeFilterChips, facetCounts, FILTER_DEFAULTS, FILTERS, gapIssueUrl, closestEntries, computeResults as computeResultsFor, passesFilters as passes, placementKey, queryTests as compileQuery, readState, scoreFields, searchFields, shouldGroup as shouldGroupFor, slugOf, sorterFor, SORTS, stateQuery, ENGINES, viewEvents } from "./search.js";
 import { CARD_LIMIT, LIST_LIMIT, entryCardHtml, escapeHtml, groupHeadingHtml, groupMoreHtml, PERSPECTIVE_LABELS } from "./cards.mjs";
-import { installViewToggles } from "./views.js";
+import { readStoredView, storeView } from "./views.js";
 import { catalogCsv } from "./exports.js";
 import { isListed, PERSPECTIVES } from "./shared.mjs";
 
@@ -170,9 +170,37 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
     return categoryLabels[cat]?.view === "cards" ? "cards" : "list";
   }
 
-  /** The view a category is showing right now: the toggle's choice, else the default. */
+  /*
+   * One Cards / List choice for the whole page, in the results bar. Until
+   * it is made, each category keeps its configured view (and a choice made
+   * on a category page), and a search reads as a list. The choice is also
+   * stored for both kinds of category page (views.js), so they follow it.
+   */
+  const VIEW_KEY = "fgda:view";
+  let chosenView = null;
+  try {
+    const v = localStorage.getItem(VIEW_KEY);
+    chosenView = v === "cards" || v === "list" ? v : null;
+  } catch {
+    // Storage can be unavailable; the configured views apply.
+  }
+
+  function chooseView(view) {
+    chosenView = view;
+    try {
+      localStorage.setItem(VIEW_KEY, view);
+    } catch {
+      // The choice still holds for this visit.
+    }
+    storeView("cards", view);
+    storeView("list", view);
+  }
+
+  /** The view a category is showing right now. */
   function viewNow(cat) {
-    return headingNodes.get(cat)?.getAttribute("data-view") || viewFor(cat);
+    if (chosenView) return chosenView;
+    if (state.q.trim()) return "list";
+    return readStoredView(viewFor(cat)) || viewFor(cat);
   }
 
   const limitFor = (cat) => (viewNow(cat) === "cards" ? CARD_LIMIT : LIST_LIMIT);
@@ -247,6 +275,7 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
     // The small-screen disclosure counts what its hidden panel is doing.
     const set = chips.filter((c) => c.key !== "q").length;
     $("#filters-toggle").textContent = set ? `Filters (${set})` : "Filters";
+    renderPanelState(chips);
 
     if (!chips.length) {
       host.hidden = true;
@@ -259,10 +288,51 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
       ${chips
         .map(
           (c) =>
-            `<button type="button" class="chip chip-remove" data-clear="${escapeHtml(c.key)}">${escapeHtml(c.label)}<span aria-hidden="true"> x</span><span class="sr-only"> (remove)</span></button>`
+            `<button type="button" class="chip chip-remove" data-clear="${escapeHtml(c.key)}">${escapeHtml(c.label)}<span aria-hidden="true"> ×</span><span class="sr-only"> (remove)</span></button>`
         )
         .join("")}
       <button type="button" class="chip chip-clear" data-clear="all">Clear all</button>`;
+  }
+
+  // The filters inside "More filters": a count on its summary says how many
+  // are set while it is closed.
+  const MORE_FIELDS = new Set(["active", "review", "perItem", "deprecated", "license", "delivery", "engine", "format", "perspective", "fresh"]);
+  const FACET_CHOICES = Object.fromEntries(FILTERS.map((f) => [f.field, choicesOf(f)]));
+
+  /**
+   * The number beside every filter option: how many results choosing it
+   * would give with the other filters as they are (search.js facetCounts).
+   * An option that would give none is greyed out, unless it is the one set.
+   */
+  function renderFacets() {
+    const counts = facetCounts(data.entries, state, {
+      passes: (e, s) => passes(e, s, FORMAT_GROUPS),
+      inScope: (e) => (state.category === "all" || e.category === state.category) && searchScore(e) > 0,
+      choices: FACET_CHOICES,
+    });
+    for (const f of FILTERS) {
+      if (!f.control || f.field === "sort" || counts[f.field] === undefined) continue;
+      if (f.kind === "switch") {
+        const slot = $(`[data-facet="${f.field}"]`);
+        if (slot) slot.textContent = String(counts[f.field]);
+        continue;
+      }
+      for (const opt of $(f.control).options) {
+        if (!opt.dataset.label) opt.dataset.label = opt.textContent;
+        const n = counts[f.field][opt.value] ?? 0;
+        opt.textContent = `${opt.dataset.label} (${n})`;
+        opt.disabled = n === 0 && opt.value !== state[f.field] && opt.value !== f.default;
+      }
+    }
+  }
+
+  /** The More filters count, Clear filters, and the summary of a hidden set. */
+  function renderPanelState(chips) {
+    const more = chips.filter((c) => MORE_FIELDS.has(c.key)).length;
+    const badge = $("#more-count");
+    badge.hidden = !more;
+    badge.textContent = more ? `${more} on` : "";
+    $("#panel-clear").hidden = !chips.some((c) => c.key !== "q");
   }
 
   function headingHtml(cat, count) {
@@ -453,8 +523,6 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
       shown.add(e.id);
       perCat.set(e.category, (perCat.get(e.category) || 0) + 1);
     }
-    // A search always uses the list form.
-    const searching = !!state.q.trim();
     const seenPerCat = new Map();
     for (const el of grid.children) {
       if (!el.matches(".entry-card")) continue;
@@ -467,8 +535,14 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
         if (n >= limitFor(cat)) visible = false;
       }
       el.hidden = !visible;
-      const view = searching ? "list" : viewNow(cat);
+      const view = viewNow(cat);
       if (el.getAttribute("data-view") !== view) el.setAttribute("data-view", view);
+    }
+    // The results bar toggle shows the view every listed category is in, or
+    // neither button pressed when they differ (the configured mix).
+    const views = new Set(list.map((e) => viewNow(e.category)));
+    for (const btn of $$("#results-view button")) {
+      btn.setAttribute("aria-pressed", views.size === 1 && views.has(btn.getAttribute("data-view")) ? "true" : "false");
     }
     for (const [cat, el] of moreNodes) {
       const total = perCat.get(cat) || 0;
@@ -481,6 +555,7 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
       const n = group ? perCat.get(cat) || 0 : 0;
       el.hidden = !n;
       if (n) el.querySelector(".group-n").textContent = String(n);
+      el.setAttribute("data-view", viewNow(cat));
     }
     if (announceRendered) {
       announceRendered = false;
@@ -509,12 +584,13 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
     // underneath the sticky header. Publish its measured height and let CSS
     // scroll-margin use it. On small screens the header scrolls away, and
     // nothing needs clearing.
+    // On wide screens the results bar (count, view, sort) sticks under it too.
     const stuck = !!bar && getComputedStyle(bar).position === "sticky";
-    document.documentElement.style.setProperty(
-      "--sticky-h",
-      stuck ? `${Math.round(bar.getBoundingClientRect().height)}px` : "0px"
-    );
-    const cutoff = (stuck ? bar.getBoundingClientRect().bottom : 0) + 8;
+    const results = $(".results-bar");
+    const barStuck = stuck && !!results && getComputedStyle(results).position === "sticky";
+    const covered = (stuck ? bar.getBoundingClientRect().height : 0) + (barStuck ? results.getBoundingClientRect().height : 0);
+    document.documentElement.style.setProperty("--sticky-h", `${Math.round(covered)}px`);
+    const cutoff = covered + 8;
     let found = null;
     for (const h of groupHeadings) {
       if (h.getBoundingClientRect().top <= cutoff) found = h.getAttribute("data-cat");
@@ -527,7 +603,7 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
     const line = $("#current-group");
     if (!line) return;
     const label = found !== null && groupHeadings.length > 1 ? categoryLabels[found]?.label || found : null;
-    line.textContent = label ? `You are in: ${label}` : "";
+    line.textContent = label ? `In ${label}` : "";
   }
 
   function onScroll() {
@@ -573,7 +649,9 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
     lastList = results.list;
     syncCategoryChips(results);
     renderActiveFilters();
+    renderFacets();
     renderGrid(results);
+    $("#panel-done").textContent = results.list.length === 1 ? "Show 1 result" : `Show ${results.list.length} results`;
     writeUrl({ push });
     countView(results.list.length);
   }
@@ -676,7 +754,13 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
     search.addEventListener("input", (e) => {
       state.q = e.target.value;
       clearTimeout(searchTimer);
-      searchTimer = setTimeout(apply, SEARCH_DELAY);
+      searchTimer = setTimeout(() => {
+        apply();
+        // Typing in the header while reading the guides further down: bring
+        // the results up so the filtering is seen. The box keeps focus.
+        const box = $("#catalog").getBoundingClientRect();
+        if (box.bottom < 0 || box.top > window.innerHeight) $("#catalog").scrollIntoView({ block: "start" });
+      }, SEARCH_DELAY);
     });
 
     // Every filter control, from the FILTERS table (#252). A select whose
@@ -746,10 +830,16 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
       $("#entry-grid .entry-card:not([hidden])")?.scrollIntoView({ block: "start" });
       $("#result-count").focus({ preventScroll: true });
     });
-    // Cards / List on each category heading (views.js); re-render so the
-    // preview limit follows the view.
-    const defaults = Object.fromEntries(Object.keys(categoryLabels).map((cat) => [cat, viewFor(cat)]));
-    installViewToggles($("#entry-grid"), defaults, { onChange: () => apply() });
+    // Cards / List for the whole page; re-render so the preview limit
+    // follows the view.
+    const viewToggle = $("#results-view");
+    viewToggle.hidden = false;
+    viewToggle.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-view]");
+      if (!btn) return;
+      chooseView(btn.getAttribute("data-view"));
+      apply();
+    });
     // Starter rows link to entry pages too.
     $("#starter-table").addEventListener("click", (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -798,11 +888,37 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
     const toggle = $("#filters-toggle");
     toggle.hidden = false;
     sidebar.classList.add("is-collapsed");
-    toggle.addEventListener("click", () => {
-      const open = sidebar.classList.toggle("is-collapsed") === false;
+    const setPanel = (open) => {
+      sidebar.classList.toggle("is-collapsed", !open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       onScroll();
+    };
+    toggle.addEventListener("click", () => setPanel(sidebar.classList.contains("is-collapsed")));
+
+    // Under the filters: Clear filters, and on small screens a button that
+    // folds the panel away and goes to the results it has narrowed.
+    $("#panel-actions").hidden = false;
+    $("#panel-clear").addEventListener("click", () => {
+      Object.assign(state, DEFAULTS, { q: state.q });
+      syncControls();
+      apply();
+      $("#result-count").focus();
     });
+    $("#panel-done").addEventListener("click", () => {
+      setPanel(false);
+      $("#catalog").scrollIntoView({ block: "start" });
+      $("#result-count").focus({ preventScroll: true });
+    });
+    // Escape inside the open panel folds it and returns to its button.
+    sidebar.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || sidebar.classList.contains("is-collapsed") || toggle.hidden || getComputedStyle(toggle).display === "none") return;
+      setPanel(false);
+      toggle.focus();
+    });
+
+    // A link or Back that sets one of the filters under "More filters"
+    // opens it, so what is narrowing the list is on screen.
+    if (activeFilterChips(state, DEFAULTS, CHOICE_LABELS).some((c) => MORE_FIELDS.has(c.key))) $(".more-filters").open = true;
 
     const top = $("#to-top");
     // Returns to the catalog's search and filters, which on small screens have

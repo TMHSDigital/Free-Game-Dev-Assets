@@ -691,6 +691,7 @@ await section("block at line 683", async () => {
   has("new line names the newest first", line, '<a href="entry/n1/">N1</a>, <a href="entry/n2/">N2</a>');
   has("new line links the rest to the added sort", line, '<a href="?sort=added#catalog">1 more</a>');
   lacks("new line skips deprecated", line, "DEAD");
+  has("new line short form links the sorted list", newEntriesLineHtml(pool, "2026-10-22", { named: 0 }), 'new in the last 30 days</a>');
   eq("new line is empty when nothing is new", newEntriesLineHtml([ne("old", "2026-01-01")], "2026-10-22"), "");
 });
 
@@ -1107,6 +1108,31 @@ await section("block at line 960", async () => {
 const fmtGroups = { image: { formats: ["PNG", "SVG"] } };
 eq("filter: needs-review hidden when review off", passesFilters({ status: "needs-review" }, { ...URL_DEF, review: false }), false);
 eq("filter: deprecated hidden by default", passesFilters({ status: "deprecated" }, URL_DEF), false);
+await section("facet counts", async () => {
+  const { facetCounts } = await import("./search.mjs");
+  const pool = [
+    { id: "a", status: "active", licenseFamily: "public-domain", commercial: true, attribution_required: false, category: "2d" },
+    { id: "b", status: "active", licenseFamily: "cc-by", commercial: true, attribution_required: true, category: "2d" },
+    { id: "c", status: "needs-review", licenseFamily: "cc-by", commercial: "unclear", attribution_required: true, category: "2d" },
+    { id: "d", status: "deprecated", licenseFamily: "public-domain", commercial: true, attribution_required: false, category: "2d" },
+    { id: "e", status: "active", licenseFamily: "public-domain", commercial: true, attribution_required: false, category: "audio" },
+  ];
+  const run = (state) =>
+    facetCounts(pool, state, {
+      passes: (e, s) => passesFilters(e, s, {}),
+      inScope: (e) => state.category === "all" || e.category === state.category,
+      choices: { license: { "public-domain": "", "cc-by": "" }, perspective: {}, engine: {}, format: {} },
+    });
+  const base = run(URL_DEF);
+  eq("facets: any counts the listed pool", base.license.any, 4);
+  eq("facets: per licence family", `${base.license["public-domain"]},${base.license["cc-by"]}`, "2,2");
+  eq("facets: switch counts the list with it on", base.noAttr, 2);
+  eq("facets: commercial switch", base.commercialOnly, 3);
+  eq("facets: status switch counts that status", `${base.active},${base.review},${base.deprecated}`, "3,1,1");
+  const narrowed = run({ ...URL_DEF, license: "cc-by", category: "2d" });
+  eq("facets: a choice ignores its own value", narrowed.license["public-domain"], 1);
+  eq("facets: other filters still apply", narrowed.noAttr, 0);
+});
 await section("block at line 979", async () => {
   const { ENGINES: EN, engineRank: er } = await import("./search.mjs");
   eq("engine: godot hides UE-only", passesFilters({ status: "active", engine_lock: "unreal" }, { ...URL_DEF, engine: "godot" }), false);

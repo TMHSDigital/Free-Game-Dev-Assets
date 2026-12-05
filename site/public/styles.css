@@ -758,14 +758,25 @@ input:focus-visible,
   color: var(--muted);
 }
 
-.chip-remove,
-.chip-clear {
-  border-style: dashed;
+.chip-remove {
+  border-color: transparent;
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.chip-remove:hover {
+  border-color: var(--control-line);
 }
 
 .chip-clear {
-  border-style: solid;
-  border-color: var(--ink);
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.chip-clear:hover {
   color: var(--ink);
 }
 
@@ -2228,11 +2239,11 @@ body.card-focus .to-top {
   box-shadow: inset 2px 0 0 var(--ink);
 }
 
+/* A category the other filters have emptied stays clickable, only quieter. */
 .side-cats .chip.is-empty:not(.is-active) {
   border-style: none;
-  opacity: 1;
-  text-decoration: line-through;
-  text-decoration-color: var(--line);
+  opacity: 0.55;
+  text-decoration: none;
 }
 
 .side-cats .chip-count {
@@ -2399,11 +2410,11 @@ body.card-focus .to-top {
   margin: 0.75rem 0;
 }
 
-/* Anchors land below the sticky header, not under it. */
+/* Anchors land below the sticky header (and results bar), not under them. */
 .group-heading,
 .entry-card,
 .section {
-  scroll-margin-top: calc(var(--header-h) + 0.75rem);
+  scroll-margin-top: calc(var(--sticky-h, var(--header-h)) + 0.75rem);
 }
 
 /* The floating Search button is for small screens, where the header scrolls away. */
@@ -2656,4 +2667,163 @@ body.card-focus .to-top {
 
 .not-found-actions {
   margin-top: 1.25rem;
+}
+
+/* ------------------------------------------------------------------ *
+ * Filter counts, the results bar and the panel's own actions.
+ * ------------------------------------------------------------------ */
+.facet-n,
+.more-count {
+  margin-left: 0.3rem;
+  color: var(--muted);
+  font-size: 0.82em;
+  font-variant-numeric: tabular-nums;
+}
+
+.facet-n:empty {
+  display: none;
+}
+
+.more-count {
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.sidebar .check input:disabled + *,
+.sidebar select option:disabled {
+  color: var(--muted);
+}
+
+.results-bar {
+  gap: 0.5rem 0.85rem;
+  background: var(--bg);
+}
+
+.results-bar .current-group {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.results-bar .current-group:empty {
+  display: none;
+}
+
+.results-view {
+  margin-left: auto;
+}
+
+.results-view + .results-sort {
+  margin-left: 0;
+}
+
+.results-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.4rem 1rem;
+}
+
+.results-tools .active-filters {
+  flex: 1 1 24rem;
+  margin-top: 0.6rem;
+}
+
+.results-tools .view-actions {
+  margin: 0.6rem 0 0 auto;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.results-tools .view-actions .link-button {
+  color: var(--muted);
+}
+
+.results-tools .view-actions .link-button:hover {
+  color: var(--ink);
+}
+
+.legend .catalog-blurb {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.85rem;
+}
+
+.panel-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1rem 0.5rem 0;
+}
+
+.panel-actions .link-button {
+  font-size: 0.88rem;
+}
+
+.panel-done {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .results-bar {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 30;
+    padding-top: 0.6rem;
+    margin-top: 0.65rem;
+  }
+}
+
+@media (max-width: 959px) {
+  .panel-done {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .panel-actions {
+    position: sticky;
+    bottom: 0;
+    margin: 1rem 0 0;
+    padding: 0.6rem 0;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* The "/" key hint means nothing without a keyboard. */
+@media (hover: none), (max-width: 640px) {
+  .search-key {
+    display: none;
+  }
+}
+
+/* The legend is reference, not a step: a quiet line until opened. */
+.catalog .legend {
+  margin: 0.6rem 0 0.75rem;
+  border: 0;
+  background: transparent;
+}
+
+.catalog .legend summary {
+  display: inline-block;
+  padding: 0.15rem 0;
+  font-size: 0.85rem;
+}
+
+.catalog .legend summary:hover {
+  color: var(--ink);
+}
+
+.catalog .legend[open] {
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.catalog .legend dl,
+.catalog .legend > p {
+  padding-inline: 0;
 }

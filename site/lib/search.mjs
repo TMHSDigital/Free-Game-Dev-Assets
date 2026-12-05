@@ -389,6 +389,44 @@ export function activeFilterChips(state, defaults, labels = {}) {
   return chips;
 }
 
+/**
+ * How many results each filter choice would give, the other filters held as
+ * they are: the numbers beside every option in the sidebar. `passes(e, s)`
+ * tests an entry against a state; `inScope(e)` is what no option changes
+ * (the category and the search). Choices count against a state with their
+ * own field cleared; a switch counts what the list would be with it on, and
+ * a status switch counts that status alone.
+ *
+ * Returns { [field]: { [value]: n } } for choices and { [field]: n } for
+ * switches. The sort and category have no counts here (computeResults
+ * counts categories).
+ */
+export function facetCounts(entries, state, { passes, inScope, choices }) {
+  const pool = entries.filter(inScope);
+  const out = {};
+  for (const f of FILTERS) {
+    if (!f.control || f.field === "sort") continue;
+    if (f.kind === "choice") {
+      const base = { ...state, [f.field]: f.default };
+      const rows = pool.filter((e) => passes(e, base));
+      const counts = { [f.default]: rows.length };
+      for (const v of Object.keys(choices[f.field] || f.options || {})) {
+        const s = { ...base, [f.field]: v };
+        counts[v] = rows.reduce((n, e) => n + (passes(e, s) ? 1 : 0), 0);
+      }
+      out[f.field] = counts;
+      continue;
+    }
+    const status = STATUS_SWITCHES[f.field];
+    const on = { ...state, [f.field]: true };
+    out[f.field] = pool.reduce((n, e) => n + ((!status || e.status === status) && passes(e, on) ? 1 : 0), 0);
+  }
+  return out;
+}
+
+/** The status each status switch shows or hides. */
+const STATUS_SWITCHES = Object.freeze({ active: "active", review: "needs-review", perItem: "per-item", deprecated: "deprecated" });
+
 /** Days since `verified` each `fresh` choice allows: the freshness page's bands. */
 export const FRESH_DAYS = Object.freeze({ "6m": VERIFIED_FRESH_DAYS, "12m": VERIFIED_AGING_DAYS });
 

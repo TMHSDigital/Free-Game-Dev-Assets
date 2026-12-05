@@ -51,6 +51,8 @@ export function newEntriesLineHtml(entries, stamp, { named = 5, sortHref = "?sor
     .filter((e) => isListed(e) && e.added && e.added >= since)
     .sort((a, b) => b.added.localeCompare(a.added) || a.name.localeCompare(b.name));
   if (!fresh.length) return "";
+  // The short form, for under the homepage heading: one link to them all.
+  if (named === 0) return `<a href="${esc(sortHref)}">${fresh.length} new in the last ${NEW_DAYS} days</a>.`;
   const links = fresh.slice(0, named).map((e) => `<a href="entry/${esc(e.id)}/">${esc(e.name)}</a>`);
   const more = fresh.length - links.length;
   const tail = more > 0 ? ` and <a href="${esc(sortHref)}">${more} more</a>` : "";

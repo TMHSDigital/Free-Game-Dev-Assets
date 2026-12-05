@@ -581,7 +581,7 @@ function main() {
   const fresh = freshnessStats(entries, now);
   const substitutions = {
     FRESHNESS_LINE: freshnessLineHtml(fresh, stamp, "freshness/"),
-    NEW_LINE: newEntriesLineHtml(visible, stamp),
+    NEW_LINE: newEntriesLineHtml(visible, stamp, { named: 0 }),
     HEAD_META: headMetaHtml(config.site, stats, payload.generatedAt, hasCard),
     STACK_ROWS: stackRowsHtml(stacks),
     STARTER_ROWS: starterRowsHtml(featured),
