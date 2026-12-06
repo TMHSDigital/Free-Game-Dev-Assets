@@ -462,7 +462,7 @@ export function checkAttributionWaiver(rel, meta, body, vocab) {
     (line) =>
       evidenceDates(line).length &&
       /\b(?:credit|attribution|attribute)\b/i.test(line) &&
-      /\b(?:optional|not required|no need|do not have to|don't have to|waive[sd]?|not necessary|not needed)\b|\bNOT\b/i.test(line)
+      /\b(?:optional|not required|no need|do not have to|don't have to|waive[sd]?|not necessary|not needed)\b/i.test(line)
   );
   return quoted
     ? []
@@ -483,7 +483,8 @@ export function checkAiTag(rel, meta, body) {
   const tags = Array.isArray(meta.tags) ? meta.tags.map(String) : [];
   if (tags.includes("ai-generated")) return [];
   for (const sentence of String(body).split(/(?<=[.!?])\s+|\n/)) {
-    if (AI_CLAIM_RE.test(sentence) && !/\b(?:not|no|never)\b/i.test(sentence)) {
+    const claim = sentence.match(AI_CLAIM_RE);
+    if (claim && !/\b(?:not|no|never)\b/i.test(sentence.slice(0, claim.index))) {
       return [`${rel} says content is AI-generated ("${sentence.trim().slice(0, 80)}") but has no ai-generated tag`];
     }
   }
