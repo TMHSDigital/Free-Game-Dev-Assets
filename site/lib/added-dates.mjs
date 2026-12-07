@@ -1,3 +1,5 @@
+import { latestAllowedDate } from "./shared.mjs";
+
 /**
  * An entry's `added` date is when it joined the catalog, and it never
  * changes afterwards. Moving a file to another category is a rename in git,
@@ -38,8 +40,11 @@ export function lateAddedDates(entries, firstAdded) {
   const errors = [];
   for (const { rel, added } of entries) {
     const first = firstAdded.get(rel);
-    if (first && added && String(added) > first) {
-      errors.push(`${rel} added ${added} is later than the file's first commit (${first}, following renames); set added: ${first}`);
+    if (first && added) {
+      const limit = latestAllowedDate(Date.parse(`${first}T00:00:00Z`));
+      if (String(added) > limit) {
+        errors.push(`${rel} added ${added} is later than the file's first commit (${first}, following renames); set added: ${first}`);
+      }
     }
   }
   return errors;

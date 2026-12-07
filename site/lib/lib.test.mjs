@@ -1821,6 +1821,8 @@ await section("added dates follow renames (added-dates.mjs)", async () => {
   const utc = firstAddedFromLog(["\0" + String(Date.UTC(2026, 10, 7, 2, 30) / 1000), "", "A\tcatalog/2d/late.md"].join("\n"));
   eq("added: a timestamp header is read as a UTC day", utc.get("catalog/2d/late.md"), "2026-11-07");
   eq("added: a UTC added date on an evening commit passes", lateAddedDates([{ rel: "catalog/2d/late.md", added: "2026-11-07" }], utc).length, 0);
+  eq("added: one day after first commit's UTC date passes for contributors east of UTC", lateAddedDates([{ rel: "catalog/2d/late.md", added: "2026-11-08" }], utc).length, 0);
+  eq("added: two days after first commit's UTC date fails", lateAddedDates([{ rel: "catalog/2d/late.md", added: "2026-11-09" }], utc).length, 1);
 });
 
 /* engine scope and limits on entry pages (#173) --------------------------- */
