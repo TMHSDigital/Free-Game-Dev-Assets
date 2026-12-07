@@ -111,6 +111,8 @@ does the same and reads `site/dist/data.json` when a build is there; `--data <fi
 
 This runs the `mcp` subcommand exposed by the existing `fgda` CLI. To use a local file or another data URL, append `--data` and its value after `mcp` in the arguments.
 
+For an engine filter, use `godot`, `unity` or `unreal`. The CLI and server also accept case differences, surrounding whitespace, `Unreal Engine` and `UE`; MCP clients may enforce the canonical names in the tool schema. An unknown engine exits 2 in the CLI or returns an MCP tool error.
+
 ## How to cite
 
 The repository has a [`CITATION.cff`](../CITATION.cff), and GitHub's "Cite this repository" button renders it. In text:

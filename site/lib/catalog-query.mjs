@@ -6,6 +6,18 @@
 import { ENGINES, queryTests, scoreFields, searchFields, SORTS, worksInEngine } from "./search.mjs";
 import { isListed } from "./shared.mjs";
 
+export class InvalidEngineError extends Error {}
+
+/** An omitted engine is optional; a supplied engine must name a supported engine. */
+function normalizeEngine(engine) {
+  if (engine === undefined) return undefined;
+  const supplied = String(engine);
+  const name = supplied.trim().toLowerCase();
+  const normalized = name === "unreal engine" || name === "ue" ? "unreal" : name;
+  if (!Object.hasOwn(ENGINES, normalized)) throw new InvalidEngineError(`Unknown engine ${JSON.stringify(supplied)}; use godot, unity or unreal`);
+  return normalized;
+}
+
 /** The fields an answer carries: enough to decide, with the page to read. */
 export function assetSummary(e, siteUrl = "") {
   const base = String(siteUrl).replace(/\/+$/, "");
@@ -35,6 +47,7 @@ export function assetSummary(e, siteUrl = "") {
  * commercial OK or per-file), noAttribution, engine, format, limit }.
  */
 export function searchAssets(data, { q = "", category, license, commercial, noAttribution, engine, format, limit = 20 } = {}) {
+  const selectedEngine = normalizeEngine(engine);
   const tests = queryTests(q);
   const lic = license ? String(license).toLowerCase() : null;
   const fmt = format ? String(format).toLowerCase() : null;
@@ -45,7 +58,7 @@ export function searchAssets(data, { q = "", category, license, commercial, noAt
     if (lic && String(e.license).toLowerCase() !== lic && String(e.licenseFamily).toLowerCase() !== lic && String(e.license_spdx || "").toLowerCase() !== lic) continue;
     if (commercial && e.commercial !== true && e.commercial !== "varies") continue;
     if (noAttribution && e.attribution_required !== false) continue;
-    if (engine && !worksInEngine(e, engine)) continue;
+    if (selectedEngine && !worksInEngine(e, selectedEngine)) continue;
     if (fmt && !(e.formats || []).some((f) => String(f).toLowerCase() === fmt)) continue;
     const score = scoreFields(searchFields(e), tests);
     if (score) hits.push({ e, score });
@@ -64,16 +77,24 @@ export function getAsset(data, id) {
  * Whether an entry fits a use: { ok, problems, owes }. `commercial: true`
  * asks for a commercial game; `engine` names the engine it ships in.
  * `owes` is the credit line or the notice to keep; `problems` are reasons
- * not to rely on it without reading the source.
+ * not to rely on it without reading the source. An invalid engine adds an
+ * `error: "invalid_engine"` so callers can distinguish it from a mismatch.
  */
 export function checkLicense(data, id, { commercial = true, engine } = {}) {
+  let selectedEngine;
+  try {
+    selectedEngine = normalizeEngine(engine);
+  } catch (err) {
+    if (!(err instanceof InvalidEngineError)) throw err;
+    return { ok: false, problems: [err.message], owes: [], error: "invalid_engine" };
+  }
   const e = (data.entries || []).find((x) => x.id === id);
   if (!e) return { ok: false, problems: [`no entry "${id}" in the catalog`], owes: [] };
   const problems = [];
   if (commercial && e.commercial === false) problems.push("not for commercial use");
   if (commercial && e.commercial === "unknown") problems.push("commercial use is not established");
   if (e.commercial === "varies") problems.push("terms vary per file: check each file you take");
-  if (engine && ENGINES[engine] && !worksInEngine(e, engine)) problems.push(e.engine_lock ? `licensed for ${e.engine_lock} only` : `made for another engine than ${engine}`);
+  if (selectedEngine && !worksInEngine(e, selectedEngine)) problems.push(e.engine_lock ? `licensed for ${e.engine_lock} only` : `made for another engine than ${selectedEngine}`);
   if (e.status === "deprecated") problems.push("deprecated in the catalog");
   if (e.status === "needs-review") problems.push(`needs review${e.review ? `: ${e.review}` : ""}`);
   if (e.status === "per-item") problems.push(`licence set per item${e.perItem ? `: ${e.perItem}` : ""}`);
