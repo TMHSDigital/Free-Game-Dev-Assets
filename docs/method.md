@@ -4,7 +4,7 @@ Most lists of free game assets say "free" and link out. This catalog does someth
 
 ## What an entry records
 
-- **What the licence says.** The `license` field holds a value from a closed vocabulary, mapped to its SPDX identifier where one exists. `commercial` and `attribution_required` say whether a commercial game may use it and whether it must credit the author, each as `true`, `false`, `unknown` or `varies`.
+- **What the licence says.** The `license` field holds a value from a closed vocabulary, mapped to its SPDX identifier where one exists. `commercial` and `attribution_required` say whether a commercial game may use it and whether it must credit the author: `commercial` as `true`, `false`, `unknown` or `varies`, and `attribution_required` as `true`, `false` or `unknown`.
 - **Where it says it.** The Evidence section quotes the licence text and links the page it came from. When that page is not the source's own page (a terms page, a LICENSE file, a FAQ), `license_url` names it, and the entry page shows it as "Licence text".
 - **When it was read.** Every Evidence quote carries a date, and `verified` is the date of the newest one. The validator refuses a `verified` date that no Evidence line backs, so a date cannot be bumped without a fresh quote.
 

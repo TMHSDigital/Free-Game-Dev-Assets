@@ -25,6 +25,6 @@ in `animation/`. General-purpose editors and pipeline tools live in `tools/`. A 
 that mixes several kinds is filed by its main one: dedicated HDRI publishers are in
 `environment/`, while BlendKit, mostly models and materials with some HDRIs, is in `3d/`.
 
-Optional frontmatter (2D/UI): `grid_dimensions`, `camera_perspective`, `hardware_tags`, `attribution_string`. Any entry: `maintenance` (`archived` or `inactive`, for a source repository that is archived or has had no push in three years; the site shows it as a badge and the weekly link check reports a GitHub source whose state disagrees). See [`TEMPLATE.md`](TEMPLATE.md).
+Optional frontmatter (2D/UI): `grid_dimensions`, `camera_perspective`, `hardware_tags`. Any entry: `attribution_string` (required when `attribution_required` is true), `maintenance` (`archived` or `inactive`, for a source repository that is archived or has had no push in three years; the site shows it as a badge and the weekly link check reports a GitHub source whose state disagrees). See [`TEMPLATE.md`](TEMPLATE.md).
 
-Status legend: `active` = license spot-checked · `needs-review` = useful but verify before shipping · `deprecated` = keep for history only.
+Status legend: `active` = licence read at the source and quoted with a date · `needs-review` = useful but verify before shipping · `per-item` = an aggregator whose licence is set per item; read each item's own terms · `deprecated` = keep for history only.

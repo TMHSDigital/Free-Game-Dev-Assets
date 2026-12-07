@@ -210,8 +210,10 @@ free content, and guessing licences.
 The site counts usage with [GoatCounter](https://www.goatcounter.com/), so we can see which
 searches find nothing and add what's missing. It sends the page path, title and referrer on each
 page view, plus two kinds of named event from the catalog: a search that found no results (the
-query, lowercased and cut to 40 characters) and the set of filters used. There are no cookies, no
-local storage and no identifiers, and the counter script is served from this site. Nothing is sent
+query, lowercased and cut to 40 characters) and the set of filters used. The counter sets no cookies,
+uses no local storage and has no identifiers, and its script is served from this site. The site
+itself keeps your shortlist, theme and view choice in your browser's local storage and sends them
+nowhere. Nothing is sent
 when the browser has Do Not Track or Global Privacy Control turned on, or when the site runs
 locally. Repeat views within a few hours are counted once; GoatCounter does that on its server
 without cookies. The [usage stats](https://tmhs.goatcounter.com/) are public. The code is
@@ -222,7 +224,7 @@ without cookies. The [usage stats](https://tmhs.goatcounter.com/) are public. Th
 If the catalog saves you time, you can [sponsor TMHSDigital on GitHub](https://github.com/sponsors/TMHSDigital). Entirely optional.
 
 **Funding and independence.** Sponsorship pays for the upkeep that keeps the licence records
-honest: the monthly re-verify batch (about 40 licence pages re-read by hand) and the weekly link
+honest: the monthly re-verify batch (about a fifth of the catalog's licence pages re-read by hand each month) and the weekly link
 check. It never buys anything in the catalog. No sponsor, publisher or vendor can pay for an entry's
 position, `featured` flag, `active` status, a stack pick, or a softer licence summary, and entries
 are written and reviewed the same way whoever publishes them. If a publisher of a listed source

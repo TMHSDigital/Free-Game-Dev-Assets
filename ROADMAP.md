@@ -5,7 +5,7 @@ missing entry, so freshness and accuracy come before volume.
 
 ## Open to contributors
 
-- **Thin categories:** video is the smallest, then animation and shaders-vfx, then environment
+- **Thin categories:** animation, shaders-vfx, video and environment have the fewest entries
   (counts in the [category table](catalog/README.md)). See [CONTRIBUTING.md](CONTRIBUTING.md)
   and the "new source" issue form.
 - **Re-verify batch:** each month a [re-verify issue](https://github.com/TMHSDigital/Free-Game-Dev-Assets/issues?q=is%3Aissue+is%3Aopen+%22Re-verify+batch%22+in%3Atitle)

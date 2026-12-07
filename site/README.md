@@ -23,7 +23,7 @@ Each deploy also publishes
 [`catalog.csv`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/catalog.csv) (one row
 per entry, columns in this order: id, name, url, category, license, license_spdx,
 commercial, attribution_required, formats, tags, added, verified, status, page,
-subcategories, publisher, attribution_string; new columns are appended, never inserted. List
+subcategories, publisher, attribution_string, license_url; new columns are appended, never inserted. List
 fields are joined with `; `, and a cell that starts with `=`, `+`, `-`, `@`, a tab or a
 carriage return gets a leading `'` so a spreadsheet does not run it as a formula) and two
 Atom feeds:
@@ -42,7 +42,7 @@ and tools that want the metadata without scraping the page. The page itself load
 
 - Top-level keys: `generatedAt`, `version` (the calendar tag of the day, `vYYYY.MM.DD`),
   `site`, `categories`, `guides`, `stacks` (id and title), `featured`, `stats` (counts: `total`, `active`,
-  `needsReview`, `deprecated`, `listed` (total less deprecated: the "N sources" figure), `commercialOk`, `commercialVaries`, `categories`), `filters`
+  `needsReview`, `deprecated`, `listed` (total less deprecated: the "N sources" figure), `commercialOk`, `commercialVaries`, `perItem`, `categories`), `filters`
   (`licenseFamilies`, the labels for the Licence filter, and `formatGroups`, the groups behind
   the Format filter) and `entries`.
   The reader-facing guide to the exports is [`docs/data.md`](../docs/data.md).
@@ -50,9 +50,9 @@ and tools that want the metadata without scraping the page. The page itself load
   `subcategories`, `license`, `license_spdx` where set, `commercial`,
   `attribution_required`, `attribution_string` where set (a template marks fields as `{name}`;
   `lib/owes.mjs` highlights them and flags them on copy and export), `formats`, `tags`, `added`,
-  `verified`, `status`, `publisher` where set, and, only where set, `maintenance`,
+  `verified`, `status`, `publisher` where set, and, only where set, `license_url`, `delivery`, `maintenance`,
   `engine_lock`, `ue_versions`, `limits` and the 2D fields `grid_dimensions`, `camera_perspective`
-  and `hardware_tags`), plus `path` (the entry's
+  and `hardware_tags`), plus `review` (the open question on a needs-review entry, where set), `perItem` (on a per-item entry, its note on what to check per item), `path` (the entry's
   file in this repo), `page` (the entry's page, relative to the site root), `summary` (the first paragraph of its body), `thumb`
   (`{ path, width, height, credit? }` of the entry's preview image relative to the site root, with `credit` on CC-BY images, or `null`), `licenseFamily` (the
   coarse licence group the site filters on), and two derived sort fields, `attributionClass`
@@ -147,7 +147,7 @@ when nothing is pushed; GitHub pauses scheduled workflows in a public repository
 
 ## Sitemap
 
-`build.mjs` writes `sitemap.xml` (home, freshness, category pages, stacks and every non-deprecated entry)
+`build.mjs` writes `sitemap.xml` (home, freshness, the audit page, category pages, stacks, guides, alternatives pages and every non-deprecated entry)
 and links it from the homepage with `<link rel="sitemap">`. The `Sitemap:` line in
 `robots.txt` is written too, but crawlers only read robots.txt at a host's root, so
 under `/Free-Game-Dev-Assets/` it is never seen. Submit
@@ -184,12 +184,14 @@ on `main` before cutting the release, so the tagged commit cites itself.
 ## Re-verify batch
 
 `.github/workflows/reverify.yml` runs `site/reverify-batch.mjs` on the first of each month
-(and on demand). It picks the live entries whose licence was read longest ago, more than
-150 days, as many as it takes that no live entry passes 180 days before the next batch
-(about a fifth of the catalog a month; `batchSizeNeeded` in `site/lib/reverify.mjs`), and opens or updates one issue labelled `help wanted` and `good first issue`
+(and on demand). It picks the live entries whose licence was read longest ago, as many as it takes that no
+live entry passes 180 days before the next batch (about a fifth of the catalog a month;
+`batchSizeNeeded` in `site/lib/reverify.mjs`); with `--size <n>` it takes up to n of those
+read more than 150 days ago instead, and opens or updates one issue labelled `help wanted` and `good first issue`
 titled "Re-verify batch YYYY-MM: N entries due a licence re-read", with a checklist that
 names each entry's file, source URL and recorded licence. The selection rule is in
-`site/lib/reverify.mjs` and tested. When nothing is due the month is skipped. Preview it
+`site/lib/reverify.mjs` and tested. A month is skipped only when the catalog has no live
+entry to pick, which in practice does not happen. Preview it
 with `node site/reverify-batch.mjs` (`npm run reverify`).
 
 ## Social preview

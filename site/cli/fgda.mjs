@@ -21,7 +21,7 @@ const USAGE = `usage: fgda search [words] [--license L] [--category C] [--commer
        fgda check <id> [--engine E] [--non-commercial]
        fgda stacks
        fgda mcp [--data <file|https URL>]
-options: --data <file|https URL>  --json`;
+options: --data <file|https URL> (or the FGDA_DATA variable)  --json`;
 
 const line = (a) =>
   `${a.id}  ${a.name}\n  ${a.license}${a.commercial === true ? ", commercial OK" : a.commercial === "varies" ? ", per-file" : a.commercial === false ? ", NOT commercial" : ", commercial ?"}${a.attribution_required === true ? ", credit required" : a.attribution_required === false ? ", no credit" : ""}${a.engine_lock ? `, ${a.engine_lock} only` : ""}; ${a.status}; read ${a.verified || "never"}\n  ${a.page}`;

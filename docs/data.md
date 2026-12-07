@@ -42,11 +42,13 @@ Each entry in `data.json` has these fields. `catalog.csv` has the ones marked CS
 | `attribution_string` | yes | The credit line as the source words it, where it gives one |
 | `publisher` | yes | Who publishes the source, where recorded |
 | `formats`, `tags` | yes | File formats (possibly empty) and search tags |
-| `delivery` | when set | How the source reaches you: `desktop-app`, `web-app`, `godot-addon`, `unreal-plugin` and the rest of the closed list in `site/format-vocabulary.json` |
+| `delivery` | | How the source reaches you: `desktop-app`, `web-app`, `godot-addon`, `unreal-plugin` and the rest of the closed list in `site/format-vocabulary.json` |
 | `added` | yes | Date the entry joined the catalog |
 | `verified` | yes | Date the licence was last read at the source. A read date, not a validity date |
 | `status` | yes | `active`, `needs-review` (an open question, read the Notes), `per-item` (an aggregator whose licence is set per file; `perItem` says how to read it) or `deprecated` |
 | `page` | yes | The entry's page on the site |
+| `review` | | On a needs-review entry, the open question its Review line names |
+| `perItem` | | On a per-item entry, how to read each item's licence (its Per item Notes line) |
 | `summary` | | The first paragraph of the entry |
 | `path` | | The entry's file in this repository |
 | `thumb` | | `{ path, width, height, credit? }` of the preview image, or `null` |
@@ -98,9 +100,16 @@ npx github:TMHSDigital/Free-Game-Dev-Assets check kenney --engine godot   # exit
 npx github:TMHSDigital/Free-Game-Dev-Assets get incompetech --json
 ```
 
-`check` exits 1 when the entry is not for commercial use, is locked to another engine, varies per file, or is
-still `needs-review` (with its open question), so a build can stop on it. In a clone, `node site/cli/fgda.mjs`
-does the same and reads `site/dist/data.json` when a build is there; `--data <file or https URL>` picks another copy.
+`check` exits 1 when the entry does not plainly fit, so a build can stop on it: not for commercial use, or
+commercial use not established (both skipped with `--non-commercial`); terms that vary per file; locked to or made
+for another engine; `needs-review` (with its open question), `per-item` or `deprecated`; a credit requirement that is
+not established; or an id that is not in the catalog. In a clone, `node site/cli/fgda.mjs` does the same and reads
+`site/dist/data.json` when a build is there; `--data <file or https URL>` or the `FGDA_DATA` environment variable
+picks another copy.
+
+The commands are `search`, `get`, `check` and `stacks` (the starter stacks), plus `mcp`. `search` takes `--license`,
+`--category`, `--commercial`, `--no-attribution`, `--engine`, `--format` and `--limit` (default 20); every command
+takes `--json`. `fgda --help` prints the full usage.
 
 `site/cli/mcp.mjs` is a Model Context Protocol server (stdio, no dependencies) with the tools `search_assets`,
 `get_asset`, `check_license` and `list_stacks`. Start it without cloning the repository by using this client configuration in Claude Desktop, Cursor or another MCP client:
