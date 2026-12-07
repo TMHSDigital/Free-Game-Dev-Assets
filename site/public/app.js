@@ -328,8 +328,8 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
 
   /*
    * The grid keeps one node per entry and per category heading for the life
-   * of the page. The prerendered rows are adopted as they are; only entries
-   * the build leaves out (deprecated ones) are rendered here, once. Filtering
+   * of the page. The prerendered rows are adopted as they are; any other
+   * entry is rendered here, once, the first time a result needs it. Filtering
    * then toggles `hidden`, and nodes move only when the order changes.
    */
   const cardNodes = new Map();
@@ -369,23 +369,21 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
     flatHeading.textContent = "Matching entries";
   }
 
-  // The build prerenders each category's preview only. The rest of the
-  // catalog is rendered here once, the first time a search, a filter or a
-  // "Show all" needs it, so the page loads without that work.
-  let allRendered = false;
-  // Set when ensureAllNodes added nodes; renderGrid announces them once
-  // they are in the DOM (shortlist.js wires its buttons on the event).
+  // The build prerenders each category's preview only. A search, a filter or
+  // a "Show all" renders the cards of its own results, once each, so the
+  // first keystroke builds what it shows, not the whole catalog (#346).
+  // Set when new cards were made; renderGrid announces them once they are in
+  // the DOM (shortlist.js wires its buttons on the event).
   let announceRendered = false;
-  function ensureAllNodes() {
-    if (allRendered) return;
-    allRendered = true;
-    announceRendered = true;
-    const missing = data.entries.filter((e) => !cardNodes.has(e.id));
+  function ensureNodes(list) {
+    const missing = list.filter((e) => !cardNodes.has(e.id));
     if (!missing.length) return;
     const tpl = document.createElement("template");
     tpl.innerHTML = missing.map(cardHtml).join("");
     for (const el of [...tpl.content.children]) cardNodes.set(el.getAttribute("data-id"), el);
-    // Force the next render to place every node.
+    announceRendered = true;
+    // Under a plain sort the placement key does not change with the filter,
+    // so force the next render to place the new nodes.
     placedKey = null;
   }
 
@@ -393,22 +391,14 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
   // as a List (LIST_LIMIT rows), its preview needs a few more: render just
   // those, not the whole catalog, so a stored List choice keeps the fast load.
   function ensurePreviewNodes(list) {
-    if (allRendered) return;
     const byCat = new Map();
     for (const e of list.slice().sort(sorter())) {
       if (!byCat.has(e.category)) byCat.set(e.category, []);
       byCat.get(e.category).push(e);
     }
-    const missing = [];
-    for (const [cat, entries] of byCat) {
-      for (const e of entries.slice(0, limitFor(cat))) if (!cardNodes.has(e.id)) missing.push(e);
-    }
-    if (!missing.length) return;
-    const tpl = document.createElement("template");
-    tpl.innerHTML = missing.map(cardHtml).join("");
-    for (const el of [...tpl.content.children]) cardNodes.set(el.getAttribute("data-id"), el);
-    announceRendered = true;
-    placedKey = null;
+    const preview = [];
+    for (const [, entries] of byCat) preview.push(...entries.slice(0, limitFor(entries[0].category)));
+    ensureNodes(preview);
   }
 
   /**
@@ -472,9 +462,9 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
 
     // The default page (no search, no filter) previews each category and
     // links to its page, as the prerender does. Any filter or search shows
-    // the whole matching set, so every card must exist by then.
+    // the whole matching set, so each of its cards must exist by then.
     const preview = group && !stateQuery(state, DEFAULTS);
-    if (!preview) ensureAllNodes();
+    if (!preview) ensureNodes(list);
     else ensurePreviewNodes(list);
 
     // Under a plain sort the order of all nodes depends only on the sort
