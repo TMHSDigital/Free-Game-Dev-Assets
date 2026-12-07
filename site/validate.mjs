@@ -305,24 +305,15 @@ export function validateRepo() {
 
   errors.push(...checkFeatured(config.featured, ids));
 
-  const mdRoots = [
-    CATALOG,
-    STACKS,
-    path.join(ROOT, "docs"),
-    path.join(ROOT, "README.md"),
-    path.join(ROOT, "CONTRIBUTING.md"),
-    path.join(ROOT, "SECURITY.md"),
-    path.join(ROOT, "CODE_OF_CONDUCT.md"),
-    path.join(__dirname, "README.md"),
-  ].filter((p) => fs.existsSync(p));
-  for (const root of mdRoots) {
-    const files = fs.statSync(root).isDirectory()
-      ? walkFiles(root, [], (f) => f.endsWith(".md"))
-      : [root];
-    for (const file of files) {
-      errors.push(...checkLineEndings(relFromRoot(file), readText(file)));
-      errors.push(...checkRelativeLinks(file));
-    }
+  // Every Markdown file git would commit, so a new top-level file such as
+  // ROADMAP.md or the pull request template is covered without a list (#342).
+  const mdFiles = repoFiles()
+    .filter(({ rel, symlink }) => !symlink && rel.endsWith(".md") && !/^(?:site\/dist|node_modules)\//.test(rel))
+    .map(({ rel }) => path.join(ROOT, rel))
+    .filter((file) => fs.existsSync(file));
+  for (const file of mdFiles) {
+    errors.push(...checkLineEndings(relFromRoot(file), readText(file)));
+    errors.push(...checkRelativeLinks(file));
   }
 
   // Thumbnails: the manifest, the files and the licence gate must agree.

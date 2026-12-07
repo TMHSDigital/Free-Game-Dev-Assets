@@ -468,6 +468,15 @@ rejects(
   ),
   'does not carry its license "CC0"'
 );
+const v11Table = (commercial, status) =>
+  ["| ID | Name | License | Commercial | Status |", `| [a](a.md) | A | CC0 | ${commercial} | ${status} |`].join("\n");
+const v11Entry = (meta) => [{ rel: "catalog/3d/a.md", meta: { license: "CC0", commercial: true, status: "active", ...meta } }];
+accepts("V11 accepts matching Commercial and Status cells (#342)", checkCategoryReadmeRows("3d", v11Table("yes*", "active"), v11Entry({})));
+accepts("V11 accepts filter for a per-file commercial stance (#342)", checkCategoryReadmeRows("3d", v11Table("filter", "active"), v11Entry({ commercial: "varies" })));
+accepts("V11 ignores a parenthetical on the Commercial cell (#342)", checkCategoryReadmeRows("3d", v11Table("no (platform terms)", "active"), v11Entry({ commercial: false })));
+rejects("V11 rejects a Status cell that drifted (#342)", checkCategoryReadmeRows("3d", v11Table("yes", "active"), v11Entry({ status: "needs-review" })), 'says Status "active" but the entry has status: needs-review');
+rejects("V11 rejects a Commercial cell that drifted (#342)", checkCategoryReadmeRows("3d", v11Table("yes", "active"), v11Entry({ commercial: "unknown" })), 'says Commercial "yes" but the entry has commercial: unknown');
+accepts("V11 reads Status by column in a table without Commercial (#342)", checkCategoryReadmeRows("tools", "| ID | Name | License | Status |\n| [a](a.md) | A | CC0 | active |", v11Entry({})));
 
 rejects(
   "V11 rejects a README row whose license contradicts the frontmatter",
@@ -850,6 +859,12 @@ await section("block at line 836", async () => {
   rejects("thumbs manifest: record for unknown entry", checkThumbManifest(manifest, new Map(), ["a.webp"]), 'site/thumbs.json has "a" but no catalog entry has that id');
   rejects("thumbs manifest: rejects a thumbnail whose entry is no longer eligible", checkThumbManifest(manifest, new Map([["a", { ...okEntry, license: "custom" }]]), ["a.webp"]), 'thumbnail for "a" must be removed: licence custom is not in the preview allowlist (run node site/thumbs.mjs)');
   accepts("thumbs manifest: licence drift between two allowed licences is not an error", checkThumbManifest(manifest, new Map([["a", { ...okEntry, license: "MIT" }]]), ["a.webp"]));
+  rejects("thumbs manifest: a moved url", checkThumbManifest(manifest, new Map([["a", { ...okEntry, url: "https://a.itch.io/y" }]]), ["a.webp"]), "was fetched from https://a.itch.io/x but the entry url is now https://a.itch.io/y");
+  rejects("thumbs manifest: a pin added (#342)", checkThumbManifest(manifest, new Map([["a", { ...okEntry, preview: "https://i/b.png" }]]), ["a.webp"]), "is not the pinned preview https://i/b.png");
+  const pinned = { thumbs: { a: { ...manifest.thumbs.a, pinned: true } } };
+  accepts("thumbs manifest: a pin that matches (#342)", checkThumbManifest(pinned, new Map([["a", { ...okEntry, preview: "https://i/a.png" }]]), ["a.webp"]));
+  rejects("thumbs manifest: a pin changed (#342)", checkThumbManifest(pinned, new Map([["a", { ...okEntry, preview: "https://i/c.png" }]]), ["a.webp"]), "is https://i/a.png but the entry pins https://i/c.png");
+  rejects("thumbs manifest: a pin removed (#342)", checkThumbManifest(pinned, new Map([["a", okEntry]]), ["a.webp"]), "is a pinned preview the entry no longer sets");
   rejects("thumbs manifest: stray file", checkThumbManifest(manifest, new Map([["a", okEntry]]), ["a.webp", "notes.txt"]), "site/public/thumbs/notes.txt is not a <id>.webp thumbnail");
 });
 accepts("preview field: absent", checkPreviewField("ok.md", {}));

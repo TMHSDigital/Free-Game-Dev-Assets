@@ -13,7 +13,7 @@ import { caseMismatch } from "./lib/links.mjs";
 import { markdownLinks } from "./lib/markdown.mjs";
 import { ENGINE_LOCK_NOTES, isRealDate, MAINTENANCE_NOTES, PERSPECTIVES, STATUS_NOTES } from "./lib/shared.mjs";
 import { headingSlug } from "./lib/guide-render.mjs";
-import { isAttributionLicence, isPrivateHost, PREVIEW_LICENSES, previewEligibility, safeImageUrl } from "./lib/thumbs.mjs";
+import { isAttributionLicence, isPrivateHost, PREVIEW_LICENSES, previewEligibility, recordMismatch, safeImageUrl } from "./lib/thumbs.mjs";
 import { parseStack, pickPath, StackError } from "./lib/stacks.mjs";
 import { slugOf } from "./lib/search.mjs";
 
@@ -933,13 +933,17 @@ export function checkCategoryReadmeRows(categoryName, readmeText, entries) {
   // collect the rows of every table that starts with an "| ID |" header. Reading
   // only the first one silently skipped every later section, which is how a
   // licence change in the Godot table went unnoticed.
+  // Each row keeps its table's header, so the Commercial and Status cells are
+  // found by column name: tools has no Commercial column (#342).
   const table = [];
   let tables = 0;
+  const cellsOf = (line) => line.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
   for (let i = 0; i < lines.length; i += 1) {
     if (!/^\|\s*ID\s*\|/i.test(lines[i].trim())) continue;
     tables += 1;
+    const header = cellsOf(lines[i]).map((c) => c.toLowerCase());
     for (let k = i + 1; k < lines.length && lines[k].trim().startsWith("|"); k += 1) {
-      table.push(lines[k]);
+      table.push({ line: lines[k], header });
     }
   }
   if (!tables) {
@@ -953,8 +957,9 @@ export function checkCategoryReadmeRows(categoryName, readmeText, entries) {
 
   for (const entry of entries) {
     const stem = entry.rel.split("/").pop().replace(/\.md$/, "");
-    const row = table.find((l) => l.includes(`(${stem}.md)`));
-    if (!row) continue; // validate.mjs already reports an entry missing from the README
+    const found = table.find((r) => r.line.includes(`(${stem}.md)`));
+    if (!found) continue; // validate.mjs already reports an entry missing from the README
+    const row = found.line;
     const cells = row
       .split("|")
       .map((c) => c.trim())
@@ -972,6 +977,23 @@ export function checkCategoryReadmeRows(categoryName, readmeText, entries) {
       errors.push(
         `catalog/${categoryName}/README.md row for "${stem}" does not carry its license "${license}": ${cells.join(" | ")}`
       );
+    }
+    // The Commercial and Status columns drift the same way (#342).
+    const byName = (name) => {
+      const at = found.header.indexOf(name);
+      return at === -1 ? undefined : bare(cellsOf(row)[at] ?? "");
+    };
+    const commercialCell = byName("commercial");
+    if (commercialCell !== undefined && entry.meta.commercial !== undefined) {
+      const commercial = String(entry.meta.commercial);
+      const allowed = { true: ["yes"], false: ["no"], varies: ["varies", "filter"], unknown: ["unknown"] }[commercial] || [commercial];
+      if (!allowed.includes(commercialCell)) {
+        errors.push(`catalog/${categoryName}/README.md row for "${stem}" says Commercial "${commercialCell}" but the entry has commercial: ${commercial} (write ${allowed.join(" or ")})`);
+      }
+    }
+    const statusCell = byName("status");
+    if (statusCell !== undefined && entry.meta.status !== undefined && statusCell !== String(entry.meta.status)) {
+      errors.push(`catalog/${categoryName}/README.md row for "${stem}" says Status "${statusCell}" but the entry has status: ${entry.meta.status}`);
     }
   }
   return errors;
@@ -1198,8 +1220,12 @@ export function checkThumbManifest(manifest, entriesById, files) {
     // entry's live licence, and the next script run refreshes the record.
     const gate = previewEligibility(entry);
     if (!gate.ok) errors.push(`thumbnail for "${id}" must be removed: ${gate.reason} (run node site/thumbs.mjs)`);
-    else if (rec.source && entry.url && rec.source !== String(entry.url)) {
-      errors.push(`thumbnail for "${id}" was fetched from ${rec.source} but the entry url is now ${entry.url} (run node site/thumbs.mjs --only ${id})`);
+    else {
+      // The same test the thumbs script uses to refetch (#342): a moved url,
+      // or a preview pin added, removed or changed.
+      const url = rec.source && entry.url ? String(entry.url) : undefined;
+      const why = recordMismatch(rec, { url, preview: entry.preview || "" });
+      if (why) errors.push(`thumbnail for "${id}" ${why} (run node site/thumbs.mjs --only ${id})`);
     }
   }
   return errors;

@@ -192,6 +192,22 @@ export function manifestChanges(before, after) {
 const DAY = 86400000;
 
 /**
+ * Why a stored record no longer describes the entry, or null when it does:
+ * the entry's `url` moved, or a `preview:` pin was added, removed or changed.
+ * `needsFetch`, `afterFailure` and validate's manifest check share it (#342).
+ * Pass `url` and `preview` as undefined to skip that half.
+ */
+export function recordMismatch(record, { url, preview }) {
+  if (url !== undefined && record.source !== url) return `was fetched from ${record.source} but the entry url is now ${url}`;
+  if (preview !== undefined) {
+    const pinned = /^https:\/\//.test(preview || "");
+    if (Boolean(record.pinned) !== pinned) return pinned ? `is not the pinned preview ${preview}` : "is a pinned preview the entry no longer sets";
+    if (pinned && record.image !== preview) return `is ${record.image} but the entry pins ${preview}`;
+  }
+  return null;
+}
+
+/**
  * Whether a stored record is missing, forced, under a different licence,
  * older than maxAgeDays, or no longer describes the entry: its `url` moved,
  * a `preview:` pin was added, removed or changed. Pass `url` and
@@ -200,12 +216,7 @@ const DAY = 86400000;
 export function needsFetch(record, { license, today, force = false, maxAgeDays = 180, url, preview }) {
   if (!record || force) return true;
   if (record.license !== license) return true;
-  if (url !== undefined && record.source !== url) return true;
-  if (preview !== undefined) {
-    const pinned = /^https:\/\//.test(preview || "");
-    if (Boolean(record.pinned) !== pinned) return true;
-    if (pinned && record.image !== preview) return true;
-  }
+  if (recordMismatch(record, { url, preview })) return true;
   const fetched = Date.parse(`${record.fetched}T00:00:00Z`);
   const now = Date.parse(`${today}T00:00:00Z`);
   if (Number.isNaN(fetched) || Number.isNaN(now)) return true;
@@ -228,12 +239,7 @@ export const MAX_FAILURES = 3;
  */
 export function afterFailure(record, { today, maxAgeDays = 180, url, preview, countFailure = true }) {
   if (!record) return null;
-  if (url !== undefined && record.source !== url) return null;
-  if (preview !== undefined) {
-    const pinned = /^https:\/\//.test(preview || "");
-    if (Boolean(record.pinned) !== pinned) return null;
-    if (pinned && record.image !== preview) return null;
-  }
+  if (recordMismatch(record, { url, preview })) return null;
   if (!countFailure) return record;
   const failures = (Number(record.failures) || 0) + 1;
   const fetched = Date.parse(`${record.fetched}T00:00:00Z`);

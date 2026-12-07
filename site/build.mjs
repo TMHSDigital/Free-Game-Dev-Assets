@@ -681,7 +681,7 @@ function main() {
     ...pages.errors,
     ...stackPages.errors,
     ...guidePages.errors,
-    ...checkPages(["index.html", "freshness/index.html", ...pages.written, ...stackPages.written, ...categoryPages.written, ...guidePages.written]),
+    ...checkPages(["index.html", "freshness/index.html", "audit/index.html", ...altPages.written, ...pages.written, ...stackPages.written, ...categoryPages.written, ...guidePages.written]),
   ];
   if (pageErrors.length) {
     console.error(`Page build failed (${pageErrors.length}):`);
