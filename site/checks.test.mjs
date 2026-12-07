@@ -954,13 +954,16 @@ await section("V38: a waived credit on a BY licence is quoted", async () => {
   accepts("V38 ignores a licence that does not require credit", checkAttributionWaiver("ok.md", { license: "MIT", attribution_required: false }, "", v));
   rejects("V38 rejects a waiver stated only in Notes", checkAttributionWaiver("bad.md", meta, "## Notes\n\n- Attribution waived\n\n## Evidence\n\n- Page (2026-08-24): \"CC BY 4.0\"\n", v), "quote the rights holder's waiver");
   rejects("V38 rejects an undated waiver line", checkAttributionWaiver("bad.md", meta, "## Evidence\n\n- Page: \"credit is optional\"\n", v), "quote the rights holder's waiver");
+  rejects("V38 rejects a dated quote that requires credit", checkAttributionWaiver("bad.md", meta, "## Evidence\n\n- Live page (2026-11-01): \"Credit is required and may not be removed from the game\"\n", v), "quote the rights holder's waiver");
 });
 
 /* V37: AI-generated content stays tagged and listed ------------------------ */
 accepts("V37 accepts a tagged entry", checkAiTag("ok.md", { tags: ["ai-generated"] }, "Some sounds are AI-generated."));
 accepts("V37 ignores a denial", checkAiTag("ok.md", { tags: [] }, "itch metadata: No generative AI was used. The audio is not AI-generated."));
+accepts("V37 ignores a negated subject", checkAiTag("ok.md", { tags: [] }, "No library sounds are AI-generated."));
 accepts("V37 ignores a mention that is not a claim", checkAiTag("ok.md", { tags: [] }, "Built for AI-generated pixel art that is off-grid."));
 rejects("V37 rejects an untagged claim", checkAiTag("bad.md", { tags: ["loops"] }, "- Some library sounds are AI-generated and labelled."), "has no ai-generated tag");
+rejects("V37 rejects a claim followed by unrelated negation", checkAiTag("bad.md", { tags: [] }, "Some sounds are AI-generated and there is no list of which ones."), "has no ai-generated tag");
 rejects("V37 rejects a partly-AI claim", checkAiTag("bad.md", {}, "The pack is partly AI-generated."), "has no ai-generated tag");
 accepts("V37 accepts a guide that links every tagged entry", checkAiGuide("- [S](../catalog/audio/s.md)", ["catalog/audio/s.md"]));
 rejects("V37 rejects a guide missing a tagged entry", checkAiGuide("nothing", ["catalog/audio/s.md"]), "does not link catalog/audio/s.md");
