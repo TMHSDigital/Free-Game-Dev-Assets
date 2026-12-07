@@ -121,7 +121,14 @@ export function wordTest(word) {
 export function queryTests(q) {
   let text = normalize(q);
   for (const [re, kept] of QUERY_FOLDS) text = text.replace(re, kept);
-  return text.split(" ").filter(Boolean).map(wordTest);
+  // Quotes, commas and question marks around a word are how people type a
+  // search, not part of the word (#338). Inner characters stay, and so do a
+  // leading "." and a trailing "+" or "#": ".io", "c++" and "c#" still work.
+  return text
+    .split(" ")
+    .map((w) => w.replace(/^["'“”‘’([{,;:!?*]+/, "").replace(/["'“”‘’)\]},;:!?*.]+$/, ""))
+    .filter(Boolean)
+    .map(wordTest);
 }
 
 /**

@@ -1041,6 +1041,12 @@ eq("empty query matches everything", kScore(""), 1);
 eq("word-start match", kScore("ui") > 0, true);
 eq("no match inside a word (ui/build)", scoreFields(searchFields({ ...kit, name: "Build tools", tags: [], subcategories: [] }), queryTests("ui")), 0);
 eq("no match inside a word (art/earth)", kScore("art"), 0);
+eq("quotes around a phrase are ignored (#338)", kScore('"ui kit"') > 0, true);
+eq("a comma between words is ignored (#338)", kScore("kenney, ui") > 0, true);
+eq("a trailing question mark or asterisk is ignored (#338)", kScore("kit?") > 0 && kScore("kenney*") > 0, true);
+eq("punctuation alone is no query word (#338)", queryTests('" , ?').length, 0);
+eq("c++ keeps its pluses (#338)", scoreFields(searchFields({ ...kit, summary: "A C++ library." }), queryTests("c++")) > 0, true);
+eq("a leading dot stays (.io, #338)", queryTests(".io")[0].source.includes("\.io"), true);
 eq("plural query finds singular tag", kScore("buttons") > 0, true);
 eq("hyphenated tag found by spaced words", kScore("first person") > 0, true);
 await section("block at line 926", async () => {
@@ -2492,6 +2498,7 @@ await section("client behaviour, pure parts (#263)", async () => {
 
   eq("back link: a stored search returns to it", backLinkHref("q=a&sort=added"), "../../?q=a&sort=added#catalog");
   eq("back link: nothing stored keeps the built link", backLinkHref(null), null);
+  eq("back link: a search with an asterisk returns to it (#338)", backLinkHref(stateQuery({ ...URL_DEF, q: "kenney*" }, URL_DEF)), "../../?q=kenney*#catalog");
   eq("back link: a value that is not a query string is refused", backLinkHref('"><script>'), null);
 
   // views.js: the remembered Cards / List choice, with storage stubbed.

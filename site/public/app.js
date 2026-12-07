@@ -116,7 +116,7 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
 
   /* ---------------------------------------------------------- filtering */
 
-  const passesFilters = (entry) => passes(entry, state, FORMAT_GROUPS);
+  const passesFilters = (entry) => passes(entry, state, FORMAT_GROUPS, NOW);
 
   /** One pass over the catalog per change (search.js, tested in lib.test.mjs). */
   function computeResults() {
@@ -293,7 +293,7 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
    */
   function renderFacets() {
     const counts = facetCounts(data.entries, state, {
-      passes: (e, s) => passes(e, s, FORMAT_GROUPS),
+      passes: (e, s) => passes(e, s, FORMAT_GROUPS, NOW),
       inScope: (e) => (state.category === "all" || e.category === state.category) && searchScore(e) > 0,
       choices: FACET_CHOICES,
     });
@@ -423,7 +423,7 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
     // Only entries the other filters would show: a suggestion that the
     // Audio chip then hides would lead straight back to this empty state.
     const pool = q
-      ? data.entries.filter((e) => (state.category === "all" || e.category === state.category) && passes(e, { ...state, q: "" }, FORMAT_GROUPS))
+      ? data.entries.filter((e) => (state.category === "all" || e.category === state.category) && passes(e, { ...state, q: "" }, FORMAT_GROUPS, NOW))
       : [];
     const matches = q ? closestEntries(slugOf(q), pool) : [];
     if (!matches.length) {

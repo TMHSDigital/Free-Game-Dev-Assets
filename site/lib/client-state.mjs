@@ -36,10 +36,11 @@ export function escapeHtml(str) {
 /**
  * Where an entry page's "Catalog" link goes: back to the search the
  * homepage stored (`qs`, a query string), or null to keep the built link.
- * Only URL-encoded key=value pairs are accepted.
+ * Only URL-encoded key=value pairs are accepted. Form encoding leaves `*`
+ * as it is, so it is allowed too (#338).
  */
 export function backLinkHref(qs) {
-  if (!qs || !/^[\w.~%+=&-]+$/.test(qs)) return null;
+  if (!qs || !/^[\w.~%+=&*-]+$/.test(qs)) return null;
   return `../../?${qs}#catalog`;
 }
 
