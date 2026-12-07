@@ -15,6 +15,7 @@ tags: [clouds]
 added: 2026-07-27
 verified: 2026-11-18
 status: active
+maintenance: inactive
 ---
 
 # Godot Volumetric Cloud Demo

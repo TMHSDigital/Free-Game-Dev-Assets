@@ -15,6 +15,7 @@ tags: [tileset]
 added: 2026-11-18
 verified: 2026-11-18
 status: active
+maintenance: inactive
 ---
 
 # Sprytile

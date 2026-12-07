@@ -14,6 +14,7 @@ tags: [gothic]
 added: 2026-08-29
 verified: 2026-08-29
 status: active
+maintenance: inactive
 ---
 
 # League Gothic
