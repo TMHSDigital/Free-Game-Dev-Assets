@@ -2,6 +2,7 @@
  * The pure parts of site/check-links.mjs: how a response is classified and
  * how a URL is written into the report issue. Kept here so they are tested.
  */
+import { BARE_URL_RE, LINK_RE, splitBareUrl } from "./markdown.mjs";
 
 /**
  * Two-label public suffixes the catalog's sources sit under. A plain "last two
@@ -45,11 +46,19 @@ export function manualHostReason(url, manualHosts = {}) {
  * on, which the weekly check fetches too (#89).
  */
 export function evidenceUrls(evidence) {
+  // Read links as the page renderer does (#340): a Markdown link's href
+  // whole, then bare URLs by the renderer's rule. Backticks of a code span
+  // end a URL, as a code span ends one on the page.
+  let text = String(evidence || "").replaceAll("`", " ");
+  const found = [];
+  text = text.replace(LINK_RE, (whole, _label, href, index) => {
+    found.push([index, href]);
+    return " ".repeat(whole.length);
+  });
+  for (const m of text.matchAll(BARE_URL_RE)) found.push([m.index, splitBareUrl(m[0])[0]]);
   const out = [];
-  // Curly quotes end a URL too: quoted licence text uses them (#274).
-  for (const m of String(evidence || "").matchAll(/https?:\/\/[^\s<>"'`)\]‘’“”]+/g)) {
-    const url = m[0].replace(/[.,;:!?]+$/, "");
-    if (!out.includes(url)) out.push(url);
+  for (const [, url] of found.sort((a, b) => a[0] - b[0])) {
+    if (/^https?:\/\//.test(url) && !out.includes(url)) out.push(url);
   }
   return out;
 }

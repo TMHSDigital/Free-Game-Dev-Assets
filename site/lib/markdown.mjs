@@ -20,6 +20,28 @@ const count = (str, sub) => str.split(sub).length - 1;
 export const LINK_RE = /\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g;
 
 /**
+ * A bare URL as the renderer reads it. It stops at `*` (bold around it), a
+ * slot (a code span right after it) and curly quotes (quoted licence text
+ * wraps a URL in them, #274, #285). The link check reads Evidence with the
+ * same rule (#340).
+ */
+export const BARE_URL_RE = /https?:\/\/[^\s<>"*‘’“”\u0000]+/g;
+
+/**
+ * A matched bare URL split into the link and the trailing sentence
+ * punctuation left outside it. A closing paren stays in the link when it
+ * balances one inside it (Foo_(bar)).
+ */
+export function splitBareUrl(url) {
+  let [, core, tail] = url.match(/^(.*?)([.,;:!?)\]]*)$/);
+  while (tail.startsWith(")") && count(core, "(") > count(core, ")")) {
+    core += ")";
+    tail = tail.slice(1);
+  }
+  return [core, tail];
+}
+
+/**
  * Any inline link or image as GitHub reads it: LINK_RE's href rule plus an
  * optional title, an <angle-bracketed> href and an empty label. The renderer
  * draws only the LINK_RE subset and rejects the rest (#254).
@@ -86,6 +108,9 @@ export function renderInline(text, resolveLink) {
   s = s.replace(/`([^`]+)`/g, (_, code) => keep(`<code>${esc(code)}</code>`));
   // Backslash escapes: any ASCII punctuation, as in CommonMark.
   s = s.replace(/\\([!-/:-@[-`{-~])/g, (_, ch) => keep(esc(ch)));
+  // An image inside a line would otherwise draw as "!" plus a link to the
+  // image file; the block rule only sees one that starts a line (#340).
+  if (/!\[[^\]]*\]\(/.test(s)) throw new MarkdownError("an image is not supported by the site renderer");
   // Links. The label keeps bold, italic and code; the href goes through the
   // resolver.
   s = s.replace(LINK_RE, (_, label, href) => {
@@ -103,17 +128,9 @@ export function renderInline(text, resolveLink) {
   }
   // Autolinks in angle brackets.
   s = s.replace(/<(https?:\/\/[^\s<>]+)>/g, (_, url) => keep(`<a href="${esc(url)}" rel="noopener noreferrer">${esc(url)}</a>`));
-  // Bare URLs, leaving trailing sentence punctuation outside the link. A URL
-  // stops at `*` (bold around it) and at a slot (a code span right after it),
-  // and keeps a closing paren that balances one inside it (Foo_(bar)). Curly
-  // quotes end it too, as they do in the link check: quoted licence text wraps
-  // a URL in them (#274, #285).
-  s = s.replace(/https?:\/\/[^\s<>"*‘’“”\u0000]+/g, (url) => {
-    let [, core, tail] = url.match(/^(.*?)([.,;:!?)\]]*)$/);
-    while (tail.startsWith(")") && count(core, "(") > count(core, ")")) {
-      core += ")";
-      tail = tail.slice(1);
-    }
+  // Bare URLs, leaving trailing sentence punctuation outside the link.
+  s = s.replace(BARE_URL_RE, (url) => {
+    const [core, tail] = splitBareUrl(url);
     return keep(`<a href="${esc(core)}" rel="noopener noreferrer">${esc(core)}</a>`) + tail;
   });
   s = marks(esc(s));

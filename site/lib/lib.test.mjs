@@ -99,6 +99,9 @@ eq("italic", renderInline("a *b* c", passLink), "a <em>b</em> c");
 eq("underscores stay literal", renderInline("Rig_Medium and qCC_db", passLink), "Rig_Medium and qCC_db");
 eq("code is literal", renderInline("use `**x** <y>`", passLink), "use <code>**x** &lt;y&gt;</code>");
 eq("external link", renderInline("[Site](https://a.test/x)", passLink), '<a href="https://a.test/x" rel="noopener noreferrer">Site</a>');
+throws("an image inside a line is rejected (#340)", () => renderInline("text ![alt](https://x.org/a.png) more", passLink), "an image is not supported");
+eq("an image inside a code span stays literal", renderInline("`![alt](a.png)`", passLink), "<code>![alt](a.png)</code>");
+eq("an escaped ! before a link is text", renderInline("Yes\\![t](https://a.test/)", passLink), 'Yes!<a href="https://a.test/" rel="noopener noreferrer">t</a>');
 eq("relative link uses the resolver", renderInline("[k](k.md)", () => ({ href: "../k/", external: false })), '<a href="../k/">k</a>');
 eq("code inside link text", renderInline("[`docs/provenance.md`](../../docs/provenance.md)", () => ({ href: "https://gh.test/p", external: true })), '<a href="https://gh.test/p" rel="noopener noreferrer"><code>docs/provenance.md</code></a>');
 eq("bold inside link text", renderInline("[**x**](https://a.test)", passLink), '<a href="https://a.test" rel="noopener noreferrer"><strong>x</strong></a>');
@@ -2600,6 +2603,8 @@ await section("link check: manual hosts and licence pages (#89)", async () => {
   eq("evidence urls: in order, once, without trailing punctuation", evidenceUrls(ev).join(" "), "https://x.test/licence https://github.com/o/r/blob/main/LICENSE");
   eq("evidence urls: none", evidenceUrls(null).length, 0);
   eq("evidence urls: a curly closing quote is not part of the URL (#274)", evidenceUrls("mention “Available on https://game-icons.net” and ‘https://y.test/a’").join(" "), "https://game-icons.net https://y.test/a");
+  eq("evidence urls: read like the renderer: balanced parens kept, bold left out (#340)", evidenceUrls("see https://en.wikipedia.org/wiki/Foo_(bar) and **https://x.org/a** and [t](https://y.org/b_(c)).").join(" "), "https://en.wikipedia.org/wiki/Foo_(bar) https://x.org/a https://y.org/b_(c)");
+  eq("evidence urls: a code span and a relative link (#340)", evidenceUrls("`https://c.test/x` and [entry](other.md) (https://p.test/y)").join(" "), "https://c.test/x https://p.test/y");
   const fsm = (await import("node:fs")).default;
   const cfg = JSON.parse(fsm.readFileSync(new URL("../config.json", import.meta.url), "utf8"));
   for (const [host, reason] of Object.entries(cfg.linkCheck.manualHosts)) {
