@@ -12,7 +12,7 @@ attribution_required: false
 formats: [glTF, FBX, Blend]
 tags: [low-poly]
 added: 2026-07-19
-verified: 2026-08-25
+verified: 2026-12-07
 status: active
 ---
 
@@ -28,7 +28,7 @@ status: active
 
 ## Evidence
 
-- Live pack page (2026-08-25): Category 3D; tags furniture/interior/table/chair/bed; License = Creative Commons **CC0**; 140 files
+- Live pack page (2026-12-07): "CC0 License" (linked to CC0 1.0) and "140 assets"
 
 ## Related
 

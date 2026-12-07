@@ -12,13 +12,13 @@ attribution_required: false
 formats: [FBX, OBJ, Blend, glTF]
 tags: [medieval]
 added: 2026-08-25
-verified: 2026-08-25
+verified: 2026-12-07
 status: active
 ---
 
 # Quaternius Medieval Village MegaKit
 
-304 CC0 modular village pieces (January 2025) with interior and exterior walls. Original Quaternius work, not a GTA V map extract.
+More than 300 CC0 modular village pieces (January 2025) with interior and exterior walls. Original Quaternius work, not a GTA V map extract.
 
 ## Notes
 
@@ -29,7 +29,8 @@ status: active
 
 ## Evidence
 
-- Live pack page (2026-08-25): License **CC0**; 304 models; formats FBX, OBJ, Blend, glTF
+- Live pack page (2026-12-07): "Free to use in personal, educational and commercial projects. (CC0 License)"
+- Same page (2026-12-07): "300+ Unique models in a wide variety of categories (walls, floors, stairs, roofs, etc)"
 
 ## Related
 

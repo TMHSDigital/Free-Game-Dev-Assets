@@ -12,7 +12,7 @@ attribution_required: false
 formats: [OGG, WAV]
 tags: [click, button]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-07
 status: active
 ---
 
@@ -27,7 +27,7 @@ status: active
 
 ## Evidence
 
-- Live pack page (2026-08-24): License **Creative Commons CC0** (link to CC0 1.0). Files 50×.
+- Live pack page (2026-12-07): "CC0 License" (linked to CC0 1.0) and "50 assets"
 
 ## Related
 

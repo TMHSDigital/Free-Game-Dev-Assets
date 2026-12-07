@@ -12,7 +12,7 @@ attribution_required: false
 formats: [TTF]
 tags: [ui]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-07
 status: active
 ---
 
@@ -28,7 +28,7 @@ Soft/modern pixel sans (eifetx) — readable pixel UI and soft indie titles with
 
 ## Evidence
 
-- Live `ofl/pixelifysans/OFL.txt` (2026-08-24): SIL OFL 1.1 — Copyright 2021 The Pixelify Sans Project Authors.
+- Live `ofl/pixelifysans/OFL.txt` (2026-12-07): "This Font Software is licensed under the SIL Open Font License, Version 1.1." The file opens "Copyright 2021 The Pixelify Sans Project Authors"
 
 ## Related
 
