@@ -2580,6 +2580,116 @@ await section("entry check registry and validateRepo (#255)", async () => {
   eq("validateRepo: it counts the entries", run.entryCount > 400, true);
 });
 
+/* validateRepo against fixture repos (#348) -------------------------------- */
+await section("validateRepo fixture repos (#348)", async () => {
+  // Each repo-level check wired inside validateRepo gets a fixture that must
+  // fail, so deleting or mis-wiring a call site fails here. The fixtures are
+  // built in a temp folder; the tracked catalog is never read or changed.
+  const { validateRepo } = await import("../validate.mjs");
+  const realSite = new URL("../", import.meta.url);
+  const siteFile = (name) => nodeFs.readFileSync(new URL(name, realSite), "utf8");
+  const realConfig = JSON.parse(siteFile("config.json"));
+  const vocab = JSON.parse(siteFile("license-vocabulary.json"));
+  const entry = (id, category, sub, extra = "") => [
+    "---", `id: ${id}`, `name: ${id}`, `url: https://${id}.example.com/pack`, `publisher: ${id} Studio`,
+    `category: ${category}`, `subcategories: [${sub}]`, "license: CC0", "license_spdx: CC0-1.0",
+    "commercial: true", "attribution_required: false", "formats: [WAV]", "tags: [click]",
+    "added: 2026-07-19", "verified: 2026-12-07", "status: active", ...(extra ? [extra] : []), "---", "",
+    `# ${id}`, "", "A fixture entry.", "", "## Evidence", "", '- Live page (2026-12-07): "CC0 License"', "",
+  ].join("\n");
+  const countRows = (folder) => `| Category | Entries | Folder |\n| --- | --- | --- |\n| Audio | 1 | ${folder("audio")} |\n| Tools | 1 | ${folder("tools")} |\n`;
+  const cleanFiles = () => ({
+    "site/config.json": { expectedEntryCount: 2, categories: { audio: realConfig.categories.audio, tools: realConfig.categories.tools }, featured: ["alpha"] },
+    "site/spdx-allowed.json": siteFile("spdx-allowed.json"),
+    "site/license-vocabulary.json": vocab,
+    "site/value-aliases.json": siteFile("value-aliases.json"),
+    "site/format-vocabulary.json": siteFile("format-vocabulary.json"),
+    "docs/licenses.md": `# Licences\n\n${Object.keys(vocab.licenses).join(", ")}\n`,
+    "docs/ai-assets.md": "# AI-generated assets\n",
+    "docs/review-ledger.md": "# Review ledger\n\n## 2026-12-07 (Fixture run)\n",
+    "README.md": `# Fixture\n\n![sources](https://img.shields.io/badge/sources-2-blue)\n\nBrowse 2 sources.\n\n${countRows((c) => `[catalog/${c}/](catalog/${c}/)`)}`,
+    "catalog/README.md": `# Catalog\n\n${countRows((c) => `[\`${c}/\`](${c}/)`)}`,
+    "catalog/audio/README.md": "# Audio\n\n| ID | Name | License | Commercial | Status |\n| --- | --- | --- | --- | --- |\n| [alpha](alpha.md) | alpha | CC0 | yes | active |\n",
+    "catalog/tools/README.md": "# Tools\n\n| ID | Name | License | Status |\n| --- | --- | --- | --- |\n| [beta](beta.md) | beta | CC0 | active |\n",
+    "catalog/audio/alpha.md": entry("alpha", "audio", "sfx"),
+    "catalog/tools/beta.md": entry("beta", "tools", "pipeline"),
+    "stacks/fixture-stack.md": '---\nid: fixture-stack\ntitle: "Fixture stack"\ntask: One sound.\nwalked: 2026-11-18\n---\n\n# Fixture stack\n\nOne pick.\n\n## Audio\n\n- **Clicks:** [alpha](../catalog/audio/alpha.md). The clicks.\n',
+  });
+  // Runs validateRepo over the clean fixture after `edit(files)`.
+  const runFixture = (edit = () => {}, opts = {}) => {
+    const root = nodeFs.mkdtempSync(nodePath.join(nodeOs.tmpdir(), "fgda-repo-"));
+    try {
+      const files = cleanFiles();
+      edit(files);
+      for (const [rel, body] of Object.entries(files)) {
+        const file = nodePath.join(root, rel);
+        nodeFs.mkdirSync(nodePath.dirname(file), { recursive: true });
+        nodeFs.writeFileSync(file, typeof body === "string" || Buffer.isBuffer(body) ? body : JSON.stringify(body));
+      }
+      // The disk walk stands in for git, so a temp folder inside some other
+      // checkout does not change what is listed.
+      const listFiles = opts.listFiles || (() => nodeFs.readdirSync(root, { recursive: true, withFileTypes: true })
+        .filter((d) => !d.isDirectory())
+        .map((d) => ({ rel: nodePath.relative(root, nodePath.join(d.parentPath, d.name)).split(nodePath.sep).join("/"), symlink: d.isSymbolicLink() })));
+      return validateRepo({ root, listFiles }).errors.join("\n");
+    } finally {
+      nodeFs.rmSync(root, { recursive: true, force: true });
+    }
+  };
+
+  eq("fixture repo: the clean fixture passes", runFixture(), "");
+
+  const fails = (label, edit, needle, opts) => has(`fixture repo: ${label}`, runFixture(edit, opts), needle);
+  fails("checkPreviewVocabulary", (f) => {
+    const v = structuredClone(vocab);
+    delete v.licenses.CC0;
+    f["site/license-vocabulary.json"] = v;
+  }, 'PREVIEW_LICENSES has "CC0", which is not in site/license-vocabulary.json');
+  fails("checkLicenceGuide", (f) => { f["docs/licenses.md"] = "# Licences\n"; }, 'docs/licenses.md does not mention the licence value "CC0"');
+  fails("duplicate id", (f) => { f["catalog/tools/alpha.md"] = entry("alpha", "tools", "pipeline"); },
+    'duplicate id "alpha": catalog/audio/alpha.md and catalog/tools/alpha.md');
+  fails("checkPublisherConsistency", (f) => {
+    f["catalog/tools/beta.md"] = entry("beta", "tools", "pipeline").replace("https://beta.example.com/", "https://alpha.example.com/beta");
+  }, "domain alpha.example.com has conflicting publisher values");
+  fails("checkValueSpellings", (f) => { f["catalog/tools/beta.md"] = entry("beta", "tools", "pipeline").replace("tags: [click]", "tags: [clicks]"); },
+    'tags spells one value several ways: "click" (catalog/audio/alpha.md), "clicks" (catalog/tools/beta.md)');
+  fails("stray stack", (f) => { f["stacks/sub/x.md"] = "# x\n"; }, "stacks/sub/x.md: stacks live directly in stacks/");
+  fails("stack emoji", (f) => { f["stacks/fixture-stack.md"] += "\nDone \u{1F3B5}\n"; }, "stacks/fixture-stack.md contains emoji");
+  fails("checkStacks", (f) => {
+    f["catalog/audio/alpha.md"] = entry("alpha", "audio", "sfx").replace("status: active", "status: deprecated");
+  }, 'stacks/fixture-stack.md:14: pick "alpha" is deprecated');
+  fails("checkCategoryReadmeRows", (f) => { f["catalog/audio/README.md"] = f["catalog/audio/README.md"].replace("| CC0 | yes |", "| MIT | yes |"); },
+    'catalog/audio/README.md row for "alpha" does not carry its license "CC0"');
+  fails("checkComparisonLicences", (f) => { f["catalog/audio/README.md"] += "\n| Need | Take | Licence |\n| --- | --- | --- |\n| Clicks | [alpha](alpha.md) | MIT |\n"; },
+    'comparison row says "MIT" but catalog/audio/alpha.md has license "CC0"');
+  fails("checkAiGuide", (f) => { f["catalog/audio/alpha.md"] = entry("alpha", "audio", "sfx").replace("tags: [click]", "tags: [click, ai-generated]"); },
+    "docs/ai-assets.md does not link catalog/audio/alpha.md, which is tagged ai-generated");
+  fails("checkCountTables, README.md", (f) => { f["README.md"] = f["README.md"].replace("| Audio | 1 |", "| Audio | 2 |"); },
+    'README.md lists 2 entries for "audio" but the catalog has 1');
+  fails("checkCountTables, catalog/README.md", (f) => { f["catalog/README.md"] = f["catalog/README.md"].replace("| Audio | 1 |", "| Audio | 2 |"); },
+    'catalog/README.md lists 2 entries for "audio" but the catalog has 1');
+  fails("checkEntryCount", (f) => { f["site/config.json"].expectedEntryCount = 3; }, "entry count 2 !== 3");
+  fails("README Recent block", (f) => { f["README.md"] += "\n> **Recent:** 2026-01-01, Old run.\n"; },
+    'README.md "Recent" block does not match the newest docs/review-ledger.md sections');
+  fails("checkCategorySets, config", (f) => { f["catalog/video/README.md"] = "# Video\n"; },
+    "catalog/video/ is not in site/config.json categories");
+  fails("checkCategorySets, issue form", (f) => { f[".github/ISSUE_TEMPLATE/new-source.yml"] = "body:\n  - type: dropdown\n    id: category\n    attributes:\n      options:\n        - audio\n"; },
+    '.github/ISSUE_TEMPLATE/new-source.yml category options leave out "tools"');
+  fails("checkFeatured", (f) => { f["site/config.json"].featured = ["nope"]; }, 'featured id "nope" does not resolve');
+  fails("checkLineEndings", (f) => { f["docs/notes.md"] = "# Notes\r\n"; }, "docs/notes.md:1 has a CR line ending");
+  fails("checkRelativeLinks", (f) => { f["docs/notes.md"] = "# Notes\n\nSee [the guide](missing.md).\n"; }, "docs/notes.md broken link: missing.md");
+  fails("checkThumbManifest, no record", (f) => { f["site/public/thumbs/alpha.webp"] = Buffer.from("RIFF"); },
+    "site/public/thumbs/alpha.webp has no record in site/thumbs.json");
+  fails("checkThumbManifest, ineligible entry", (f) => {
+    f["catalog/tools/beta.md"] = entry("beta", "tools", "pipeline", "preview: none");
+    f["site/public/thumbs/beta.webp"] = Buffer.from("RIFF");
+    f["site/thumbs.json"] = { thumbs: { beta: { source: "https://beta.example.com/pack" } } };
+  }, 'thumbnail for "beta" must be removed: preview: none');
+  fails("checkRepoFiles", () => {}, "symlink in the repository: catalog/audio/link.md", {
+    listFiles: () => [{ rel: "catalog/audio/link.md", symlink: true }],
+  });
+});
+
 /* shortlist owes and view actions (#110) ----------------------------------- */
 await section("shortlist owes and view actions (#110)", async () => {
   const { owes, owesGroups } = await import("./owes.mjs");
