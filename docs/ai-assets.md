@@ -49,6 +49,7 @@ the same set.
 - [BitNuker Fantasy Environments Sampler](../catalog/2d/bitnuker-fantasy-environments-sampler.md)
 - [BitNuker Workshop Sampler](../catalog/2d/bitnuker-workshop-sampler.md)
 - [BudgetPixel Sound Effects](../catalog/audio/budgetpixel-sfx.md)
+- [cluster VRM Limit Calculator](../catalog/tools/cluster-vrm-limit-calculator.md)
 - [CSAF Hearthlight 00 Cozy Sound Effects Sampler](../catalog/audio/csaf-hearthlight-00-cozy-sfx-sampler.md)
 - [CSAF Overture Free Game Music Sampler](../catalog/audio/csaf-overture-free-game-music-sampler.md)
 - [CSAF PSX Characters Sampler](../catalog/characters/csaf-psx-characters-sampler.md)
