@@ -134,6 +134,7 @@ desktop, [sim-daltonism](sim-daltonism.md) is a live lens on macOS and iOS,
 | [svgcode](svgcode.md) | SVGcode | GPL-2.0-or-later | active |
 | [tilesplit](tilesplit.md) | tilesplit | MIT | active |
 | [vtracer](vtracer.md) | VTracer | MIT | active |
+| [cluster-vrm-limit-calculator](cluster-vrm-limit-calculator.md) | cluster VRM Limit Calculator | custom | needs-review |
 
 ## Audio middleware
 
