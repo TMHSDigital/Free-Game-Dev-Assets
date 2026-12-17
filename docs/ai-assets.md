@@ -53,6 +53,7 @@ the same set.
 - [CSAF Overture Free Game Music Sampler](../catalog/audio/csaf-overture-free-game-music-sampler.md)
 - [CSAF PSX Characters Sampler](../catalog/characters/csaf-psx-characters-sampler.md)
 - [CSAF Verdant 00 Tileset Sampler](../catalog/2d/csaf-verdant-00-tileset-sampler.md)
+- [DesignSttock](../catalog/2d/designsttock.md)
 - [JadeRealms Moon Gate](../catalog/3d/jaderealms-moon-gate.md)
 - [Mint Free 3D Models](../catalog/3d/mint-free-3d-models.md)
 - [SFXMint](../catalog/audio/sfxmint.md)
