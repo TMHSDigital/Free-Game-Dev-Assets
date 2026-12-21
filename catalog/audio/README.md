@@ -70,6 +70,7 @@ you sell or redistribute the IR files as a standalone product.
 | [mutopia](mutopia.md) | Mutopia Project | varies | yes | per-item |
 | [csaf-hearthlight-00-cozy-sfx-sampler](csaf-hearthlight-00-cozy-sfx-sampler.md) | CSAF Hearthlight 00 Cozy Sound Effects Sampler | custom | yes | needs-review |
 | [csaf-overture-free-game-music-sampler](csaf-overture-free-game-music-sampler.md) | CSAF Overture Free Game Music Sampler | custom | yes | needs-review |
+| [kelvarion-ui-menu-sfx-lite](kelvarion-ui-menu-sfx-lite.md) | Kelvarion UI and Menu SFX Lite | custom | yes | needs-review |
 
 † Zapsplat's basic (free) tier requires attribution; Premium does not.
 
