@@ -20,6 +20,7 @@
 | [godot-shaders](godot-shaders.md) | Godot Shaders | varies (CC0/MIT/GPL) | yes* | per-item |
 | [material-maker-gallery](material-maker-gallery.md) | Material Maker Gallery | varies | unknown | needs-review |
 | [nixie-fx](nixie-fx.md) | NixieFX | MIT | yes | active |
+| [csaf-godot-4-shader-and-vfx-sampler](csaf-godot-4-shader-and-vfx-sampler.md) | CSAF Godot 4 Shader and VFX Sampler | MIT | yes | needs-review |
 
 \* GDQuest: shader/code MIT; demo **art** is CC-BY-NC-SA — don’t ship the art.  
 \* Godot Shaders site: commercial code OK per policy, but **GPL posts** exist — check each shader; see [`docs/high-risk.md`](../../docs/high-risk.md).
