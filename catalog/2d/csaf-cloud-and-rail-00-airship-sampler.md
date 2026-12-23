@@ -8,12 +8,12 @@ subcategories: [sprites, pixel]
 license: custom
 commercial: true
 attribution_required: false
-formats: [PNG, JSON, tres]
-tags: [pixel-art, vehicles, airship, rpg-maker, godot, ai-generated]
+formats: [PNG, JSON]
+tags: [pixel, vehicles, airship, rpg-maker, godot, ai-generated]
 added: 2026-12-23
 verified: 2026-12-23
 status: needs-review
-limits: "The sprites may not be resold, redistributed, sublicensed or given away as sprites, and may not be used to train a machine learning model"
+limits: "The sprites may not be resold, redistributed or sublicensed, or used to train a machine learning model"
 ---
 
 # CSAF Cloud and Rail 00 Airship Sprite Sampler
