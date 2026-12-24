@@ -3,6 +3,7 @@ import { CARD_LIMIT, LIST_LIMIT, entryCardHtml, escapeHtml, groupHeadingHtml, gr
 import { chooseView as storeChosenView, readChosenView, readStoredView } from "./views.js";
 import { catalogCsv } from "./exports.js";
 import { isListed, PERSPECTIVES } from "./shared.mjs";
+import { batchEntries, nextBatchLimit } from "./rendering.mjs";
 
 (() => {
   const data = window.__CATALOG__;
@@ -338,10 +339,22 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
   const moreNodes = new Map();
   let flatHeading = null;
   let placedKey = null;
+  const RESULT_BATCH_SIZE = 60;
+  let visibleLimit = RESULT_BATCH_SIZE;
+  let lastRanked = false;
+  const showMoreButton = document.createElement("button");
+  showMoreButton.type = "button";
+  showMoreButton.className = "show-more-results";
+  showMoreButton.hidden = true;
+  showMoreButton.addEventListener("click", () => {
+    visibleLimit = nextBatchLimit(visibleLimit, lastList.length, RESULT_BATCH_SIZE);
+    renderGrid({ list: lastList, ranked: lastRanked });
+  });
 
   function adoptNodes() {
     const grid = $("#entry-grid");
-    for (const el of $$(".entry-card", grid)) cardNodes.set(el.getAttribute("data-id"), el);
+    grid.insertAdjacentElement("afterend", showMoreButton);
+    for (const el of $(".entry-card", grid)) cardNodes.set(el.getAttribute("data-id"), el);
     for (const el of $$(".group-heading", grid)) headingNodes.set(el.getAttribute("data-cat"), el);
     for (const el of $$(".group-more", grid)) moreNodes.set(el.getAttribute("data-cat"), el);
     const tpl = document.createElement("template");
@@ -436,8 +449,12 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
   }
 
   /** Puts every node in `order` (visible ones first), moving nothing already in place. */
-  function placeNodes(order) {
+  function placeNodes(order, { replace = false } = {}) {
     const grid = $("#entry-grid");
+    if (replace) {
+      grid.replaceChildren(...order);
+      return;
+    }
     const current = grid.children;
     if (order.length === current.length && order.every((n, i) => current[i] === n)) return;
     grid.append(...order);
@@ -464,7 +481,9 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
     // links to its page, as the prerender does. Any filter or search shows
     // the whole matching set, so each of its cards must exist by then.
     const preview = group && !stateQuery(state, DEFAULTS);
-    if (!preview) ensureNodes(list);
+    const visibleList = preview ? list : batchEntries(list, visibleLimit);
+    lastRanked = ranked;
+    if (!preview) ensureNodes(visibleList);
     else ensurePreviewNodes(list);
 
     // Under a plain sort the order of all nodes depends only on the sort
@@ -473,9 +492,7 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
     const key = placementKey(state, { ranked, group, list });
     if (key !== placedKey) {
       placedKey = key;
-      const shown = new Set(list.map((e) => e.id));
-      const rest = data.entries.filter((e) => !shown.has(e.id));
-      const all = ranked ? [...list, ...rest] : data.entries.slice().sort(sorter());
+      const all = ranked ? visibleList : data.entries.slice().sort(sorter());
       // Entries not rendered yet (the preview page) are simply not placed.
       const node = (e) => cardNodes.get(e.id);
       const order = [flatHeading];
@@ -490,14 +507,15 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
       } else {
         order.push(...headingNodes.values(), ...moreNodes.values(), ...all.map(node).filter(Boolean));
       }
-      placeNodes(order);
+      // Ranked searches only keep the current visible batch in the DOM. Older
+      // result nodes stay cached in cardNodes and are reinserted if needed.
+      placeNodes(order, { replace: ranked });
     }
 
-    const shown = new Set();
+    const shown = new Set(visibleList.map((e) => e.id));
     const perCat = new Map();
     for (const e of list) {
       if (group && !categoryLabels[e.category]) continue;
-      shown.add(e.id);
       perCat.set(e.category, (perCat.get(e.category) || 0) + 1);
     }
     const seenPerCat = new Map();
@@ -538,10 +556,13 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
       announceRendered = false;
       document.dispatchEvent(new CustomEvent("fgda:cards-rendered"));
     }
+    const remaining = Math.max(0, list.length - visibleList.length);
+    showMoreButton.hidden = preview || remaining === 0;
+    if (remaining) showMoreButton.textContent = `Show ${Math.min(RESULT_BATCH_SIZE, remaining)} more (${remaining} remaining)`;
     groupHeadings = [...grid.children].filter((el) => el.matches(".group-heading") && !el.hidden);
     // The first visible heading sits flush with the top of the list.
     for (const el of headingNodes.values()) el.classList.toggle("is-lead", el === groupHeadings[0]);
-    syncSpy();
+    scheduleSyncSpy();
   }
 
   /* ------------------------------------------------- scroll position */
@@ -549,6 +570,15 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
   let groupHeadings = [];
   let currentGroup = null;
   let ticking = false;
+  let spyTicking = false;
+  function scheduleSyncSpy() {
+    if (spyTicking) return;
+    spyTicking = true;
+    requestAnimationFrame(() => {
+      spyTicking = false;
+      syncSpy();
+    });
+  }
 
   /**
    * Marks which category you are currently scrolled into. The chips stay pure
@@ -622,6 +652,7 @@ import { isListed, PERSPECTIVES } from "./shared.mjs";
 
   function apply({ push = false } = {}) {
     clearTimeout(searchTimer);
+    visibleLimit = RESULT_BATCH_SIZE;
     const results = computeResults();
     lastList = results.list;
     syncCategoryChips(results);
