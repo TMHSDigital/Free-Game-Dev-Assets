@@ -33,12 +33,12 @@ export const TOOLS = [
   },
   {
     name: "get_asset",
-    description: "One catalog entry by id: licence, commercial use, credit line, status, verified date and page.",
+    description: "One catalog entry by id: licence, commercial use, credit line, status, verified date, page and the newest dated quote behind the licence reading.",
     inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
   },
   {
     name: "check_license",
-    description: "Whether a catalog entry fits a use: commercial or not, and the engine it ships in. Returns problems to resolve and what it owes.",
+    description: "Whether a catalog entry fits a use: commercial or not, and the engine it ships in. Returns problems to resolve, what it owes and the newest dated quote behind the licence reading.",
     inputSchema: {
       type: "object",
       properties: { id: { type: "string" }, commercial: { type: "boolean", default: true }, engine: { type: "string", enum: ["godot", "unity", "unreal"] } },
