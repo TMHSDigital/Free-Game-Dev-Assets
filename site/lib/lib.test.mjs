@@ -12,6 +12,7 @@ import {
   verifiedAge,
 } from "./shared.mjs";
 import { atomFeed, catalogCsv } from "./exports.mjs";
+import { batchEntries, nextBatchLimit } from "../public/rendering.mjs";
 
 let passed = 0;
 const failures = [];
@@ -3310,6 +3311,19 @@ await section("og card capture", async () => {
   eq("og card: no scrollbar", args.includes("--hide-scrollbars"), true);
   eq("og card: light mode", args.includes("--blink-settings=preferredColorScheme=1"), true);
   eq("og card: fresh profile", args.includes("--user-data-dir=/t/p"), true);
+});
+
+await section("incremental catalog rendering", async () => {
+  const entries = Array.from({ length: 125 }, (_, i) => ({ id: i + 1 }));
+  eq("render batch: first batch is capped", batchEntries(entries, 60).length, 60);
+  eq("render batch: first item is preserved", batchEntries(entries, 60)[0].id, 1);
+  eq("render batch: source list is not mutated", entries.length, 125);
+  eq("render batch: zero limit is empty", batchEntries(entries, 0).length, 0);
+  eq("render batch: negative limit is empty", batchEntries(entries, -5).length, 0);
+  eq("render batch: next batch advances by size", nextBatchLimit(60, 125, 60), 120);
+  eq("render batch: final batch clamps to total", nextBatchLimit(120, 125, 60), 125);
+  eq("render batch: completed list stays capped", nextBatchLimit(125, 125, 60), 125);
+  eq("render batch: invalid batch size defaults safely", nextBatchLimit(10, 25, 0), 11);
 });
 
 /* report (keep last) ------------------------------------------------------ */
