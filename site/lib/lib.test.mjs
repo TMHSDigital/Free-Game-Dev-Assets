@@ -12,7 +12,7 @@ import {
   verifiedAge,
 } from "./shared.mjs";
 import { atomFeed, catalogCsv } from "./exports.mjs";
-import { batchEntries, nextBatchLimit } from "../public/rendering.mjs";
+import { batchEntries, nextBatchLimit } from "./rendering.mjs";
 
 let passed = 0;
 const failures = [];
