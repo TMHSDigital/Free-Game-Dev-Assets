@@ -348,6 +348,7 @@ import { batchEntries, nextBatchLimit } from "./rendering.mjs";
   showMoreButton.hidden = true;
   showMoreButton.addEventListener("click", () => {
     visibleLimit = nextBatchLimit(visibleLimit, lastList.length, RESULT_BATCH_SIZE);
+    placedKey = null;
     renderGrid({ list: lastList, ranked: lastRanked });
   });
 
@@ -468,7 +469,6 @@ import { batchEntries, nextBatchLimit } from "./rendering.mjs";
     // entries count only once their switch is on, so the default view reads
     // "418 of 418", matching the hero and the README.
     const pool = state.deprecated ? data.entries.length : data.entries.filter(isListed).length;
-    $("#result-count").textContent = `${list.length} of ${pool} sources shown`;
     empty.hidden = list.length > 0;
     renderSuggestions(list.length ? "" : state.q);
     if (!list.length) {
@@ -482,6 +482,9 @@ import { batchEntries, nextBatchLimit } from "./rendering.mjs";
     // the whole matching set, so each of its cards must exist by then.
     const preview = group && !stateQuery(state, DEFAULTS);
     const visibleList = preview ? list : batchEntries(list, visibleLimit);
+    $("#result-count").textContent = preview
+      ? `${list.length} of ${pool} sources shown`
+      : `${visibleList.length} of ${list.length} matching sources shown`;
     lastRanked = ranked;
     if (!preview) ensureNodes(visibleList);
     else ensurePreviewNodes(list);
