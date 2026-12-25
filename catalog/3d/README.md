@@ -145,5 +145,6 @@ than pack-wide. Triangle counts are geometry and survive re-hosting; file sizes 
 | [unity-asset-store-free](unity-asset-store-free.md) | Unity Asset Store (free assets) | varies | varies | per-item |
 | [jaderealms-moon-gate](jaderealms-moon-gate.md) | JadeRealms Moon Gate | custom | yes | needs-review |
 | [mint-free-3d-models](mint-free-3d-models.md) | Mint Free 3D Models | CC0 | yes | needs-review |
+| [lowbit-lab-free-psx-starter-pack](lowbit-lab-free-psx-starter-pack.md) | Lowbit Lab Free PSX Starter Pack | CC0 | yes | needs-review |
 
 \* Fab Standard vs Epic Content License — verify per asset; Fab/Epic license pages unreachable this harden pass. Poly Haven models are under [`environment/poly-haven`](../environment/poly-haven.md) (CC0).

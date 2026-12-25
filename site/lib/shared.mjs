@@ -359,6 +359,7 @@ export const BROWSER_MODULES = {
   "shared.mjs": "shared.mjs",
   "client-state.js": "client-state.mjs", // shortlist parsing, escaping and the entry back link
   "exports.js": "exports.mjs", // "Download these" on the catalog: the same CSV as catalog.csv
+  "rendering.mjs": "rendering.mjs", // incremental result batches on the homepage
   "credits-audit.js": "credits-audit.mjs", // the credits audit page's matcher
 };
 
@@ -369,7 +370,7 @@ export const BROWSER_MODULES = {
  * lib.test.mjs walks the real import graph and fails if a list drifts.
  */
 export const PAGE_MODULES = {
-  home: ["app.js", "search.js", "cards.mjs", "shared.mjs", "views.js", "shortlist.js", "owes.js", "client-state.js", "exports.js"],
+  home: ["app.js", "search.js", "cards.mjs", "shared.mjs", "views.js", "shortlist.js", "owes.js", "client-state.js", "exports.js", "rendering.mjs"],
   entry: ["shortlist.js", "owes.js", "client-state.js"],
   category: ["category.js", "views.js", "shortlist.js", "owes.js", "client-state.js"],
   notFound: ["not-found.js", "search.js", "shared.mjs"],

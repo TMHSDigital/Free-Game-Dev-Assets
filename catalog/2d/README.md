@@ -82,7 +82,7 @@ two carry obligations the rest do not.
 | [screaming-brain-studios](screaming-brain-studios.md) | Screaming Brain Studios iso tiles | CC0 | yes | active |
 | [gameart2d-freebies](gameart2d-freebies.md) | GameArt2D freebies | CC0 | yes | active |
 | [bit-bonanza](bit-bonanza.md) | Bit Bonanza | CC0 | yes | active |
-| [taros-tarot-card-data](taros-tarot-card-data.md) | Taro's Tarot Card Data | CC-BY-4.0 | yes | active |
+| [taros-tarot-card-data](taros-tarot-card-data.md) | Taro's Tarot Card Data | CC-BY-4.0 | yes | needs-review |
 | [urizen-onebit](urizen-onebit.md) | Urizen 1Bit | CC0 | yes | active |
 | [openpeeps](openpeeps.md) | Open Peeps | CC0 | yes | active |
 | [paleto-vol01](paleto-vol01.md) | Paleto Vol.01 | CC0 | yes | active |
@@ -126,6 +126,9 @@ two carry obligations the rest do not.
 | [noto-emoji](noto-emoji.md) | Noto Emoji | SIL OFL | yes | active |
 | [freedoom](freedoom.md) | Freedoom | BSD-3-Clause | yes | active |
 | [csaf-verdant-00-tileset-sampler](csaf-verdant-00-tileset-sampler.md) | CSAF Verdant 00 Tileset Sampler | custom | yes | needs-review |
+| [honeyfield-free-cozy-farm-pixel-starter](honeyfield-free-cozy-farm-pixel-starter.md) | Honeyfield Free Cozy Farm Pixel Starter | CC0 | yes | needs-review |
+| [honeyfield-free-cozy-nature-sample](honeyfield-free-cozy-nature-sample.md) | Honeyfield Free Cozy Nature Sample | CC0 | yes | needs-review |
+| [honeyfield-free-market-festival-sample](honeyfield-free-market-festival-sample.md) | Honeyfield Free Market & Festival Sample | CC0 | yes | needs-review |
 
 † Commercial OK with attribution + share-alike / GPL obligations on asset derivatives — see [`docs/high-risk.md`](../../docs/high-risk.md).  
 †† CC0 on SVG copyright; brand trademarks still apply — identify brands only.

@@ -2,9 +2,9 @@
 
 Free assets and tools for games you plan to sell. Every licence is read at its source, quoted, and dated, so you know what you can ship with and who to credit before you download anything.
 
-**[Browse 467 sources](https://tmhsdigital.github.io/Free-Game-Dev-Assets/)** · [Starter stacks](#starter-stacks) · [Guides](#pick-by-the-job) · [For agents and scripts](#for-agents-and-scripts) · [Contribute](#contributing)
+**[Browse 476 sources](https://tmhsdigital.github.io/Free-Game-Dev-Assets/)** · [Starter stacks](#starter-stacks) · [Guides](#pick-by-the-job) · [For agents and scripts](#for-agents-and-scripts) · [Contribute](#contributing)
 
-[![Sources](https://img.shields.io/badge/sources-467-informational)](https://tmhsdigital.github.io/Free-Game-Dev-Assets/)
+[![Sources](https://img.shields.io/badge/sources-476-informational)](https://tmhsdigital.github.io/Free-Game-Dev-Assets/)
 [![Pages](https://img.shields.io/github/actions/workflow/status/TMHSDigital/Free-Game-Dev-Assets/pages.yml?label=site)](https://github.com/TMHSDigital/Free-Game-Dev-Assets/actions/workflows/pages.yml)
 [![License: CC0-1.0](https://img.shields.io/badge/data-CC0--1.0-lightgrey.svg)](LICENSE)
 
@@ -99,7 +99,7 @@ each licence allows and owes, with a short version at the top. There are also gu
 
 ## Browse the catalog
 
-The [site](https://tmhsdigital.github.io/Free-Game-Dev-Assets/) searches all 467 entries and
+The [site](https://tmhsdigital.github.io/Free-Game-Dev-Assets/) searches all 476 entries and
 filters them by category, licence, format, engine, commercial use, credit, review status, 2D
 camera view and how recently the licence was read. Keep the ones you're weighing on a shortlist and
 download a `CREDITS.md` for them. Every filtered view and every entry has its own URL, so you can
@@ -107,14 +107,14 @@ send someone exactly what you're looking at. Press `?` on the site for the keybo
 
 | Category | Entries | Focus | Index |
 | :--- | ---: | :--- | :--- |
-| **3D** | 80 | Models, scans, PBR textures and materials | [`catalog/3d/`](catalog/3d/) |
-| **Tools** | 140 | Editors, pipeline, TTS, Godot add-ons | [`catalog/tools/`](catalog/tools/) |
-| **2D** | 73 | Sprites, tilesets, UI and HUD, icons, palettes | [`catalog/2d/`](catalog/2d/) |
-| **Audio** | 42 | SFX, music, foley, impulse responses | [`catalog/audio/`](catalog/audio/) |
+| **3D** | 81 | Models, scans, PBR textures and materials | [`catalog/3d/`](catalog/3d/) |
+| **Tools** | 143 | Editors, pipeline, TTS, Godot add-ons | [`catalog/tools/`](catalog/tools/) |
+| **2D** | 76 | Sprites, tilesets, UI and HUD, icons, palettes | [`catalog/2d/`](catalog/2d/) |
+| **Audio** | 43 | SFX, music, foley, impulse responses | [`catalog/audio/`](catalog/audio/) |
 | **Characters** | 31 | Rigged packs, generators, modular humanoids | [`catalog/characters/`](catalog/characters/) |
 | **Fonts** | 25 | OFL and commercial-ok typefaces, CJK | [`catalog/fonts/`](catalog/fonts/) |
 | **Environment** | 20 | HDRI, terrain DEMs, geodata | [`catalog/environment/`](catalog/environment/) |
-| **Shaders & VFX** | 18 | Shaders, particle and FX resources | [`catalog/shaders-vfx/`](catalog/shaders-vfx/) |
+| **Shaders & VFX** | 19 | Shaders, particle and FX resources | [`catalog/shaders-vfx/`](catalog/shaders-vfx/) |
 | **Animation** | 18 | Motion capture and character clips | [`catalog/animation/`](catalog/animation/) |
 | **Video** | 20 | Stock footage, archival clips | [`catalog/video/`](catalog/video/) |
 
