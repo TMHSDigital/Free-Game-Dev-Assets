@@ -892,7 +892,7 @@ now has decision support.**
 - **Impulse responses:** shipping changes what you owe. Runtime convolution ships the IR
   file; Adventure Kid asks for credit when its IRs are redistributed "in software".
 - **Two claims caught before commit.** The table attributed a no-redistribution term to
-  Mixkit that is not on record. And Fesliyan's music policy (no YouTube monetisation, no
+  Mixkit that is not on record. And Fesliyan's music policy (no YouTube monetization, no
   livestreaming) was nearly attributed to its sound effects; that page is the music policy,
   and the separate SFX policy has none of those restrictions. **Lesson:** on a site that
   sells two things, find the policy for the thing you are cataloging.

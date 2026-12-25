@@ -102,7 +102,7 @@ Checked at each source on 2026-09-23:
 | --- | --- | --- | --- | --- |
 | Level-complete, pickup and menu cues | [kenney-music-jingles](kenney-music-jingles.md) | None, CC0 | Not addressed | 85 short stingers |
 | Background loops, no strings | [tallbeard-abstraction-music-loop-bundle](tallbeard-abstraction-music-loop-bundle.md) | None, CC0 | Not addressed | 200+ loops |
-| Full tracks, no credit | [filmmusic-ende](filmmusic-ende.md) | None; the author waives the CC BY credit | **Forbids anyone registering the tracks**; allows monetised YouTube and Twitch | Tracks |
+| Full tracks, no credit | [filmmusic-ende](filmmusic-ende.md) | None; the author waives the CC BY credit | **Forbids anyone registering the tracks**; allows monetized YouTube and Twitch | Tracks |
 | A huge library, and credit is fine | [incompetech](incompetech.md) | **Required** | **Claims likely unless each video carries the credit in its description text** | Tracks |
 | Loops and atmospheres, and credit is fine | [soundimage](soundimage.md) | **Required, in the game itself** | Not addressed | Loop-oriented; use the Ogg files for looping |
 | A big searchable pool, no credit | [pixabay-audio](pixabay-audio.md) | None | **Some tracks are fingerprinted.** Filter for unflagged ones, then verify | Tracks and SFX |

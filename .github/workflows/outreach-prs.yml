@@ -6,7 +6,7 @@ name: Track outreach pull requests
 # an open issue labeled `outreach` whose title ends with the reference,
 # e.g. "Outreach: magictools (ellisonleao/magictools#538)".
 #
-# Read-only towards the other repositories; it writes only to this repo's
+# Read-only toward the other repositories; it writes only to this repo's
 # tracking issues. Nothing from those pull requests is run or put into a
 # shell command, and posted comments quote logins as code spans.
 on:

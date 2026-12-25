@@ -89,7 +89,7 @@ No tables, code fences, blockquotes, images, raw HTML or `###`.
 - Supported blocks: `##` heading (rendered as `h2`), paragraph (consecutive lines
   joined), bullet list with nesting by indentation. The `#` title line is dropped.
 - Supported inline: `**bold**`, `*italic*`, `_italic_`, `` `code` ``, markdown links
-  (bracketed text followed by a parenthesised URL), bare `http(s)://` URLs, backslash
+  (bracketed text followed by a parenthesized URL), bare `http(s)://` URLs, backslash
   escapes.
 - All text is HTML-escaped before inline markup is applied. Code spans are not further
   processed.

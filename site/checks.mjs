@@ -535,7 +535,7 @@ const CREDIT_PLACEHOLDER_STYLES = [
   [/\[[^\]]+\]/, "square brackets"],
   [/<[A-Za-z][\w -]*>/, "angle brackets"],
   [/\b(?:MM|YYYY|YY|DD)\b/, "a date pattern"],
-  [/\([^)]*\b(?:URL|url|link)\)/, "a parenthesised description"],
+  [/\([^)]*\b(?:URL|url|link)\)/, "a parenthesized description"],
 ];
 
 export function checkCreditPlaceholders(rel, meta) {

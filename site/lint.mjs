@@ -53,7 +53,7 @@ function importedNames(clause) {
   return names;
 }
 
-/** Names a module imports and never uses (comments and strings are not stripped, so this errs towards "used"). */
+/** Names a module imports and never uses (comments and strings are not stripped, so this errs toward "used"). */
 export function unusedImports(text) {
   const src = String(text);
   const body = src.replace(IMPORT_RE, "");

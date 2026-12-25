@@ -1000,7 +1000,7 @@ accepts("V35 ignores a missing line", checkCreditPlaceholders("ok.md", {}));
 rejects("V35 rejects square brackets", checkCreditPlaceholders("bad.md", { attribution_string: "[Font name] by X" }), 'marks "[Font name]" with square brackets');
 rejects("V35 rejects angle-bracket fields", checkCreditPlaceholders("bad.md", { attribution_string: "@fontsource/<family>" }), "angle brackets");
 rejects("V35 rejects a bare date pattern", checkCreditPlaceholders("bad.md", { attribution_string: "Data MM/YYYY" }), "a date pattern");
-rejects("V35 rejects a parenthesised description", checkCreditPlaceholders("bad.md", { attribution_string: "By X (sound page URL)" }), "a parenthesised description");
+rejects("V35 rejects a parenthesized description", checkCreditPlaceholders("bad.md", { attribution_string: "By X (sound page URL)" }), "a parenthesized description");
 rejects("V35 rejects an unmatched brace", checkCreditPlaceholders("bad.md", { attribution_string: "By {artist" }), "unmatched or nested brace");
 
 /* V33: no unknown frontmatter keys ------------------------------------------ */

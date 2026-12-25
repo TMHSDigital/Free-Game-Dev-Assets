@@ -18,7 +18,7 @@ status: active
 
 # BitNuker Workshop Sampler
 
-Free 12-sprite pixel art sampler for cozy workshop and crafting games: cabinet table saw, sliding compound mitre saw, benchtop band saw and drill press, stationary belt sander, double-wheel bench grinder, cordless circular saw, orbital jigsaw, workbench with tool well, wooden sawhorse, cement mixer (idle), and a horizontal air compressor. 3/4 view on a transparent background. Each PNG embeds its title, inventory and usage notes in the file metadata. Made with generative AI assistance (disclosed on the listing). License: commercial and non-commercial game use, modify freely, no resale or redistribution of the raw sheets.
+Free 12-sprite pixel art sampler for cozy workshop and crafting games: cabinet table saw, sliding compound miter saw, benchtop band saw and drill press, stationary belt sander, double-wheel bench grinder, cordless circular saw, orbital jigsaw, workbench with tool well, wooden sawhorse, cement mixer (idle), and a horizontal air compressor. 3/4 view on a transparent background. Each PNG embeds its title, inventory and usage notes in the file metadata. Made with generative AI assistance (disclosed on the listing). License: commercial and non-commercial game use, modify freely, no resale or redistribution of the raw sheets.
 
 ## Notes
 
