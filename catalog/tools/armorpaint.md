@@ -20,12 +20,12 @@ status: active
 
 # ArmorPaint
 
-A 3D PBR texture painting tool: paint colour, roughness, metalness and normal detail directly onto models, then export the maps.
+A 3D PBR texture painting tool: paint color, roughness, metalness and normal detail directly onto models, then export the maps.
 
 ## Notes
 
-- The source is free under the zlib licence; the project sells ready-made builds. Textures you paint are yours.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- The source is free under the zlib license; the project sells ready-made builds. Textures you paint are yours.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

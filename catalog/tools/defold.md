@@ -23,8 +23,8 @@ A free game engine for 2D and 3D games with Lua scripting and small builds for d
 
 ## Notes
 
-- The Defold License is derived from Apache 2.0; your own game can use a different licence but must comply with it.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- The Defold License is derived from Apache 2.0; your own game can use a different license but must comply with it.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

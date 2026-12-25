@@ -24,8 +24,8 @@ An open-source, no-code game engine for 2D and simple 3D games, with an event sy
 
 ## Notes
 
-- The MIT licence covers the core, game engine, editor and extensions. The GDevelop name and logo are not covered, and online services are a separate subscription.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- The MIT license covers the core, game engine, editor and extensions. The GDevelop name and logo are not covered, and online services are a separate subscription.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

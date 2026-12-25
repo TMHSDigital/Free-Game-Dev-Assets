@@ -25,7 +25,7 @@ import {
   evidenceDates,
   markdownAnchors,
   checkLicenseVocabulary,
-  checkLicenceGuide,
+  checkLicenseGuide,
   checkLineEndings,
   checkRepoFiles,
   checkEntryCount,
@@ -53,7 +53,7 @@ import {
   checkEntryBasics,
   checkFeatured,
   checkPreviewVocabulary,
-  checkComparisonLicences,
+  checkComparisonLicenses,
   closestKnownKey,
 } from "./checks.mjs";
 
@@ -444,7 +444,7 @@ accepts(
   checkCategoryReadmeRows(
     "3d",
     [
-      "| If you need | Take | Licence |",
+      "| If you need | Take | License |",
       "| A default | [ambientcg](ambientcg.md) - seamless | **CC0** |",
       "",
       "| ID | Name | License | Commercial | Status |",
@@ -458,7 +458,7 @@ rejects(
   checkCategoryReadmeRows(
     "3d",
     [
-      "| If you need | Take | Licence |",
+      "| If you need | Take | License |",
       "| A default | [ambientcg](ambientcg.md) - seamless | **CC0** |",
       "",
       "| ID | Name | License | Commercial | Status |",
@@ -595,7 +595,7 @@ accepts("V12 stays quiet when the optional fields are absent", checkTaxonomyValu
 
 /* V13 ------------------------------------------------------------------- */
 rejects(
-  "V13 rejects a format spelt two ways across entries",
+  "V13 rejects a format spelled two ways across entries",
   checkValueSpellings([
     { rel: "a.md", meta: { formats: ["PNG", "glTF"] } },
     { rel: "b.md", meta: { formats: ["png"] } },
@@ -641,7 +641,7 @@ rejects(
   "is active but attribution_required is unknown"
 );
 rejects(
-  "V14 rejects an active entry with an unknown licence",
+  "V14 rejects an active entry with an unknown license",
   checkActiveIsSettled("bad.md", { status: "active", license: "unknown", commercial: true, attribution_required: false }),
   "is active but license is unknown"
 );
@@ -669,7 +669,7 @@ rejects("V15 rejects a deprecated pick", oneStack(stackText("- **Tiles:** [Old](
 rejects("V15 rejects a malformed pick line", oneStack(stackText("- Tiles: Good. Why.")), "stacks/s1.md:12: a pick line is");
 rejects("V15 rejects an id that is not the filename", oneStack(stackText(goodPick), "stacks/other.md"), 'id "s1" does not match the filename');
 rejects("V15 rejects a duplicate id", checkStacks([{ rel: "stacks/s1.md", text: stackText(goodPick) }, { rel: "stacks/s1.md", text: stackText(goodPick) }], stackEntries, [], TODAY), 'duplicate stack id "s1"');
-rejects("V15 rejects a licence in a why sentence", oneStack(stackText("- **Tiles:** [Good](../catalog/2d/good.md). A MIT pack.")), 'names a licence ("MIT")');
+rejects("V15 rejects a license in a why sentence", oneStack(stackText("- **Tiles:** [Good](../catalog/2d/good.md). A MIT pack.")), 'names a license ("MIT")');
 rejects("V15 rejects a walked date in the future", oneStack(stackText(goodPick, { walked: "2099-01-01" })), "walked 2099-01-01 is in the future");
 rejects("V15 rejects an unknown section", oneStack(stackText(goodPick, { section: "## Levels" })), 'section "Levels" is not one of');
 
@@ -768,19 +768,19 @@ accepts(
 const aliases = JSON.parse(fs.readFileSync(path.join(__dirname, "value-aliases.json"), "utf8"));
 rejects("V19 rejects a retired subcategory", checkValueAliases("bad.md", { subcategories: ["tiles"] }, aliases), 'use "tileset"');
 rejects("V19 rejects a retired format", checkValueAliases("bad.md", { formats: ["JPEG"] }, aliases), 'use "JPG"');
-rejects("V19 rejects a licence as a subcategory", checkValueAliases("bad.md", { subcategories: ["public-domain"] }, aliases), "a licence, not a kind of content");
+rejects("V19 rejects a license as a subcategory", checkValueAliases("bad.md", { subcategories: ["public-domain"] }, aliases), "a license, not a kind of content");
 rejects("V19 rejects an internal review tag", checkValueAliases("bad.md", { tags: ["r04"] }, aliases), "internal review marker");
 accepts("V19 lets a tag use a word retired only as a subcategory", checkValueAliases("ok.md", { tags: ["ir", "base-mesh"] }, aliases));
-rejects("V19 rejects a tag that restates the licence", checkValueAliases("bad.md", { tags: ["cc0"] }, aliases), 'tags must not carry "cc0"');
-accepts("V19 keeps a tag that only mentions a licence word", checkValueAliases("ok.md", { tags: ["license-plates", "mit-scratch"] }, aliases));
+rejects("V19 rejects a tag that restates the license", checkValueAliases("bad.md", { tags: ["cc0"] }, aliases), 'tags must not carry "cc0"');
+accepts("V19 keeps a tag that only mentions a license word", checkValueAliases("ok.md", { tags: ["license-plates", "mit-scratch"] }, aliases));
 
-/* Licence families: every licence in exactly one Licence-filter group ---- */
-await section("Licence families: every licence in exactly one Licence-filter group", async () => {
+/* License families: every license in exactly one License-filter group ---- */
+await section("License families: every license in exactly one License-filter group", async () => {
   const fams = Object.entries(vocab.families).filter(([k]) => !k.startsWith("_"));
   const homeless = Object.keys(vocab.licenses).filter((l) => fams.filter(([, f]) => f.licenses.includes(l)).length !== 1);
-  accepts("every licence value sits in exactly one family", homeless);
+  accepts("every license value sits in exactly one family", homeless);
   const unknown = fams.flatMap(([, f]) => f.licenses).filter((l) => !(l in vocab.licenses));
-  accepts("families name only licence values the vocabulary has", unknown);
+  accepts("families name only license values the vocabulary has", unknown);
 });
 
 /* V22: maintenance ------------------------------------------------------ */
@@ -858,8 +858,8 @@ await section("block at line 836", async () => {
   rejects("thumbs manifest: file without record", checkThumbManifest({ thumbs: {} }, new Map([["a", okEntry]]), ["a.webp"]), "site/public/thumbs/a.webp has no record in site/thumbs.json");
   rejects("thumbs manifest: record without file", checkThumbManifest(manifest, new Map([["a", okEntry]]), []), 'site/thumbs.json has "a" but site/public/thumbs/a.webp is missing');
   rejects("thumbs manifest: record for unknown entry", checkThumbManifest(manifest, new Map(), ["a.webp"]), 'site/thumbs.json has "a" but no catalog entry has that id');
-  rejects("thumbs manifest: rejects a thumbnail whose entry is no longer eligible", checkThumbManifest(manifest, new Map([["a", { ...okEntry, license: "custom" }]]), ["a.webp"]), 'thumbnail for "a" must be removed: licence custom is not in the preview allowlist (run node site/thumbs.mjs)');
-  accepts("thumbs manifest: licence drift between two allowed licences is not an error", checkThumbManifest(manifest, new Map([["a", { ...okEntry, license: "MIT" }]]), ["a.webp"]));
+  rejects("thumbs manifest: rejects a thumbnail whose entry is no longer eligible", checkThumbManifest(manifest, new Map([["a", { ...okEntry, license: "custom" }]]), ["a.webp"]), 'thumbnail for "a" must be removed: license custom is not in the preview allowlist (run node site/thumbs.mjs)');
+  accepts("thumbs manifest: license drift between two allowed licenses is not an error", checkThumbManifest(manifest, new Map([["a", { ...okEntry, license: "MIT" }]]), ["a.webp"]));
   rejects("thumbs manifest: a moved url", checkThumbManifest(manifest, new Map([["a", { ...okEntry, url: "https://a.itch.io/y" }]]), ["a.webp"]), "was fetched from https://a.itch.io/x but the entry url is now https://a.itch.io/y");
   rejects("thumbs manifest: a pin added (#342)", checkThumbManifest(manifest, new Map([["a", { ...okEntry, preview: "https://i/b.png" }]]), ["a.webp"]), "is not the pinned preview https://i/b.png");
   const pinned = { thumbs: { a: { ...manifest.thumbs.a, pinned: true } } };
@@ -914,7 +914,7 @@ await section("V1: per-entry basics (validate.mjs)", async () => {
   rejects("V1 rejects an id that is not kebab-case", basics({ id: "Foo_Bar" }, { stem: "Foo_Bar", readmeText: "(Foo_Bar.md)" }), "must be short kebab-case");
   rejects("V1 rejects a category that is not the directory", basics({ category: "3d" }), 'category "3d" does not match directory');
   rejects("V1 rejects an unknown category", basics({ category: "music" }, { dirName: "music" }), 'category "music" is not a catalog/ directory');
-  rejects("V1 rejects a capitalised status", basics({ status: "Active" }), 'status "Active" is not one of active|needs-review|per-item|deprecated');
+  rejects("V1 rejects a capitalized status", basics({ status: "Active" }), 'status "Active" is not one of active|needs-review|per-item|deprecated');
   rejects("V1 rejects an unknown status", basics({ status: "retired" }), 'status "retired" is not');
   rejects("V1 rejects a credit requirement with no credit line", basics({ attribution_required: true }), "attribution_required true needs attribution_string");
   rejects("V1 rejects a blank credit line", basics({ attribution_required: true, attribution_string: "   " }), "needs attribution_string");
@@ -932,8 +932,8 @@ await section("V1: per-entry basics (validate.mjs)", async () => {
   rejects("V1 featured item without an id", checkFeatured([{ need: "x" }], new Set(["foo"])), 'featured id "undefined" does not resolve');
 });
 
-/* V11: comparison tables with a Licence column ------------------------------ */
-await section("V11: comparison tables with a Licence column", async () => {
+/* V11: comparison tables with a License column ------------------------------ */
+await section("V11: comparison tables with a License column", async () => {
   const metas = new Map([
     ["catalog/3d/ambientcg.md", { license: "CC0" }],
     ["catalog/environment/poly-haven.md", { license: "CC0" }],
@@ -941,33 +941,33 @@ await section("V11: comparison tables with a Licence column", async () => {
     ["catalog/3d/sharetextures.md", { license: "custom" }],
     ["catalog/3d/ccby.md", { license: "CC-BY" }],
   ]);
-  const table = (rows) => ["| If you need | Take | Licence |", "| --- | --- | --- |", ...rows].join("\n");
-  accepts("V11 accepts matching comparison rows, bold and notes included", checkComparisonLicences("3d", table([
+  const table = (rows) => ["| If you need | Take | License |", "| --- | --- | --- |", ...rows].join("\n");
+  accepts("V11 accepts matching comparison rows, bold and notes included", checkComparisonLicenses("3d", table([
     "| A | [ambientcg](ambientcg.md): materials | **CC0** |",
     "| B | [poly-haven](../environment/poly-haven.md) | **CC0** exports |",
     "| C | [rb](../characters/rocketbox.md) | MIT, keep the notice |",
     "| D | [st](sharetextures.md) | custom |",
   ]), metas));
-  rejects("V11 rejects a comparison row with a different licence", checkComparisonLicences("3d", table(["| A | [st](sharetextures.md) | **CC0** |"]), metas), 'comparison row says "CC0" but catalog/3d/sharetextures.md has license "custom"');
-  rejects("V11 a longer licence does not pass for a shorter one", checkComparisonLicences("3d", table(["| A | [x](ccby.md) | CC-BY-4.0 |"]), metas), 'has license "CC-BY"');
-  accepts("V11 ignores links right of the Licence column", checkComparisonLicences("3d", ["| Take | Licence | Notes |", "| --- | --- | --- |", "| [a](ambientcg.md) | CC0 | see [st](sharetextures.md) |"].join("\n"), metas));
-  accepts("V11 ignores tables without a Licence column", checkComparisonLicences("3d", ["| Take | Notes |", "| --- | --- |", "| [st](sharetextures.md) | CC0 |"].join("\n"), metas));
-  accepts("V11 leaves the ID listing to checkCategoryReadmeRows", checkComparisonLicences("3d", ["| ID | Licence |", "| --- | --- |", "| [st](sharetextures.md) | CC0 |"].join("\n"), metas));
+  rejects("V11 rejects a comparison row with a different license", checkComparisonLicenses("3d", table(["| A | [st](sharetextures.md) | **CC0** |"]), metas), 'comparison row says "CC0" but catalog/3d/sharetextures.md has license "custom"');
+  rejects("V11 a longer license does not pass for a shorter one", checkComparisonLicenses("3d", table(["| A | [x](ccby.md) | CC-BY-4.0 |"]), metas), 'has license "CC-BY"');
+  accepts("V11 ignores links right of the License column", checkComparisonLicenses("3d", ["| Take | License | Notes |", "| --- | --- | --- |", "| [a](ambientcg.md) | CC0 | see [st](sharetextures.md) |"].join("\n"), metas));
+  accepts("V11 ignores tables without a License column", checkComparisonLicenses("3d", ["| Take | Notes |", "| --- | --- |", "| [st](sharetextures.md) | CC0 |"].join("\n"), metas));
+  accepts("V11 leaves the ID listing to checkCategoryReadmeRows", checkComparisonLicenses("3d", ["| ID | License |", "| --- | --- |", "| [st](sharetextures.md) | CC0 |"].join("\n"), metas));
 });
 
 /* V34: preview allowlist agrees with the vocabulary ------------------------ */
 accepts("V34 the real allowlist matches the real vocabulary", checkPreviewVocabulary(vocab));
-rejects("V34 rejects an allowlisted licence missing from the vocabulary", checkPreviewVocabulary({ licenses: {} }, ["CC-BY-SA-4.0"], () => true), '"CC-BY-SA-4.0", which is not in site/license-vocabulary.json');
-rejects("V34 rejects a required licence the caption would not credit", checkPreviewVocabulary({ licenses: { "OGA-BY-3.0": { attribution: "required" } } }, ["OGA-BY-3.0"], () => false), "would lack the creator credit");
-rejects("V34 rejects a credit on a licence that does not ask for one", checkPreviewVocabulary({ licenses: { MIT: { attribution: "notice" } } }, ["MIT"], () => true), "carry a credit the licence does not ask for");
+rejects("V34 rejects an allowlisted license missing from the vocabulary", checkPreviewVocabulary({ licenses: {} }, ["CC-BY-SA-4.0"], () => true), '"CC-BY-SA-4.0", which is not in site/license-vocabulary.json');
+rejects("V34 rejects a required license the caption would not credit", checkPreviewVocabulary({ licenses: { "OGA-BY-3.0": { attribution: "required" } } }, ["OGA-BY-3.0"], () => false), "would lack the creator credit");
+rejects("V34 rejects a credit on a license that does not ask for one", checkPreviewVocabulary({ licenses: { MIT: { attribution: "notice" } } }, ["MIT"], () => true), "carry a credit the license does not ask for");
 
-/* V38: a waived credit on a BY licence is quoted --------------------------- */
-await section("V38: a waived credit on a BY licence is quoted", async () => {
+/* V38: a waived credit on a BY license is quoted --------------------------- */
+await section("V38: a waived credit on a BY license is quoted", async () => {
   const v = { licenses: { "CC-BY-4.0": { attribution: "required" }, MIT: { attribution: "notice" } } };
   const meta = { license: "CC-BY-4.0", attribution_required: false };
   accepts("V38 accepts a dated waiver quote", checkAttributionWaiver("ok.md", meta, "## Evidence\n\n- Page (2026-11-03): \"You do NOT have to credit me.\"\n", v));
   accepts("V38 ignores required credit", checkAttributionWaiver("ok.md", { ...meta, attribution_required: true }, "", v));
-  accepts("V38 ignores a licence that does not require credit", checkAttributionWaiver("ok.md", { license: "MIT", attribution_required: false }, "", v));
+  accepts("V38 ignores a license that does not require credit", checkAttributionWaiver("ok.md", { license: "MIT", attribution_required: false }, "", v));
   rejects("V38 rejects a waiver stated only in Notes", checkAttributionWaiver("bad.md", meta, "## Notes\n\n- Attribution waived\n\n## Evidence\n\n- Page (2026-08-24): \"CC BY 4.0\"\n", v), "quote the rights holder's waiver");
   rejects("V38 rejects an undated waiver line", checkAttributionWaiver("bad.md", meta, "## Evidence\n\n- Page: \"credit is optional\"\n", v), "quote the rights holder's waiver");
   rejects("V38 rejects a dated quote that requires credit", checkAttributionWaiver("bad.md", meta, "## Evidence\n\n- Live page (2026-11-01): \"Credit is required and may not be removed from the game\"\n", v), "quote the rights holder's waiver");
@@ -978,7 +978,7 @@ accepts("V37 accepts a tagged entry", checkAiTag("ok.md", { tags: ["ai-generated
 accepts("V37 ignores a denial", checkAiTag("ok.md", { tags: [] }, "itch metadata: No generative AI was used. The audio is not AI-generated."));
 accepts("V37 ignores a negated subject", checkAiTag("ok.md", { tags: [] }, "No library sounds are AI-generated."));
 accepts("V37 ignores a mention that is not a claim", checkAiTag("ok.md", { tags: [] }, "Built for AI-generated pixel art that is off-grid."));
-rejects("V37 rejects an untagged claim", checkAiTag("bad.md", { tags: ["loops"] }, "- Some library sounds are AI-generated and labelled."), "has no ai-generated tag");
+rejects("V37 rejects an untagged claim", checkAiTag("bad.md", { tags: ["loops"] }, "- Some library sounds are AI-generated and labeled."), "has no ai-generated tag");
 rejects("V37 rejects a claim followed by unrelated negation", checkAiTag("bad.md", { tags: [] }, "Some sounds are AI-generated and there is no list of which ones."), "has no ai-generated tag");
 rejects("V37 rejects a partly-AI claim", checkAiTag("bad.md", {}, "The pack is partly AI-generated."), "has no ai-generated tag");
 accepts("V37 accepts a guide that links every tagged entry", checkAiGuide("- [S](../catalog/audio/s.md)", ["catalog/audio/s.md"]));
@@ -1006,15 +1006,15 @@ rejects("V35 rejects an unmatched brace", checkCreditPlaceholders("bad.md", { at
 /* V33: no unknown frontmatter keys ------------------------------------------ */
 accepts("V33 accepts the documented keys", checkKnownKeys("ok.md", { id: "a", engine_lock: "unreal", attribution_string: "x", preview: "none" }));
 rejects("V33 rejects a hyphenated key and names the real one", checkKnownKeys("bad.md", { "engine-lock": "unreal" }), 'unknown frontmatter key "engine-lock" (did you mean "engine_lock"?)');
-rejects("V33 rejects a misspelt key and names the real one", checkKnownKeys("bad.md", { attribution_strng: "x" }), 'did you mean "attribution_string"?');
-rejects("V33 rejects an unrelated key without a guess", checkKnownKeys("bad.md", { colour: "red" }), 'unknown frontmatter key "colour"; the allowed keys');
-eq("V33 closestKnownKey normalises case and hyphens", closestKnownKey("License-SPDX"), "license_spdx");
+rejects("V33 rejects a misspelled key and names the real one", checkKnownKeys("bad.md", { attribution_strng: "x" }), 'did you mean "attribution_string"?');
+rejects("V33 rejects an unrelated key without a guess", checkKnownKeys("bad.md", { color: "red" }), 'unknown frontmatter key "color"; the allowed keys');
+eq("V33 closestKnownKey normalizes case and hyphens", closestKnownKey("License-SPDX"), "license_spdx");
 eq("V33 closestKnownKey gives up on distant words", closestKnownKey("zzzzzz"), null);
 
-/* V32: the licence guide covers the vocabulary ---------------------------- */
-accepts("V32 accepts a guide naming every value", checkLicenceGuide({ licenses: { MIT: {}, "CC-BY": {} } }, "| **MIT** | yes |\n| **CC-BY** | yes |"));
-rejects("V32 rejects a missing value", checkLicenceGuide({ licenses: { MIT: {}, ISC: {} } }, "| **MIT** | yes |"), 'does not mention the licence value "ISC"');
-rejects("V32 a longer value does not count for its prefix", checkLicenceGuide({ licenses: { "CC-BY": {} } }, "| **CC-BY-4.0** | yes |"), 'does not mention the licence value "CC-BY"');
+/* V32: the license guide covers the vocabulary ---------------------------- */
+accepts("V32 accepts a guide naming every value", checkLicenseGuide({ licenses: { MIT: {}, "CC-BY": {} } }, "| **MIT** | yes |\n| **CC-BY** | yes |"));
+rejects("V32 rejects a missing value", checkLicenseGuide({ licenses: { MIT: {}, ISC: {} } }, "| **MIT** | yes |"), 'does not mention the license value "ISC"');
+rejects("V32 a longer value does not count for its prefix", checkLicenseGuide({ licenses: { "CC-BY": {} } }, "| **CC-BY-4.0** | yes |"), 'does not mention the license value "CC-BY"');
 
 /* validate's file-level checks, moved here to be tested (#224) ----------- */
 await section("validate's file-level checks, moved here to be tested (#224)", async () => {

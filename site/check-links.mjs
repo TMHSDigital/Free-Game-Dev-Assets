@@ -19,7 +19,7 @@
  * Writes a Markdown report (stdout, or --report) and, under GitHub Actions,
  * `problems=<n>` to $GITHUB_OUTPUT so the workflow can open or update one
  * issue. It never changes an entry: a moved or dead source still needs its
- * licence re-read before the entry is edited.
+ * license re-read before the entry is edited.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -52,12 +52,12 @@ function loadEntries() {
   for (const r of readCatalog(CATALOG, { root: ROOT })) {
     if (!usableRecord(r) || !r.parsed.meta.url) continue;
     const { id, url, verified, status, maintenance = null } = normalizeEntry(r.parsed.meta, r.rel);
-    // The licence pages the Evidence quotes and the Notes link, other than the
-    // entry's own url. Notes carry licence-file links too, and those rot when a
+    // The license pages the Evidence quotes and the Notes link, other than the
+    // entry's own url. Notes carry license-file links too, and those rot when a
     // repository renames its LICENSE (#289).
     const linked = `${evidenceSection(r.parsed.body) || ""}\n${notesSection(r.parsed.body) || ""}`;
-    const licencePages = evidenceUrls(linked).filter((u) => u !== url);
-    out.push({ id, url, verified, status, maintenance, rel: r.rel, licencePages });
+    const licensePages = evidenceUrls(linked).filter((u) => u !== url);
+    out.push({ id, url, verified, status, maintenance, rel: r.rel, licensePages });
   }
   return out.sort((a, b) => a.id.localeCompare(b.id));
 }
@@ -120,10 +120,10 @@ if (staleArg.error) {
 const staleDays = staleArg.days;
 const entries = loadEntries().filter(isListed);
 const results = await run(entries);
-// Licence pages quoted in Evidence or linked in Notes, each fetched once (#89, #289).
-// Only a page that is gone counts as a problem; a refusal says nothing about the licence.
+// License pages quoted in Evidence or linked in Notes, each fetched once (#89, #289).
+// Only a page that is gone counts as a problem; a refusal says nothing about the license.
 // Temporary server errors are listed under "Could not check".
-const pageJobs = [...new Map(entries.flatMap((e) => e.licencePages.map((url) => [url, { id: e.id, rel: e.rel, url }]))).values()];
+const pageJobs = [...new Map(entries.flatMap((e) => e.licensePages.map((url) => [url, { id: e.id, rel: e.rel, url }]))).values()];
 const pageResults = await run(pageJobs, classifyLinkedPage);
 const pageRows = pageJobs.map((j, i) => ({ ...j, ...pageResults[i] }));
 const deadPages = pageRows.filter((r) => r.kind === "dead");
@@ -146,7 +146,7 @@ const date = new Date().toISOString().slice(0, 10);
 const report = [
   `Link check of ${entries.length} listed entries, run ${date}.`,
   "",
-  "Re-read the licence before changing an entry: a moved or rebuilt source can come back under different terms.",
+  "Re-read the license before changing an entry: a moved or rebuilt source can come back under different terms.",
   "",
   `### Dead (${dead.length})`,
   "",
@@ -193,4 +193,4 @@ const reportPath = flags.report ?? null;
 if (reportPath) fs.writeFileSync(reportPath, report);
 else process.stdout.write(report);
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `problems=${problems}\n`);
-console.error(`${entries.length} checked: ${dead.length} dead, ${moved.length} moved, ${stale.length} stale, ${maintenance.length} maintenance, ${deadPages.length} dead licence pages, ${unavailable.length} temporarily unavailable, ${blocked.length} blocked, ${byHand.length} checked by hand, ${skipped.length} API checks skipped`);
+console.error(`${entries.length} checked: ${dead.length} dead, ${moved.length} moved, ${stale.length} stale, ${maintenance.length} maintenance, ${deadPages.length} dead license pages, ${unavailable.length} temporarily unavailable, ${blocked.length} blocked, ${byHand.length} checked by hand, ${skipped.length} API checks skipped`);

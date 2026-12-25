@@ -5,7 +5,7 @@
  *   node site/thumbs.mjs [--force] [--only id,id] [--limit n] [--dry-run] [--report path]
  *
  * Reads catalog/<category>/<id>.md, keeps site/thumbs.json (the manifest)
- * and site/public/thumbs/<id>.webp in step with the licence gate in
+ * and site/public/thumbs/<id>.webp in step with the license gate in
  * site/lib/thumbs.mjs, and never edits an entry. Resizing needs ffmpeg
  * (or ImageMagick's `magick`) on PATH; without one, every fetch is reported
  * as skipped. Individual fetch failures are listed, not fatal: the exit code
@@ -228,7 +228,7 @@ export function planRun({ entries, manifest, fileExists, opts, today, converter 
   const shared = { ...manifest.shared };
   const summary = { today, converter, fetched: [], kept: 0, skipped: [], failed: [], bumped: [], removed: [], dropped: [] };
 
-  // Records whose entry is gone or no longer eligible go first, so a licence
+  // Records whose entry is gone or no longer eligible go first, so a license
   // that changed to custom never survives a run.
   for (const [id, rec] of Object.entries(thumbs)) {
     const entry = byId.get(id);

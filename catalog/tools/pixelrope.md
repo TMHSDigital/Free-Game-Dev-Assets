@@ -25,7 +25,7 @@ Godot 4.4+ add-on for 2D rope simulation, written in GDScript. It adds `PixelRop
 ## Notes
 
 - Self-submission: listed by the publisher, Lost Rabbit Digital
-- Review: a maintainer re-read of the licence, as required for a self-submission
+- Review: a maintainer re-read of the license, as required for a self-submission
 - MPL-2.0 is file-level copyleft: if you distribute changed versions of the add-on's own files, those files stay under MPL-2.0 and their source must be available; the rest of your game is not affected
 - The README says "Pure GDScript" and that it was developed and tested on Godot 4.7; `plugin.cfg` sets `min_godot_version="4.4"`
 - The repository also holds a Rust prototype with prebuilt binaries under `native/`, outside the add-on folder; the add-on's scripts do not load it, and `.gitattributes` leaves it out of archive downloads

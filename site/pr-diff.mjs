@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Summarises the licence-field changes between a base commit and HEAD:
+ * Summarizes the license-field changes between a base commit and HEAD:
  *
  *   node site/pr-diff.mjs --base <sha> [--out <file>]
  *
  * For every catalog entry the range adds, removes or modifies, it lists each
- * changed licence field (lib/licence-diff.mjs) beside the entry's newest
+ * changed license field (lib/licence-diff.mjs) beside the entry's newest
  * Evidence line, as Markdown. CI appends it to the pull request's step
  * summary ($GITHUB_STEP_SUMMARY). Informational: it never fails a pull
  * request over content, only over a missing base commit or bad arguments.
@@ -15,7 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { cliArgs, readArgs } from "./lib/cli.mjs";
-import { changedEntries, diffRows, licenceDiffMarkdown } from "./lib/licence-diff.mjs";
+import { changedEntries, diffRows, licenseDiffMarkdown } from "./lib/licence-diff.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -44,7 +44,7 @@ function main() {
     before: (file) => git(["show", `${base}:${file}`]),
     after: (file) => fs.readFileSync(path.join(ROOT, file), "utf8"),
   });
-  const md = licenceDiffMarkdown(rows);
+  const md = licenseDiffMarkdown(rows);
   if (out) fs.appendFileSync(out, `${md}\n`);
   else process.stdout.write(md);
 }

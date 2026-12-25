@@ -22,9 +22,9 @@ The engine behind most visual novels: Python-based scripting for branching dialo
 
 ## Notes
 
-- Parts of Ren'Py are LGPL, so a game made with it must be distributed in a way that satisfies the LGPL; the licence page lists every component's licence.
-- Review: quote Ren'Py's own licence grant from the licence page, which this entry has not recorded yet.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Parts of Ren'Py are LGPL, so a game made with it must be distributed in a way that satisfies the LGPL; the license page lists every component's license.
+- Review: quote Ren'Py's own license grant from the license page, which this entry has not recorded yet.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

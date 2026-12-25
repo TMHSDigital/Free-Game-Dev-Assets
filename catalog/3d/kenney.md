@@ -26,7 +26,7 @@ Thousands of modular low-poly 3D kits, 2D sheets, UI, and audio packs. Per-pack 
 - Homepage copy is "completely free game assets"; CC0 is on the per-pack License field, not the hub
 - Paid Kenney tools and the all-in-one itch bundle are separate from the free pack pages
 - Space Kit and Industrial Kit are strong for tech/server-room props and flat-shaded pipelines
-- 2D Input Prompts (64x64) are catalogued separately for Switch 2 / Quest / Deck coverage
+- 2D Input Prompts (64x64) are cataloged separately for Switch 2 / Quest / Deck coverage
 - This hub stays under `3d` as the flagship library; 2D and audio packs have their own entries
 
 ## Evidence

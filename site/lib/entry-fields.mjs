@@ -7,7 +7,7 @@
  * silently never reach the site.
  */
 
-/** Always in data.json, normalised by normalizeEntry. */
+/** Always in data.json, normalized by normalizeEntry. */
 export const CORE_FIELDS = [
   "id", "name", "url", "category", "subcategories", "license", "commercial",
   "attribution_required", "formats", "tags", "added", "verified", "status",
@@ -69,7 +69,7 @@ export function normalizeEntry(meta, rel) {
     status: text(meta.status),
     path: rel,
     ...optionalFields(meta),
-    // Where the quoted licence text lives (#144); the entry's own url unless set.
+    // Where the quoted license text lives (#144); the entry's own url unless set.
     license_url: text(meta.license_url || meta.url),
     ...(meta.preview === undefined || meta.preview === null ? {} : { preview: String(meta.preview) }),
   };

@@ -19,7 +19,7 @@ camera_perspective: top_down
 
 # Dungeon Crawl Stone Soup Tiles
 
-Thousands of 32x32 top-down tiles covering monsters, items, dungeon features, and effects, accumulated over decades of Dungeon Crawl Stone Soup development and packaged separately in the `crawl/tiles` repository. It is the largest full-colour roguelike sprite set available for free, and by far the deepest monster and item coverage in this catalog. It is filed as `needs-review` because the project itself says the licensing is not uniform and maintains an explicit list of tiles whose license is unknown.
+Thousands of 32x32 top-down tiles covering monsters, items, dungeon features, and effects, accumulated over decades of Dungeon Crawl Stone Soup development and packaged separately in the `crawl/tiles` repository. It is the largest full-color roguelike sprite set available for free, and by far the deepest monster and item coverage in this catalog. It is filed as `needs-review` because the project itself says the licensing is not uniform and maintains an explicit list of tiles whose license is unknown.
 
 ## Notes
 
@@ -30,8 +30,8 @@ Thousands of 32x32 top-down tiles covering monsters, items, dungeon features, an
 - Tiles are 32x32 with a consistent silhouette-first style, so mixing in a handful of your own is realistic
 - Do not treat the game repository's GPL-2.0 as covering the art; the code license and the art license are separate questions here, and the art is the one that is unresolved
 - If a specific tile matters to your project, resolve it individually against `ARTISTS.md` rather than adopting the set wholesale
-- Still open (re-checked 2026-10-04): the `crawl/tiles` README says the export is meant to hold only CC0 tiles, but hedges ("every care possible has been taken"), describes the grant as "a license similar to \"public domain\"", and the export dates from 2015 with no push since 2020. No file states one unconditional licence for the packaged set, so `license` stays `varies` and `commercial` / `attribution_required` stay `unknown`. Settling it needs a statement from the maintainer, or a per-tile check against `ARTISTS.md`
-- Review: confirm whether the packaged tile set has one unconditional licence, or settle each tile against ARTISTS.md and the unknown-license list.
+- Still open (re-checked 2026-10-04): the `crawl/tiles` README says the export is meant to hold only CC0 tiles, but hedges ("every care possible has been taken"), describes the grant as "a license similar to \"public domain\"", and the export dates from 2015 with no push since 2020. No file states one unconditional license for the packaged set, so `license` stays `varies` and `commercial` / `attribution_required` stay `unknown`. Settling it needs a statement from the maintainer, or a per-tile check against `ARTISTS.md`
+- Review: confirm whether the packaged tile set has one unconditional license, or settle each tile against ARTISTS.md and the unknown-license list.
 
 ## Evidence
 

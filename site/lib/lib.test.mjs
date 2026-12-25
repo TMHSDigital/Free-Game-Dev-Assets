@@ -173,8 +173,8 @@ const base = { id: "e1", name: 'A "quoted" <Name>', url: "https://src.test/", ca
 const page = (over = {}) => entryPageHtml({ entry: { ...base, ...over }, leadHtml: "<p>Lead</p>", restHtml: '<h2 id="notes">Notes</h2>', deprecatedReasonHtml: null, prev: null, next: { id: "e2", name: "Next one" }, site, categoryLabel: "2D", stamp: "2026-09-24", total: 319, hasCard: true, now: Date.parse("2026-09-24T00:00:00Z") });
 const p = page();
 has("title is escaped", p, "<title>A &quot;quoted&quot; &lt;Name&gt; · CC-BY-4.0</title>");
-has("og:title keeps the licence and site name", p, '<meta property="og:title" content="A &quot;quoted&quot; &lt;Name&gt; (CC-BY-4.0) | Free Game Dev Assets" />');
-has("description leads with licence, stance and credit", p, '<meta name="description" content="CC-BY-4.0, commercial use OK, credit required. Sum &lt;/script&gt; &lt;b&gt;" />');
+has("og:title keeps the license and site name", p, '<meta property="og:title" content="A &quot;quoted&quot; &lt;Name&gt; (CC-BY-4.0) | Free Game Dev Assets" />');
+has("description leads with license, stance and credit", p, '<meta name="description" content="CC-BY-4.0, commercial use OK, credit required. Sum &lt;/script&gt; &lt;b&gt;" />');
 has("canonical", p, '<link rel="canonical" href="https://x.test/s/entry/e1/" />');
 eq("one h1", (p.match(/<h1[\s>]/g) || []).length, 1);
 has("credit line escaped", p, "Art by &quot;X&quot; &lt;/script&gt;");
@@ -191,8 +191,8 @@ has("deprecated is noindex", page({ status: "deprecated" }), '<meta name="robots
 has("deprecated banner", page({ status: "deprecated" }), 'class="deprecated-banner"');
 const ldBlock = p.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
 lacks("json-ld cannot close its script", ldBlock, "</script");
-eq("json-ld parses with a licence URL", JSON.parse(ldBlock).mainEntity.license, "https://spdx.org/licenses/CC-BY-4.0.html");
-eq("json-ld omits licence without spdx", jsonLd({ ...base, license: "custom", license_spdx: undefined }, site).mainEntity.license, undefined);
+eq("json-ld parses with a license URL", JSON.parse(ldBlock).mainEntity.license, "https://spdx.org/licenses/CC-BY-4.0.html");
+eq("json-ld omits license without spdx", jsonLd({ ...base, license: "custom", license_spdx: undefined }, site).mainEntity.license, undefined);
 eq("scriptJson escapes <", scriptJson({ a: "</script>" }), '{"a":"\\u003c/script>"}');
 
 /* page checks -------------------------------------------------------------- */
@@ -272,7 +272,7 @@ has("full rewrites a link whose label is code", lfLinks, "[`docs/p.md`](https://
 has("full leaves links inside code alone", lfLinks, "`[x](y)` stays literal");
 
 /* stacks: parse ------------------------------------------------------------ */
-import { licenceTerms, namedLicence, parseStack, pickPath, STACK_SECTIONS } from "./stacks.mjs";
+import { licenseTerms, namedLicense, parseStack, pickPath, STACK_SECTIONS } from "./stacks.mjs";
 const stackMd = [
   "---",
   "id: s1",
@@ -318,8 +318,8 @@ throws("sections out of order", badStack((m) => m.replace("## Art", "## Tools"))
 throws("pick without a link", badStack((m) => m.replace("[Hero](../catalog/2d/luizmelo-martial-hero.md)", "Hero")), "stacks/s1.md:16: a pick line is");
 throws("pick without the bold need", badStack((m) => m.replace("- **Player:** ", "- Player: ")), "stacks/s1.md:16: a pick line is");
 throws("pick without a why", badStack((m) => m.replace("). Idle, run and jump.", ").")), "stacks/s1.md:16: a pick line is");
-throws("licence in a why sentence", badStack((m) => m.replace("Five loops.", "Five CC0 loops.")), 'stacks/s1.md:20: the why sentence names a licence ("CC0")');
-throws("licence phrase in a why sentence", badStack((m) => m.replace("Five loops.", "Five public domain loops.")), '("public domain")');
+throws("license in a why sentence", badStack((m) => m.replace("Five loops.", "Five CC0 loops.")), 'stacks/s1.md:20: the why sentence names a license ("CC0")');
+throws("license phrase in a why sentence", badStack((m) => m.replace("Five loops.", "Five public domain loops.")), '("public domain")');
 throws("missing walked", badStack((m) => m.replace("walked: 2026-09-20\n", "")), "frontmatter is missing walked");
 throws("bad walked date", badStack((m) => m.replace("2026-09-20", "20 Sept")), "walked is not YYYY-MM-DD");
 for (const date of ["2025-13-01", "2026-02-30", "2025-02-29", "1900-02-29", "2026-04-31"]) {
@@ -328,16 +328,16 @@ for (const date of ["2025-13-01", "2026-02-30", "2025-02-29", "1900-02-29", "202
 eq("leap-day walked date", parseStack(stackMd.replace("2026-09-20", "2000-02-29"), { file: "stacks/s1.md" }).meta.walked, "2000-02-29");
 throws("empty pick section", badStack((m) => m.replace("- **Music, no credit:** [Chips](../catalog/audio/subspaceaudio-5-chiptunes.md). Five loops.", "")), 'section "Audio" has no picks');
 throws("gaps line not a bullet", badStack((m) => m.replace("- No parallax layers yet.", "No parallax layers yet.")), "stacks/s1.md:24: a Gaps line is a bullet");
-eq("licence terms skip plain words", licenceTerms({ licenses: { custom: {}, MIT: { spdx: "MIT" }, CC0: { spdx: "CC0-1.0" } } }, ["OFL-1.1"]).sort().join(","), "CC0,CC0-1.0,MIT,OFL-1.1");
-eq("whole words only", namedLicence("A MITRE-style layout.", ["MIT"]), null);
-eq("finds a hyphenated id", namedLicence("Ships under OFL-1.1 terms.", ["OFL-1.1"]), "OFL-1.1");
-eq("licence in the label is not checked", parseStack(stackMd.replace("[Chips]", "[CC0 Chips]"), { file: "stacks/s1.md", terms: ["CC0"] }).sections[1].picks[0].label, "CC0 Chips");
+eq("license terms skip plain words", licenseTerms({ licenses: { custom: {}, MIT: { spdx: "MIT" }, CC0: { spdx: "CC0-1.0" } } }, ["OFL-1.1"]).sort().join(","), "CC0,CC0-1.0,MIT,OFL-1.1");
+eq("whole words only", namedLicense("A MITRE-style layout.", ["MIT"]), null);
+eq("finds a hyphenated id", namedLicense("Ships under OFL-1.1 terms.", ["OFL-1.1"]), "OFL-1.1");
+eq("license in the label is not checked", parseStack(stackMd.replace("[Chips]", "[CC0 Chips]"), { file: "stacks/s1.md", terms: ["CC0"] }).sections[1].picks[0].label, "CC0 Chips");
 eq("pickPath resolves from stacks/", pickPath("stacks/s1.md", "../catalog/2d/x.md"), "catalog/2d/x.md");
 eq("section order constant", STACK_SECTIONS.join(","), "Art,Audio,Fonts,Tools,Gaps");
-throws("licence in the lead", badStack((m) => m.replace("Lead line two.", "All picks are CC0.")), 'stacks/s1.md:11: the lead names a licence ("CC0")');
-throws("licence in a gap", badStack((m) => m.replace("- No parallax layers yet.", "- No CC0 parallax layers yet.")), 'stacks/s1.md:24: the gap names a licence ("CC0")');
-throws("licence in the task", badStack((m) => m.replace('task: "A game: to sell."', "task: A public domain game.")), 'stacks/s1.md:4: the task names a licence ("public domain")');
-throws("licence in the title", badStack((m) => m.replace("title: Make a thing", "title: Make a MIT thing")), 'stacks/s1.md:3: the title names a licence ("MIT")');
+throws("license in the lead", badStack((m) => m.replace("Lead line two.", "All picks are CC0.")), 'stacks/s1.md:11: the lead names a license ("CC0")');
+throws("license in a gap", badStack((m) => m.replace("- No parallax layers yet.", "- No CC0 parallax layers yet.")), 'stacks/s1.md:24: the gap names a license ("CC0")');
+throws("license in the task", badStack((m) => m.replace('task: "A game: to sell."', "task: A public domain game.")), 'stacks/s1.md:4: the task names a license ("public domain")');
+throws("license in the title", badStack((m) => m.replace("title: Make a thing", "title: Make a MIT thing")), 'stacks/s1.md:3: the title names a license ("MIT")');
 
 /* stacks: owes and page ---------------------------------------------------- */
 import { copyAllText, owes } from "./stacks.mjs";
@@ -388,8 +388,8 @@ lacks("no engine rows by default", page(), "<dt>Engine lock</dt>");
 has("entry page has a shortlist toggle", page(), 'data-shortlist="e1"');
 has("entry page loads the shortlist module", page(), '<script type="module" src="../../shortlist.js"></script>');
 
-/* entry page: every licence statement (#225) ------------------------------- */
-await section("entry page: every licence statement (#225)", async () => {
+/* entry page: every license statement (#225) ------------------------------- */
+await section("entry page: every license statement (#225)", async () => {
   const nc = page({ commercial: false });
   has("non-commercial active entry: banner", nc, "<strong>Not for commercial use.</strong>");
   has("non-commercial active entry: facts row", nc, "<dt>Commercial use</dt><dd>non-commercial</dd>");
@@ -424,9 +424,9 @@ await section("entry page: every licence statement (#225)", async () => {
   has("copyleft family: shipping link", page({ licenseFamily: "copyleft" }), shipping);
   lacks("cc0 family: no shipping link", page({ licenseFamily: "cc0" }), shipping);
 
-  has("spdx differs from licence: both shown", page({ license: "CC BY 4.0", license_spdx: "CC-BY-4.0" }), "<dt>Licence</dt><dd>CC BY 4.0 (CC-BY-4.0) ");
-  has("spdx equals licence: shown once", page(), "<dt>Licence</dt><dd>CC-BY-4.0 <a");
-  has("no spdx: licence alone", page({ license: "custom", license_spdx: undefined }), "<dt>Licence</dt><dd>custom <a");
+  has("spdx differs from license: both shown", page({ license: "CC BY 4.0", license_spdx: "CC-BY-4.0" }), "<dt>License</dt><dd>CC BY 4.0 (CC-BY-4.0) ");
+  has("spdx equals license: shown once", page(), "<dt>License</dt><dd>CC-BY-4.0 <a");
+  has("no spdx: license alone", page({ license: "custom", license_spdx: undefined }), "<dt>License</dt><dd>custom <a");
 
   const pg = (prev, next) => entryPageHtml({ entry: base, leadHtml: "", restHtml: "", deprecatedReasonHtml: null, prev, next, site, categoryLabel: "2D", stamp: "2026-09-24", total: 1, hasCard: false, now: Date.parse("2026-09-24T00:00:00Z") });
   const onlyPrev = pg({ id: "e0", name: "Before" }, null);
@@ -441,7 +441,7 @@ await section("entry page: every licence statement (#225)", async () => {
 import { creditsFile } from "./owes.mjs";
 const eF = { ...base, id: "f", name: "Font F", license: "SIL OFL", attributionClass: "notice", attribution_required: false, status: "active", commercial: true };
 const owShort = owes([eA, eB, eC, eD, eE, eF].map((entry) => ({ need: "shortlist", entry })));
-eq("notices bucket holds carry-the-licence entries", owShort.notices.map((i) => i.entry.id).join(","), "f");
+eq("notices bucket holds carry-the-license entries", owShort.notices.map((i) => i.entry.id).join(","), "f");
 const md = creditsFile(owShort, { format: "md", pageUrl: (e) => `https://x.test/entry/${e.id}/`, date: "2026-09-26" });
 has("md credits carry the canned line", md, '- Art by "A" <x>');
 has("md credits flag a missing canned line", md, "- [Eps](https://x.test/entry/e/): no canned credit line");
@@ -483,7 +483,7 @@ has("no canned line note", spage, "No canned credit line: see the entry.");
 has("per-file note", spage, "Some files qualify, some do not.");
 has("needs-review flag on the pick", spage, 'class="pick-flag"');
 has("gaps rendered", spage, "<li>No parallax.</li>");
-has("walked line", spage, "Stack walked 2026-09-20. Each licence is only as current as its entry's verified date.");
+has("walked line", spage, "Stack walked 2026-09-20. Each license is only as current as its entry's verified date.");
 has("copy script with canned lines", spage, '<script src="../../stack.js" defer></script>');
 lacks("no script without canned lines or picks", sp({ owed: owes([{ need: "Sounds", entry: eC }]), sections: [] }), "stack.js");
 const sld = spage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
@@ -513,7 +513,7 @@ has("full lists each pick", lfs, "- Tiles: Alpha (https://x.test/s/entry/a1/); C
 has("full lists credits", lfs, "Credits to ship: none");
 
 /* deferred minors, batch A ------------------------------------------------- */
-eq("deprecation reason is capitalised", deprecationReason("- Deprecated: the service is offline"), "The service is offline");
+eq("deprecation reason is capitalized", deprecationReason("- Deprecated: the service is offline"), "The service is offline");
 eq("bare url in bold", renderInline("**https://a.test/x**", passLink), '<strong><a href="https://a.test/x" rel="noopener noreferrer">https://a.test/x</a></strong>');
 eq("bare url keeps a balanced paren", renderInline("see https://a.test/wiki/Foo_(bar).", passLink), 'see <a href="https://a.test/wiki/Foo_(bar)" rel="noopener noreferrer">https://a.test/wiki/Foo_(bar)</a>.');
 eq("angle-bracket autolink", renderInline("<https://a.test/x>", passLink), '<a href="https://a.test/x" rel="noopener noreferrer">https://a.test/x</a>');
@@ -528,13 +528,13 @@ import fsTest from "node:fs";
 import osTest from "node:os";
 import pathTest from "node:path";
 import { listStackFiles } from "./stacks.mjs";
-eq("short name OFL", namedLicence("An OFL font.", []), "OFL");
-eq("short name GPL", namedLicence("a GPL editor", []), "GPL");
-eq("short name CC BY", namedLicence("CC BY 4.0 music", []), "CC BY");
-eq("lower-case cc0", namedLicence("a cc0 pack", []), "CC0");
-eq("royalty free without the hyphen", namedLicence("royalty free loops", []), "royalty free");
-eq("hyphenated public-domain", namedLicence("Public-domain art", []), "public-domain");
-eq("short names match whole words only", namedLicence("Wolf sprites and a gplus icon.", []), null);
+eq("short name OFL", namedLicense("An OFL font.", []), "OFL");
+eq("short name GPL", namedLicense("a GPL editor", []), "GPL");
+eq("short name CC BY", namedLicense("CC BY 4.0 music", []), "CC BY");
+eq("lower-case cc0", namedLicense("a cc0 pack", []), "CC0");
+eq("royalty free without the hyphen", namedLicense("royalty free loops", []), "royalty free");
+eq("hyphenated public-domain", namedLicense("Public-domain art", []), "public-domain");
+eq("short names match whole words only", namedLicense("Wolf sprites and a gplus icon.", []), null);
 eq("link targets are not scanned", parseStack(stackMd.replace("Five loops.", "Five loops, see [x](../catalog/MIT/x.md)."), { file: "stacks/s1.md", terms: ["MIT", "CC0"] }).sections[1].picks[0].why.includes("MIT"), true);
 eq("a byte-order mark is ignored", parseStack(`﻿${stackMd}`, { file: "stacks/s1.md", terms: [] }).meta.id, "s1");
 eq("trailing spaces on the fences are ignored", parseStack(stackMd.replace("---\nid", "---  \nid").replace("\n---\n\n#", "\n---   \n\n#"), { file: "stacks/s1.md", terms: [] }).meta.id, "s1");
@@ -576,15 +576,15 @@ eq("recent window includes day 30, excludes 31", fs1.recent.map((r) => r.entry.i
 eq("rows oldest first, unknown last", fs1.rows.map((r) => r.entry.id).join(","), "i,d,c,b,a,f,e,j,g");
 eq("buckets match the cards", fs1.rows.every((r) => r.bucket === verifiedAge(r.entry.verified, fNow).bucket), true);
 const fl = freshnessLineHtml(fs1, "2026-09-25", "freshness/");
-eq("freshness line is one sentence", fl, '<strong>4 of 9</strong> licences re-read in the last 180 days. <a href="freshness/">Every check, oldest first</a>.');
+eq("freshness line is one sentence", fl, '<strong>4 of 9</strong> licenses re-read in the last 180 days. <a href="freshness/">Every check, oldest first</a>.');
 const fEmpty = freshnessStats([], fNow);
 eq("empty catalog has no oldest", fEmpty.oldest, null);
-eq("empty catalog line still reads", freshnessLineHtml(fEmpty, "2026-09-25", "f/"), '<strong>0 of 0</strong> licences re-read in the last 180 days. <a href="f/">Every check, oldest first</a>.');
+eq("empty catalog line still reads", freshnessLineHtml(fEmpty, "2026-09-25", "f/"), '<strong>0 of 0</strong> licenses re-read in the last 180 days. <a href="f/">Every check, oldest first</a>.');
 
 /* freshness: page ---------------------------------------------------------- */
 import { freshnessPageHtml } from "./freshness.mjs";
 const fp = freshnessPageHtml({ stats: freshnessStats([...fEntries, fe("k", 'Q "<b>"', 5)], fNow), site, stamp: "2026-09-25", total: 319, hasCard: true });
-has("freshness title", fp, "<title>Licence freshness | Free Game Dev Assets</title>");
+has("freshness title", fp, "<title>License freshness | Free Game Dev Assets</title>");
 has("freshness canonical", fp, '<link rel="canonical" href="https://x.test/s/freshness/" />');
 eq("freshness one h1", (fp.match(/<h1[\s>]/g) || []).length, 1);
 has("freshness links entries one level up", fp, 'href="../entry/i/"');
@@ -597,9 +597,9 @@ has("recent section present", fp, 'id="recent"');
 lacks("deprecated left out of the page", fp, "Theta");
 
 /* freshness: links in ------------------------------------------------------ */
-has("entry page footer links freshness", p, '<a href="../../freshness/">Licence freshness</a>');
-has("stack page footer links freshness", spage, '<a href="../../freshness/">Licence freshness</a>');
-has("llms points at freshness", lt, "Licence freshness, every entry by check date: https://x.test/s/freshness/");
+has("entry page footer links freshness", p, '<a href="../../freshness/">License freshness</a>');
+has("stack page footer links freshness", spage, '<a href="../../freshness/">License freshness</a>');
+has("llms points at freshness", lt, "License freshness, every entry by check date: https://x.test/s/freshness/");
 
 /* head: every page type carries the same baseline (#104) ------------------- */
 import { baseHeadHtml } from "./shared.mjs";
@@ -635,12 +635,12 @@ eq("clip keeps short text", clipText("Short.", 60), "Short.");
 eq("clip cuts at a sentence end", clipText("First sentence here. Second sentence is long and goes on.", 40), "First sentence here.");
 eq("clip cuts at a word with an ellipsis when no sentence fits", clipText("one two three four five six seven eight nine", 20), "one two three four…");
 eq("clip never exceeds max", clipText("x".repeat(100), 30).length <= 30, true);
-eq("seo title joins name and licence", seoTitle("Kenney", "CC0"), "Kenney · CC0");
-eq("seo title drops the licence when too long", seoTitle("A".repeat(50), "CC-BY-SA-4.0"), "A".repeat(50));
+eq("seo title joins name and license", seoTitle("Kenney", "CC0"), "Kenney · CC0");
+eq("seo title drops the license when too long", seoTitle("A".repeat(50), "CC-BY-SA-4.0"), "A".repeat(50));
 eq("seo title clips a very long name", seoTitle("word ".repeat(20).trim(), "CC0").length <= 60, true);
-eq("seo description states licence, stance and credit", seoDescription({ license: "CC0", commercial: true, attribution_required: false, summary: "Lots of packs. More text." }), "CC0, commercial use OK, no credit needed. Lots of packs.");
-eq("seo description with varies and unknown", seoDescription({ license: "varies", commercial: "varies", attribution_required: "unknown", summary: "" }), "Mixed licences, per file, commercial use varies per file, credit varies per file.");
-eq("seo description: custom reads as prose", seoDescription({ license: "custom", commercial: true, attribution_required: false, summary: "" }), "Custom licence, commercial use OK, no credit needed.");
+eq("seo description states license, stance and credit", seoDescription({ license: "CC0", commercial: true, attribution_required: false, summary: "Lots of packs. More text." }), "CC0, commercial use OK, no credit needed. Lots of packs.");
+eq("seo description with varies and unknown", seoDescription({ license: "varies", commercial: "varies", attribution_required: "unknown", summary: "" }), "Mixed licenses, per file, commercial use varies per file, credit varies per file.");
+eq("seo description: custom reads as prose", seoDescription({ license: "custom", commercial: true, attribution_required: false, summary: "" }), "Custom license, commercial use OK, no credit needed.");
 eq("seo description: varies never promises no credit", seoDescription({ license: "varies", commercial: "varies", attribution_required: false, summary: "" }).includes("no credit needed"), false);
 eq("seo description fits the limit", seoDescription({ license: "CC-BY-4.0", commercial: true, attribution_required: true, summary: "word ".repeat(60) }).length <= 160, true);
 
@@ -760,9 +760,9 @@ const f2 = fm([
   "name: Kay's pack # note",
   'attribution_string: "Art # by X"   # keep the hash inside the quotes',
   "langs: [c#, f#]",
-  'colour: "#fff"',
+  'color: "#fff"',
   "ref: a#b",
-  "verified: 2026-07-19   # the day you read the licence",
+  "verified: 2026-07-19   # the day you read the license",
   "formats:",
   "  # content words only",
   "",
@@ -774,7 +774,7 @@ eq("frontmatter strips a comment after a flow list", JSON.stringify(f2.meta.tags
 eq("frontmatter strips a comment after a bare scalar with an apostrophe", f2.meta.name, "Kay's pack");
 eq("frontmatter keeps a # inside quotes", f2.meta.attribution_string, "Art # by X");
 eq("frontmatter keeps C# and F#", JSON.stringify(f2.meta.langs), JSON.stringify(["c#", "f#"]));
-eq("frontmatter keeps a quoted # value", f2.meta.colour, "#fff");
+eq("frontmatter keeps a quoted # value", f2.meta.color, "#fff");
 eq("frontmatter keeps a # with no space before it", f2.meta.ref, "a#b");
 eq("frontmatter strips a comment after a date", f2.meta.verified, "2026-07-19");
 eq("frontmatter block list after a comment and a blank line", JSON.stringify(f2.meta.formats), JSON.stringify(["PNG", "SVG"]));
@@ -883,10 +883,10 @@ eq("home ld search target", ld[0].potentialAction.target.urlTemplate, "https://s
 eq("home ld csv download", ld[1].distribution[0].contentUrl, "https://s.test/site/catalog.csv");
 eq("home ld date", ld[1].dateModified, "2026-10-04");
 
-// #62: formula-leading cells are neutralised, then quoted as usual.
-for (const lead of ["=", "+", "-", "@", "\t"]) eq(`csv neutralises ${JSON.stringify(lead)}`, csvField(`${lead}1+1`).replace(/^"/, "").startsWith("'"), true);
+// #62: formula-leading cells are neutralized, then quoted as usual.
+for (const lead of ["=", "+", "-", "@", "\t"]) eq(`csv neutralizes ${JSON.stringify(lead)}`, csvField(`${lead}1+1`).replace(/^"/, "").startsWith("'"), true);
 eq("csv leaves plain text alone", csvField("Kenney"), "Kenney");
-eq("csv quotes a neutralised comma", csvField("=a,b"), `"'=a,b"`);
+eq("csv quotes a neutralized comma", csvField("=a,b"), `"'=a,b"`);
 
 // #61: NUL in the input cannot loop the restore.
 eq("NUL slot token in a code span", renderInline("`\u00000\u0000` x", passLink), "<code>0</code> x");
@@ -993,12 +993,12 @@ await section("link-check transient report (#275)", async () => {
     };
     const transient = run();
     has("transient report: no dead sources", transient, "### Dead (0)");
-    has("transient report: no dead licence pages", transient, "### Pages quoted in Evidence or linked in Notes that no longer load (0)");
-    has("transient report: sources and licence pages could not be checked", transient, "### Could not check (6 skipped)");
+    has("transient report: no dead license pages", transient, "### Pages quoted in Evidence or linked in Notes that no longer load (0)");
+    has("transient report: sources and license pages could not be checked", transient, "### Could not check (6 skipped)");
     const skipped = transient.split("### Could not check")[1] || "";
     for (const status of [502, 503, 504]) {
       has(`transient report: source HTTP ${status}`, skipped, `\`https://assets.test/source-${status}\` (HTTP ${status})`);
-      has(`transient report: licence HTTP ${status}`, skipped, `\`https://assets.test/licence-${status}\` (HTTP ${status})`);
+      has(`transient report: license HTTP ${status}`, skipped, `\`https://assets.test/licence-${status}\` (HTTP ${status})`);
     }
     lacks("transient report: a successful retry is not reported", transient, "https://assets.test/recovered-503");
     eq("transient report: no sources need a look", nodeFs.readFileSync(output, "utf8"), "problems=0\n");
@@ -1015,10 +1015,10 @@ await section("link-check transient report (#275)", async () => {
     `);
     const mixed = run();
     has("mixed report: 404/410 sources stay dead", mixed, "### Dead (2)");
-    has("mixed report: 404/410 licence pages stay dead", mixed, "### Pages quoted in Evidence or linked in Notes that no longer load (2)");
+    has("mixed report: 404/410 license pages stay dead", mixed, "### Pages quoted in Evidence or linked in Notes that no longer load (2)");
     has("mixed report: transient answers and API failures stay visible", mixed, "### Could not check (7 skipped)");
     has("mixed report: API failure keeps its reason", mixed, "GitHub API HTTP 503 for o/r");
-    eq("mixed report: only dead sources and licence pages need a look", nodeFs.readFileSync(output, "utf8"), "problems=4\n");
+    eq("mixed report: only dead sources and license pages need a look", nodeFs.readFileSync(output, "utf8"), "problems=4\n");
   } finally {
     nodeFs.rmSync(root, { recursive: true, force: true });
   }
@@ -1093,7 +1093,7 @@ eq("url: unknown sort falls back", urlSt.sort, "name");
 eq("url: q kept verbatim", urlSt.q, "pixel");
 eq("url: switch 1 is on", urlSt.deprecated, true);
 eq("url: switch junk keeps default", urlSt.review, true);
-eq("url: licence family", urlSt.license, "cc0");
+eq("url: license family", urlSt.license, "cc0");
 eq("url: defaults not mutated", URL_DEF.category, "all");
 eq("url: round trip", readState(`?${stateQuery(urlSt, URL_DEF)}`, URL_DEF, URL_ALLOWED).perspective, "top_down");
 eq("url: defaults write nothing", stateQuery(URL_DEF, URL_DEF), "");
@@ -1106,7 +1106,7 @@ await section("usage events from a catalog view (#120)", async () => {
   const { CSP, ANALYTICS_ENDPOINT, headAssetsHtml, siteFooterHtml } = await import("./shared.mjs");
   eq("default view sends nothing", JSON.stringify(viewEvents(URL_DEF, URL_DEF, 400)), JSON.stringify([]));
   eq("a query with results sends nothing", JSON.stringify(viewEvents({ ...URL_DEF, q: "pixel" }, URL_DEF, 12)), JSON.stringify([]));
-  eq("a query with no results is sent normalised", JSON.stringify(viewEvents({ ...URL_DEF, q: "  Voxel   TREES " }, URL_DEF, 0)), JSON.stringify(["no-results/voxel trees"]));
+  eq("a query with no results is sent normalized", JSON.stringify(viewEvents({ ...URL_DEF, q: "  Voxel   TREES " }, URL_DEF, 0)), JSON.stringify(["no-results/voxel trees"]));
   eq("the query is cut to 40 characters", viewEvents({ ...URL_DEF, q: "x".repeat(90) }, URL_DEF, 0)[0].length, "no-results/".length + 40);
   eq("filters are sent without the query", JSON.stringify(viewEvents({ ...URL_DEF, q: "tree", category: "2d" }, URL_DEF, 3)), JSON.stringify(["filters/cat=2d"]));
   eq("no results with filters names both", JSON.stringify(viewEvents({ ...URL_DEF, q: "tree", category: "2d" }, URL_DEF, 0)), JSON.stringify(["filters/cat=2d", "no-results/tree [cat=2d]"]));
@@ -1151,7 +1151,7 @@ await section("facet counts", async () => {
     });
   const base = run(URL_DEF);
   eq("facets: any counts the listed pool", base.license.any, 4);
-  eq("facets: per licence family", `${base.license["public-domain"]},${base.license["cc-by"]}`, "2,2");
+  eq("facets: per license family", `${base.license["public-domain"]},${base.license["cc-by"]}`, "2,2");
   eq("facets: switch counts the list with it on", base.noAttr, 2);
   eq("facets: commercial switch", base.commercialOnly, 3);
   eq("facets: status switch counts that status", `${base.active},${base.review},${base.deprecated}`, "3,1,1");
@@ -1207,7 +1207,7 @@ await section("block at line 1018", async () => {
   const cats = [{ id: "audio", name: "Audio" }, { id: "animation", name: "Animation" }, { id: "3d", name: "3D" }];
   eq("404: a mistyped category finds the category", closestEntries("audoi", cats)[0]?.id, "audio");
   const guides = [{ id: "licenses", name: "Licenses" }, { id: "fonts", name: "Fonts" }];
-  eq("404: a British spelling finds the guide", closestEntries("licences", guides)[0]?.id, "licenses");
+  eq("404: a British spelling finds the guide", closestEntries("licenses", guides)[0]?.id, "licenses");
 });
 eq("identical strings are 1", similarity("kenney", "kenney"), 1);
 eq("disjoint strings are 0", similarity("abc", "xyz"), 0);
@@ -1219,9 +1219,9 @@ const guessPool = [
 eq("404 guesses closest first", closestEntries("kenny-ui-pack", guessPool)[0].id, "kenney-ui-pack");
 eq("404 guesses drop weak matches", closestEntries("kenny-ui-pack", guessPool).some((e) => e.id === "freesound"), false);
 eq("404 guesses respect limit", closestEntries("kenney-ui", guessPool, { limit: 1 }).length, 1);
-// #109: the empty search state reuses the same guesses for a misspelt publisher.
-eq("did you mean: misspelt publisher", closestEntries(slugOf("quaternious"), [...guessPool, { id: "quaternius", name: "Quaternius" }]).map((e) => e.name).includes("Quaternius"), true);
-eq("did you mean: misspelt kenney", closestEntries(slugOf("kenny"), guessPool).some((e) => /kenney/i.test(e.name)), true);
+// #109: the empty search state reuses the same guesses for a misspelled publisher.
+eq("did you mean: misspelled publisher", closestEntries(slugOf("quaternious"), [...guessPool, { id: "quaternius", name: "Quaternius" }]).map((e) => e.name).includes("Quaternius"), true);
+eq("did you mean: misspelled kenney", closestEntries(slugOf("kenny"), guessPool).some((e) => /kenney/i.test(e.name)), true);
 
 /* check-links: flags and API failures (#82) -------------------------------- */
 eq("stale-days default", staleDaysFrom(["node", "x"]).days, 365);
@@ -1368,11 +1368,11 @@ await section("block at line 1173", async () => {
 // Site refresh: thumbnail rules.
 import { afterFailure, filmstripPick, imageUrlFromHtml, isPrivateHost, needsFetch, previewCredit, previewEligibility, publisherKey, safeImageUrl, sharedImageIds, sniffImage, webpSize } from "./thumbs.mjs";
 eq("thumbs: CC0 active itch page is eligible", previewEligibility({ license: "CC0", status: "active", url: "https://kaylousberg.itch.io/block-bits" }).ok, true);
-eq("thumbs: custom licence refused", previewEligibility({ license: "custom", status: "active", url: "https://x.itch.io/a" }).reason, "licence custom is not in the preview allowlist");
-eq("thumbs: needs-review refused before licence", previewEligibility({ license: "custom", status: "needs-review", url: "https://x.itch.io/a" }).reason, "status is needs-review");
+eq("thumbs: custom license refused", previewEligibility({ license: "custom", status: "active", url: "https://x.itch.io/a" }).reason, "license custom is not in the preview allowlist");
+eq("thumbs: needs-review refused before license", previewEligibility({ license: "custom", status: "needs-review", url: "https://x.itch.io/a" }).reason, "status is needs-review");
 eq("thumbs: github host skipped", previewEligibility({ license: "MIT", status: "active", url: "https://github.com/a/b" }).reason, "host github.com is skipped");
 eq("thumbs: preview url overrides host only", previewEligibility({ license: "MIT", status: "active", url: "https://github.com/a/b", preview: "https://a.b/c.png" }).ok, true);
-eq("thumbs: preview url cannot override licence", previewEligibility({ license: "custom", status: "active", url: "https://a.b/", preview: "https://a.b/c.png" }).ok, false);
+eq("thumbs: preview url cannot override license", previewEligibility({ license: "custom", status: "active", url: "https://a.b/", preview: "https://a.b/c.png" }).ok, false);
 eq("thumbs: preview none", previewEligibility({ license: "CC0", status: "active", url: "https://a.b/", preview: "none" }).reason, "preview: none");
 eq("thumbs: og:image property-first", imageUrlFromHtml('<meta property="og:image" content="https://i.x/a.png?w=1&amp;h=2">', "https://x/"), "https://i.x/a.png?w=1&h=2");
 eq("thumbs: og:image content-first", imageUrlFromHtml('<meta content="/img/a.jpg" property="og:image">', "https://x.y/p/"), "https://x.y/img/a.jpg");
@@ -1394,8 +1394,8 @@ await section("block at line 1201", async () => {
   eq("thumbs: a missing shared map is empty", manifestChanges({ thumbs: { a: rec } }, { thumbs: { a: rec }, shared: {} }), 0);
 });
 eq("thumbs: needsFetch no record", needsFetch(undefined, { license: "CC0", today: "2026-10-23" }), true);
-eq("thumbs: needsFetch fresh same licence", needsFetch({ fetched: "2026-09-01", license: "CC0" }, { license: "CC0", today: "2026-10-23" }), false);
-eq("thumbs: needsFetch licence changed", needsFetch({ fetched: "2026-09-01", license: "CC0" }, { license: "CC-BY-4.0", today: "2026-10-23" }), true);
+eq("thumbs: needsFetch fresh same license", needsFetch({ fetched: "2026-09-01", license: "CC0" }, { license: "CC0", today: "2026-10-23" }), false);
+eq("thumbs: needsFetch license changed", needsFetch({ fetched: "2026-09-01", license: "CC0" }, { license: "CC-BY-4.0", today: "2026-10-23" }), true);
 eq("thumbs: needsFetch stale", needsFetch({ fetched: "2026-01-01", license: "CC0" }, { license: "CC0", today: "2026-10-23" }), true);
 eq("thumbs: needsFetch force", needsFetch({ fetched: "2026-10-20", license: "CC0" }, { license: "CC0", today: "2026-10-23", force: true }), true);
 const recA = { source: "https://a.example/", image: "https://a.example/og.png", fetched: "2026-10-20", license: "CC0" };
@@ -1444,7 +1444,7 @@ eq("thumbs: tools need a pinned preview", previewEligibility({ license: "GPL-3.0
 eq("thumbs: fonts need a pinned preview", previewEligibility({ license: "SIL OFL", status: "active", category: "fonts", url: "https://rsms.me/inter/" }).reason.startsWith("category fonts:"), true);
 eq("thumbs: a pinned preview admits a tool", previewEligibility({ license: "MIT", status: "active", category: "tools", url: "https://ldtk.io/", preview: "https://ldtk.io/shot.png" }).ok, true);
 eq("thumbs: 3d page image is the asset", previewEligibility({ license: "CC0", status: "active", category: "3d", url: "https://x.itch.io/a" }).ok, true);
-eq("thumbs: CC-BY without a creator refused", previewEligibility({ license: "CC-BY-4.0", status: "active", category: "audio", url: "https://x.itch.io/a" }).reason, "licence CC-BY-4.0 needs a creator to credit; set attribution_string or publisher");
+eq("thumbs: CC-BY without a creator refused", previewEligibility({ license: "CC-BY-4.0", status: "active", category: "audio", url: "https://x.itch.io/a" }).reason, "license CC-BY-4.0 needs a creator to credit; set attribution_string or publisher");
 eq("thumbs: CC-BY with attribution_string admitted", previewEligibility({ license: "CC-BY-4.0", status: "active", category: "audio", url: "https://x.itch.io/a", attribution_string: "Sound by X" }).ok, true);
 await section("block at line 1263", async () => {
   const t = { path: "thumbs/x.webp", width: 640, height: 400 };
@@ -1474,7 +1474,7 @@ eq("cards: limits", `${CARD_LIMIT}/${LIST_LIMIT}`, "6/8");
 has("cards: img with dimensions and lazy", thumbHtml({ ...cardBase, thumb: { path: "thumbs/x.webp", width: 640, height: 400 } }, "../../"), '<img class="entry-thumb-img" src="../../thumbs/x.webp" width="640" height="400" alt="" loading="lazy" decoding="async">');
 has("cards: tile when no thumb", thumbHtml(cardBase, ""), 'class="entry-tile" data-cat="3d"');
 has("cards: tile carries name", tileHtml({ ...cardBase, name: "A <b>" }), "A &lt;b&gt;");
-has("cards: tile note names licence", tileHtml(cardBase, "3D"), '<span class="entry-tile-note">3D · CC0</span>');
+has("cards: tile note names license", tileHtml(cardBase, "3D"), '<span class="entry-tile-note">3D · CC0</span>');
 has("cards: card view attribute", entryCardHtml(cardBase, { root: "", repo: "https://r", now: Date.parse("2026-10-23"), view: "cards" }), '<article class="entry-card" data-view="cards"');
 has("cards: root-relative entry link", entryCardHtml(cardBase, { root: "../../", repo: "https://r", now: 0, view: "list" }), 'href="../../entry/x/"');
 has("cards: lead and trail slots", entryCardHtml(cardBase, { root: "", repo: "https://r", now: 0, view: "list", lead: '<p class="pick-need">Need</p>', trail: "<p>Why</p>" }), '<p class="pick-need">Need</p>');
@@ -1503,7 +1503,7 @@ await section("block at line 1311", async () => {
   has("category page: count and blurb", html, "1 source · Models, scans, PBR textures");
   has("category page: search link back", html, 'href="../../?cat=3d#catalog"');
   eq("category page: no more link", html.includes("group-more"), false);
-  has("category page: footer credit line", html, "Preview images belong to their publishers and are shown under each entry's licence.");
+  has("category page: footer credit line", html, "Preview images belong to their publishers and are shown under each entry's license.");
   has("category page: loads the view toggle module", html, '<script type="module" src="../../category.js"></script>');
   eq("category page: page checks pass", checkPage(html, { file: "category/3d/index.html", kindOf: () => "file" }).join(), "");
   const side = categoryPageHtml({ cat: "3d", meta: { label: "3D", blurb: "b", view: "cards" }, entries: [cardBase], site: { title: "T", tagline: "t", siteUrl: "https://s/", repo: "https://r" }, stamp: "2026-10-23", total: 5, hasCard: false, now: 0, categories: [{ id: "3d", label: "3D", n: 1 }, { id: "audio", label: "Audio", n: 4 }] });
@@ -1512,7 +1512,7 @@ await section("block at line 1311", async () => {
   has("category sidebar: All counts the catalog", side, 'All <span class="chip-count">5</span>');
   has("category page: filters wait for the script", side, '<div class="page-filters" id="page-filters" hidden>');
   has("category page: header search counts sources", side, 'placeholder="Search 5 sources…"');
-  has("card: licence terms for the page filter", side, 'data-commercial="true" data-credit="');
+  has("card: license terms for the page filter", side, 'data-commercial="true" data-credit="');
   eq("category sidebar: page checks pass", checkPage(side, { file: "category/3d/index.html", kindOf: () => "file" }).join(), "");
 });
 has("sitemap: category pages", sitemapXml({ site: { siteUrl: "https://s/" }, entries: [], stacks: [], stamp: "2026-10-23", categories: [{ id: "3d", lastmod: "2026-10-23" }] }), "<loc>https://s/category/3d/</loc>");
@@ -1525,7 +1525,7 @@ await section("block at line 1330", async () => {
   const nine = Array.from({ length: 9 }, (_, i) => ({ id: `e${i}`, name: `E${i}`, thumb: { path: `thumbs/e${i}.webp`, width: 640, height: 400 } }));
   const strip = filmstripHtml(nine, { root: "" });
   eq("filmstrip: first three eager, rest lazy", `${(strip.match(/loading="eager"/g) || []).length}/${(strip.match(/loading="lazy"/g) || []).length}`, "3/6");
-  has("filmstrip: labelled list", strip, '<ul class="filmstrip" aria-label="A few of the assets inside">');
+  has("filmstrip: labeled list", strip, '<ul class="filmstrip" aria-label="A few of the assets inside">');
 });
 
 // Site refresh: entry page strip and actions; stack picks as cards.
@@ -1542,10 +1542,10 @@ await section("block at line 1338", async () => {
   eq("entry page: the source is the only primary button", (html.match(/class="btn"/g) || []).length, 2);
   has("entry page: shortlist toggle beside it", html, 'class="btn-ghost shortlist-toggle" data-shortlist="x"');
   has("entry page: copy link waits for the script", html, '<button type="button" class="btn-ghost" id="copy-page-link" hidden>Copy link</button>');
-  has("entry page: facts and actions in the aside", html, '<aside class="entry-aside" aria-label="Licence and actions">');
+  has("entry page: facts and actions in the aside", html, '<aside class="entry-aside" aria-label="License and actions">');
   has("entry page: links its JSON record", html, '<link rel="alternate" type="application/json" title="X Pack as JSON" href="index.json" />');
   has("entry page: JSON link for people too", html, '<a href="index.json" type="application/json">This entry as JSON</a>');
-  has("entry page: footer credit line", html, "Preview images belong to their publishers and are shown under each entry's licence.");
+  has("entry page: footer credit line", html, "Preview images belong to their publishers and are shown under each entry's license.");
   eq("entry page: no strip without thumb", entryPageHtml({ ...common, entry: cardBase }).includes("entry-strip"), false);
   eq("entry page: page checks pass with strip", checkPage(html, { file: "entry/x/index.html", kindOf: () => "file" }).join(), "");
 });
@@ -1555,7 +1555,7 @@ await section("block at line 1354", async () => {
   has("stack page: pick need leads the card", html, '<p class="pick-need">Tiles</p>');
   has("stack page: pick reason trails the card", html, '<p class="pick-why">Why <em>a</em>.</p>');
   has("stack page: pick list is the card grid", html, '<ul class="pick-list entry-list">');
-  has("stack page: footer credit line", html, "Preview images belong to their publishers and are shown under each entry's licence.");
+  has("stack page: footer credit line", html, "Preview images belong to their publishers and are shown under each entry's license.");
 });
 
 // Final review: heading levels never skip on category and stack pages.
@@ -1630,7 +1630,8 @@ await section("guide renderer", async () => {
   eq("guide: title comes from the h1", g.title, "Title");
   eq("guide: first paragraph", g.firstParagraph, "Intro **bold**.");
   has("guide: heading id matches GitHub", g.html, '<h2 id="cc-by--friends">');
-  eq("guide: slug helper", headingSlug("Licence of contributions"), "licence-of-contributions");
+  has("guide: a kept anchor line is passed through", renderGuide('# T\n\n<a id="old-name"></a>\n\n## New name\n', { file: "docs/x.md", resolve: (h) => ({ href: h }) }).html, '<a id="old-name"></a>');
+  eq("guide: slug helper", headingSlug("License of contributions"), "license-of-contributions");
   has("guide: table header", g.html, '<th scope="col">A</th>');
   has("guide: pipe inside code stays in its cell", g.html, "<td><code>x|y</code></td>");
   has("guide: blockquote", g.html, "<blockquote><p>quoted</p></blockquote>");
@@ -1667,7 +1668,7 @@ await section("new-entry --from-issue (scaffold.mjs)", async () => {
     "### Publisher URL", "", "https://sounds.example/pack", "",
     "### Category", "", "audio", "",
     "### License as stated on the live page", "", "CC-BY-4.0", "",
-    "### Licence quote and date", "", 'Live licence page (2026-10-30): "Use it in games, credit Sound Co."', "",
+    "### License quote and date", "", 'Live license page (2026-10-30): "Use it in games, credit Sound Co."', "",
     "### Commercial / game use", "", "Explicitly allowed", "",
     "### Credit required?", "", "Yes", "",
     "### Credit line as the source words it", "", "Sounds by Sound Co.", "",
@@ -1682,7 +1683,7 @@ await section("new-entry --from-issue (scaffold.mjs)", async () => {
   eq("from-issue: the draft parses", parsed.errors.join(" | "), "");
   const m = parsed.meta;
   eq("from-issue: name with quotes survives", m.name, 'Sound "Pack" One');
-  eq("from-issue: licence in the vocabulary is kept", m.license, "CC-BY-4.0");
+  eq("from-issue: license in the vocabulary is kept", m.license, "CC-BY-4.0");
   eq("from-issue: SPDX filled from the vocabulary", m.license_spdx, "CC-BY-4.0");
   eq("from-issue: commercial from the dropdown", m.commercial, true);
   eq("from-issue: credit from the dropdown", m.attribution_required, true);
@@ -1690,42 +1691,42 @@ await section("new-entry --from-issue (scaffold.mjs)", async () => {
   eq("from-issue: verified is the quote's date", m.verified, "2026-10-30");
   eq("from-issue: always starts needs-review", m.status, "needs-review");
   eq("from-issue: no warnings for a clean form", warnings.length, 0);
-  has("from-issue: the quote is the Evidence line", parsed.body, '- Reported in #42: Live licence page (2026-10-30): "Use it in games, credit Sound Co."');
+  has("from-issue: the quote is the Evidence line", parsed.body, '- Reported in #42: Live license page (2026-10-30): "Use it in games, credit Sound Co."');
   has("from-issue: a publisher submission is noted", parsed.body, "Submitted by the publisher (#42).");
   eq("from-issue: no unknown keys", checkKnownKeys("d.md", m).length, 0);
   has("from-issue: validate fails until lists are filled", checkEntryBasics("catalog/audio/sound-pack-one.md", m, parsed.body, { stem: "sound-pack-one", dirName: "audio", categories: new Set(["audio"]), readmeText: "(sound-pack-one.md)", today: "2026-11-03" }).join(" "), "missing/empty: subcategories, tags");
-  const odd = entryFromIssue(template, { ...form, "License as stated on the live page": "Royalty free!", "Commercial / game use": "maybe", "Licence quote and date": "no date here" }, { id: "x", issue: 7, today: "2026-11-03", vocab });
+  const odd = entryFromIssue(template, { ...form, "License as stated on the live page": "Royalty free!", "Commercial / game use": "maybe", "License quote and date": "no date here" }, { id: "x", issue: 7, today: "2026-11-03", vocab });
   const om = parseFrontmatter(odd.text).meta;
-  eq("from-issue: an unknown licence becomes unknown", om.license, "unknown");
+  eq("from-issue: an unknown license becomes unknown", om.license, "unknown");
   eq("from-issue: no SPDX for unknown", om.license_spdx, undefined);
   eq("from-issue: an unexpected dropdown answer is unknown", om.commercial, "unknown");
   eq("from-issue: no quote date means verified today", om.verified, "2026-11-03");
   eq("from-issue: both problems are warned about", odd.warnings.length, 2);
 });
 
-/* PR licence-field summary (licence-diff.mjs) ------------------------------ */
-await section("PR licence-field summary (licence-diff.mjs)", async () => {
-  const { licenceChanges, licenceDiffMarkdown, newestEvidenceLine } = await import("./licence-diff.mjs");
+/* PR license-field summary (licence-diff.mjs) ------------------------------ */
+await section("PR license-field summary (licence-diff.mjs)", async () => {
+  const { licenseChanges, licenseDiffMarkdown, newestEvidenceLine } = await import("./licence-diff.mjs");
   const before = { id: "a", license: "CC-BY", commercial: true, attribution_required: true, status: "active", verified: "2026-01-01", tags: ["x"] };
   const after = { ...before, license: "CC0", attribution_required: false, verified: "2026-11-01", tags: ["y"] };
-  const ch = licenceChanges(before, after);
-  eq("licence diff: only licence fields, in order", ch.map((c) => c.field).join(","), "license,attribution_required,verified");
-  eq("licence diff: old and new values", `${ch[0].before}>${ch[0].after}`, "CC-BY>CC0");
-  eq("licence diff: booleans as text", ch[1].after, "false");
-  eq("licence diff: an added entry lists its set fields", licenceChanges(null, after).map((c) => c.field).join(","), "status,license,commercial,attribution_required,verified");
-  eq("licence diff: no change, no rows", licenceChanges(before, { ...before, tags: ["z"] }).length, 0);
+  const ch = licenseChanges(before, after);
+  eq("license diff: only license fields, in order", ch.map((c) => c.field).join(","), "license,attribution_required,verified");
+  eq("license diff: old and new values", `${ch[0].before}>${ch[0].after}`, "CC-BY>CC0");
+  eq("license diff: booleans as text", ch[1].after, "false");
+  eq("license diff: an added entry lists its set fields", licenseChanges(null, after).map((c) => c.field).join(","), "status,license,commercial,attribution_required,verified");
+  eq("license diff: no change, no rows", licenseChanges(before, { ...before, tags: ["z"] }).length, 0);
   const body = "Intro (2027-01-01).\n\n## Evidence\n\n- Page (2026-01-01): \"old\"\n- [Release](https://x.example/2030-01-01) (2026-11-01): \"CC0\"\n\n## Notes\n\n- 2028-01-01 later note\n";
-  eq("licence diff: newest Evidence line, URL dates and other sections ignored", newestEvidenceLine(body), '- [Release](https://x.example/2030-01-01) (2026-11-01): "CC0"');
-  eq("licence diff: no Evidence section", newestEvidenceLine("Nothing."), null);
-  const md = licenceDiffMarkdown([
+  eq("license diff: newest Evidence line, URL dates and other sections ignored", newestEvidenceLine(body), '- [Release](https://x.example/2030-01-01) (2026-11-01): "CC0"');
+  eq("license diff: no Evidence section", newestEvidenceLine("Nothing."), null);
+  const md = licenseDiffMarkdown([
     { file: "catalog/2d/a.md", change: "modified", fields: ch, evidence: "- quote with | pipe and `tick` (2026-11-01)" },
     { file: "catalog/2d/b.md", change: "modified", fields: [], evidence: null },
   ]);
-  has("licence diff: table counts changed entries only", md, "1 entry changed.");
-  has("licence diff: a row per field", md, "| `catalog/2d/a.md` | license | `CC-BY` | `CC0` |");
-  has("licence diff: pipes are escaped and backticks neutralised", md, "quote with \\| pipe and 'tick'");
-  lacks("licence diff: unchanged entries are left out", md, "b.md");
-  has("licence diff: nothing changed", licenceDiffMarkdown([]), "No licence field changed");
+  has("license diff: table counts changed entries only", md, "1 entry changed.");
+  has("license diff: a row per field", md, "| `catalog/2d/a.md` | license | `CC-BY` | `CC0` |");
+  has("license diff: pipes are escaped and backticks neutralized", md, "quote with \\| pipe and 'tick'");
+  lacks("license diff: unchanged entries are left out", md, "b.md");
+  has("license diff: nothing changed", licenseDiffMarkdown([]), "No license field changed");
 });
 
 /* closed vocabularies stay in step (#222) ----------------------------------- */
@@ -1810,7 +1811,7 @@ await section("catalog ordering, grouping and chip counts (search.mjs, used by a
   eq("order: a search ranks by score, ties by name, and drops non-matches", ids(searched.list), "bca");
   eq("order: a search under the name sort is ranked", searched.ranked, true);
   eq("order: a search under another sort keeps that sort", ids(run({ sort: "verified" }, { score: (e) => scores[e.id], hasQuery: true }).list), "cab");
-  eq("order: licence sort puts unknown rank last", ids(run({ sort: "license" }).list), "abcd");
+  eq("order: license sort puts unknown rank last", ids(run({ sort: "license" }).list), "abcd");
   eq("order: verified sort is newest first, undated last", ids(run({ sort: "verified" }).list), "cdab");
   eq("order: added sort is newest first, undated last", ids(run({ sort: "added" }).list), "badc");
   eq("order: unknown sort falls back to name", ids([...E].sort(sorterFor({ sort: "nope", engine: "any" }))), "abcd");
@@ -2108,7 +2109,7 @@ await section("safe-fetch", async () => {
 
 /* CI helper scripts (#237) ------------------------------------------------ */
 await section("CI helper scripts (#237)", async () => {
-  const { changedEntries, diffRows, licenceDiffMarkdown } = await import("./licence-diff.mjs");
+  const { changedEntries, diffRows, licenseDiffMarkdown } = await import("./licence-diff.mjs");
   const z = ["A", "catalog/2d/new.md", "M", "catalog/2d/mod.md", "D", "catalog/audio/gone.md", "T", "catalog/3d/typed.md", "M", "catalog/2d/_draft.md", "M", "catalog/README.md", "A", "catalog/.hidden/x.md", "M", "catalog/2d/README.md", "M", "docs/other.md"].join("\0") + "\0";
   const ch = changedEntries(z);
   eq("pr-diff: A/M/D/T entry rows kept in order", ch.map((c) => `${c.status} ${c.file}`).join(", "), "A catalog/2d/new.md, M catalog/2d/mod.md, D catalog/audio/gone.md, T catalog/3d/typed.md");
@@ -2122,7 +2123,7 @@ await section("CI helper scripts (#237)", async () => {
   eq("pr-diff: an added file has no base read", reads.includes("before catalog/2d/new.md"), false);
   eq("pr-diff: a removed file has no working read", reads.includes("after catalog/audio/gone.md"), false);
   eq("pr-diff: change labels", rows.map((r) => r.change).join(), "added,modified,removed,modified");
-  eq("pr-diff: modified licence is a field change", JSON.stringify(rows[1].fields[0]), '{"field":"license","before":"CC0","after":"MIT"}');
+  eq("pr-diff: modified license is a field change", JSON.stringify(rows[1].fields[0]), '{"field":"license","before":"CC0","after":"MIT"}');
   eq("pr-diff: unchanged type change has no fields", rows[3].fields.length, 0);
   const { baseArg } = await import("../pr-diff.mjs");
   eq("pr-diff: a sha base is accepted", baseArg(["--base", "abc1234"]), "abc1234");
@@ -2135,19 +2136,19 @@ await section("CI helper scripts (#237)", async () => {
   try { baseArg(["--bsae", "abc1234"]); } catch (e) { unknownFlag = e.message; }
   has("pr-diff: a mistyped flag is an error", unknownFlag, "Unknown option '--bsae'");
 
-  const one = licenceDiffMarkdown([{ file: "catalog/a.md", change: "added", fields: [{ field: "tags", before: null, after: "a, b" }], evidence: null }]);
-  has("licence diff: one entry", one, "1 entry changed.");
-  has("licence diff: added label", one, "`catalog/a.md` (added)");
-  const two = licenceDiffMarkdown([
+  const one = licenseDiffMarkdown([{ file: "catalog/a.md", change: "added", fields: [{ field: "tags", before: null, after: "a, b" }], evidence: null }]);
+  has("license diff: one entry", one, "1 entry changed.");
+  has("license diff: added label", one, "`catalog/a.md` (added)");
+  const two = licenseDiffMarkdown([
     { file: "catalog/a.md", change: "removed", fields: [{ field: "license", before: "a|b `c`", after: null }], evidence: "x" },
     { file: "catalog/b.md", change: "modified", fields: [{ field: "limits", before: null, after: "y".repeat(200) }], evidence: null },
   ]);
-  has("licence diff: two entries", two, "2 entries changed.");
-  has("licence diff: removed label", two, "`catalog/a.md` (removed)");
-  has("licence diff: pipe and backtick escaped", two, "`a\\|b 'c'`");
-  has("licence diff: long cell truncated to 160", two, `\`${"y".repeat(159)}…\``);
-  const { licenceChanges } = await import("./licence-diff.mjs");
-  eq("licence diff: an array value is joined", licenceChanges({ license: ["MIT", "CC0"] }, {})[0]?.before, "MIT, CC0");
+  has("license diff: two entries", two, "2 entries changed.");
+  has("license diff: removed label", two, "`catalog/a.md` (removed)");
+  has("license diff: pipe and backtick escaped", two, "`a\\|b 'c'`");
+  has("license diff: long cell truncated to 160", two, `\`${"y".repeat(159)}…\``);
+  const { licenseChanges } = await import("./licence-diff.mjs");
+  eq("license diff: an array value is joined", licenseChanges({ license: ["MIT", "CC0"] }, {})[0]?.before, "MIT, CC0");
 
   const { sniffImage } = await import("./thumbs.mjs");
   const pad = (head) => Buffer.from([...head, ...Array(16).fill(0)]);
@@ -2313,11 +2314,11 @@ await section("reject branches and the guide page (#266)", async () => {
   const { passesFilters, SORTS } = await import("./search.mjs");
   const open = { active: true, review: true, deprecated: true, commercialOnly: false, noAttr: false, perspective: "any", license: "any", engine: "any", format: "any" };
   eq("filters: a perspective mismatch is rejected", passesFilters({ status: "active", camera_perspective: "side" }, { ...open, perspective: "top-down" }), false);
-  eq("filters: a licence-family mismatch is rejected", passesFilters({ status: "active", licenseFamily: "cc0" }, { ...open, license: "cc-by" }), false);
+  eq("filters: a license-family mismatch is rejected", passesFilters({ status: "active", licenseFamily: "cc0" }, { ...open, license: "cc-by" }), false);
   eq("filters: matching perspective and family pass", passesFilters({ status: "active", camera_perspective: "side", licenseFamily: "cc0" }, { ...open, perspective: "side", license: "cc0" }), true);
   const b = { name: "B", license: "CC0", licenseRank: 0, verified: "2026-10-01" };
   const a = { name: "A", license: "CC0", licenseRank: 0, verified: "2026-10-01" };
-  eq("sorts: licence ties break by name", [b, a].sort(SORTS.license).map((e) => e.name).join(), "A,B");
+  eq("sorts: license ties break by name", [b, a].sort(SORTS.license).map((e) => e.name).join(), "A,B");
   eq("sorts: verified ties break by name", [b, a].sort(SORTS.verified).map((e) => e.name).join(), "A,B");
 
   const { isPrivateAddress, refusalFor } = await import("./safe-fetch.mjs");
@@ -2352,7 +2353,7 @@ await section("reject branches and the guide page (#266)", async () => {
   has("guide toc: links each h2", guideTocHtml(three), '<li><a href="#b">B c</a></li>');
   has("guide toc: keeps entities", guideTocHtml(three), '<a href="#d">D &amp; E</a>');
   eq("guide toc: none under three headings", guideTocHtml('<h2 id="a">A</h2><h2 id="b">B</h2>'), "");
-  has("guide page: toc beside a long guide", page({ rendered: { title: "T", firstParagraph: "p", html: three } }), '<nav class="guide-toc" aria-labelledby="toc-title">');
+  has("guide page: toc beside a long guide", page({ rendered: { title: "T", firstParagraph: "p", html: three } }), '<nav class="guide-toc" aria-labeledby="toc-title">');
 
   const { plainText } = await import("./guide-render.mjs");
   eq("plainText: links and emphasis stripped", plainText("See **[the guide](a.md)** and `code`\n now"), "See the guide and code now");
@@ -2399,7 +2400,7 @@ await section("thumbs run planner and settler (#264)", async () => {
   {
     const manifest = { thumbs: { a: rec("a"), gone: rec("gone") } };
     const plan = planRun({ entries: [entry("a", { license: "custom" })], manifest, fileExists: all, opts, today });
-    eq("thumbs plan: a licence changed to custom loses its record before any fetch", "a" in plan.thumbs, false);
+    eq("thumbs plan: a license changed to custom loses its record before any fetch", "a" in plan.thumbs, false);
     eq("thumbs plan: an entry no longer in the catalog is removed", plan.summary.removed.map((r) => r.id).sort().join(), "a,gone");
     const { changed } = settleRun({ manifest, thumbs: plan.thumbs, shared: plan.shared, pending: new Map(), summary: plan.summary });
     eq("thumbs plan: the removals count as changes", changed, 2);
@@ -2473,7 +2474,7 @@ await section("one filter table (#252) and the freshness filter (#271)", async (
   const at = (days) => new Date(now - days * 86400000).toISOString().slice(0, 10);
   const open = { ...FILTER_DEFAULTS, deprecated: true };
   const pass = (verified, fresh) => passesFilters({ status: "active", verified }, { ...open, fresh }, {}, now);
-  eq("fresh: 6m keeps a licence read on the last allowed day", pass(at(FRESH_DAYS["6m"]), "6m"), true);
+  eq("fresh: 6m keeps a license read on the last allowed day", pass(at(FRESH_DAYS["6m"]), "6m"), true);
   eq("fresh: 6m drops one read a day earlier", pass(at(FRESH_DAYS["6m"] + 1), "6m"), false);
   eq("fresh: 12m keeps that one", pass(at(FRESH_DAYS["6m"] + 1), "12m"), true);
   eq("fresh: 12m drops past the aging band", pass(at(FRESH_DAYS["12m"] + 1), "12m"), false);
@@ -2498,8 +2499,8 @@ await section("homepage chrome from shared.mjs (#253)", async () => {
   lacks("footer without repo does not", siteFooterHtml({ root: "", stamp: "s", total: 1 }), "Contribute on GitHub");
 });
 
-/* client behaviour, pure parts (#263) -------------------------------------- */
-await section("client behaviour, pure parts (#263)", async () => {
+/* client behavior, pure parts (#263) -------------------------------------- */
+await section("client behavior, pure parts (#263)", async () => {
   const { activeFilterChips, FILTER_DEFAULTS: D } = await import("./search.mjs");
   const labels = { license: { "cc-by": "CC BY" }, category: { "2d": "2D" } };
   eq("chips: the default state has none", activeFilterChips({ ...D }, D, labels).length, 0);
@@ -2507,8 +2508,8 @@ await section("client behaviour, pure parts (#263)", async () => {
   eq("chips: a search gives one chip", q.map((c) => `${c.key}=${c.label}`).join(), "q=search: x");
   eq("chips: the search chip is not a filter", q.filter((c) => c.key !== "q").length, 0);
   eq("chips: active off reads hiding active", activeFilterChips({ ...D, active: false }, D, labels)[0].label, "hiding active");
-  eq("chips: a known licence uses its label", activeFilterChips({ ...D, license: "cc-by" }, D, labels)[0].label, "licence: CC BY");
-  eq("chips: an unknown licence shows as written", activeFilterChips({ ...D, license: "odd" }, D, labels)[0].label, "licence: odd");
+  eq("chips: a known license uses its label", activeFilterChips({ ...D, license: "cc-by" }, D, labels)[0].label, "license: CC BY");
+  eq("chips: an unknown license shows as written", activeFilterChips({ ...D, license: "odd" }, D, labels)[0].label, "license: odd");
   eq("chips: the category comes first", activeFilterChips({ ...D, category: "2d", noAttr: true }, D, labels).map((c) => c.key).join(), "category,noAttr");
 
   const { parseShortlist, backLinkHref } = await import("./client-state.mjs");
@@ -2626,7 +2627,7 @@ await section("validateRepo fixture repos (#348)", async () => {
     "site/license-vocabulary.json": vocab,
     "site/value-aliases.json": siteFile("value-aliases.json"),
     "site/format-vocabulary.json": siteFile("format-vocabulary.json"),
-    "docs/licenses.md": `# Licences\n\n${Object.keys(vocab.licenses).join(", ")}\n`,
+    "docs/licenses.md": `# Licenses\n\n${Object.keys(vocab.licenses).join(", ")}\n`,
     "docs/ai-assets.md": "# AI-generated assets\n",
     "docs/review-ledger.md": "# Review ledger\n\n## 2026-12-07 (Fixture run)\n",
     "README.md": `# Fixture\n\n![sources](https://img.shields.io/badge/sources-2-blue)\n\nBrowse 2 sources.\n\n${countRows((c) => `[catalog/${c}/](catalog/${c}/)`)}`,
@@ -2667,7 +2668,7 @@ await section("validateRepo fixture repos (#348)", async () => {
     delete v.licenses.CC0;
     f["site/license-vocabulary.json"] = v;
   }, 'PREVIEW_LICENSES has "CC0", which is not in site/license-vocabulary.json');
-  fails("checkLicenceGuide", (f) => { f["docs/licenses.md"] = "# Licences\n"; }, 'docs/licenses.md does not mention the licence value "CC0"');
+  fails("checkLicenseGuide", (f) => { f["docs/licenses.md"] = "# Licenses\n"; }, 'docs/licenses.md does not mention the license value "CC0"');
   fails("duplicate id", (f) => { f["catalog/tools/alpha.md"] = entry("alpha", "tools", "pipeline"); },
     'duplicate id "alpha": catalog/audio/alpha.md and catalog/tools/alpha.md');
   fails("checkPublisherConsistency", (f) => {
@@ -2682,7 +2683,7 @@ await section("validateRepo fixture repos (#348)", async () => {
   }, 'stacks/fixture-stack.md:14: pick "alpha" is deprecated');
   fails("checkCategoryReadmeRows", (f) => { f["catalog/audio/README.md"] = f["catalog/audio/README.md"].replace("| CC0 | yes |", "| MIT | yes |"); },
     'catalog/audio/README.md row for "alpha" does not carry its license "CC0"');
-  fails("checkComparisonLicences", (f) => { f["catalog/audio/README.md"] += "\n| Need | Take | Licence |\n| --- | --- | --- |\n| Clicks | [alpha](alpha.md) | MIT |\n"; },
+  fails("checkComparisonLicenses", (f) => { f["catalog/audio/README.md"] += "\n| Need | Take | License |\n| --- | --- | --- |\n| Clicks | [alpha](alpha.md) | MIT |\n"; },
     'comparison row says "MIT" but catalog/audio/alpha.md has license "CC0"');
   fails("checkAiGuide", (f) => { f["catalog/audio/alpha.md"] = entry("alpha", "audio", "sfx").replace("tags: [click]", "tags: [click, ai-generated]"); },
     "docs/ai-assets.md does not link catalog/audio/alpha.md, which is tagged ai-generated");
@@ -2729,8 +2730,8 @@ await section("shortlist owes and view actions (#110)", async () => {
   for (const id of ["shortlist-owes", "view-actions", "copy-view-link"]) has(`homepage has #${id}`, tpl, `id="${id}"`);
 });
 
-/* link check: manual hosts and licence pages (#89) ------------------------- */
-await section("link check: manual hosts and licence pages (#89)", async () => {
+/* link check: manual hosts and license pages (#89) ------------------------- */
+await section("link check: manual hosts and license pages (#89)", async () => {
   const { manualHostReason, evidenceUrls } = await import("./link-check.mjs");
   const hosts = { "fab.com": "403 to scripts", "earthdata.nasa.gov": "403" };
   eq("manual host: www. is ignored", manualHostReason("https://www.fab.com/listings/x", hosts), "403 to scripts");
@@ -2738,7 +2739,7 @@ await section("link check: manual hosts and licence pages (#89)", async () => {
   eq("manual host: a lookalike does not", manualHostReason("https://notfab.com/x", hosts), null);
   eq("manual host: a sibling of a listed subdomain does not", manualHostReason("https://www.nasa.gov/x", hosts), null);
   eq("manual host: not a URL", manualHostReason("nope", hosts), null);
-  const ev = "## Evidence\n- Licence page (2026-09-01): https://x.test/licence. \"CC0\"\n- Repo LICENSE (2026-09-01): <https://github.com/o/r/blob/main/LICENSE>\n- Again: https://x.test/licence";
+  const ev = "## Evidence\n- License page (2026-09-01): https://x.test/licence. \"CC0\"\n- Repo LICENSE (2026-09-01): <https://github.com/o/r/blob/main/LICENSE>\n- Again: https://x.test/licence";
   eq("evidence urls: in order, once, without trailing punctuation", evidenceUrls(ev).join(" "), "https://x.test/licence https://github.com/o/r/blob/main/LICENSE");
   eq("evidence urls: none", evidenceUrls(null).length, 0);
   eq("evidence urls: a curly closing quote is not part of the URL (#274)", evidenceUrls("mention “Available on https://game-icons.net” and ‘https://y.test/a’").join(" "), "https://game-icons.net https://y.test/a");
@@ -2796,17 +2797,17 @@ await section("needs-review open question (#211)", async () => {
   has("V39: an empty Review line does not count", checkReviewQuestion("a.md", { status: "needs-review" }, "- Review: \n").join(), "V39");
   has("V39: a settled entry with a leftover question fails", checkReviewQuestion("a.md", { status: "active" }, body).join(), "remove it");
   eq("V39: an active entry without one passes", checkReviewQuestion("a.md", { status: "active" }, "x").length, 0);
-  // V40 (#99): per-item aggregators say how to read each item's licence.
+  // V40 (#99): per-item aggregators say how to read each item's license.
   const { checkPerItem, STATUS_VALUES } = await import("../checks.mjs");
   const { perItemNote } = await import("./markdown.mjs");
-  const perBody = "## Notes\n\n- Per item: read the licence on each sound's page.\n";
+  const perBody = "## Notes\n\n- Per item: read the license on each sound's page.\n";
   eq("V40: per-item is a status", STATUS_VALUES.has("per-item"), true);
   eq("V40: per-item with varies and a line passes", checkPerItem("a.md", { status: "per-item", license: "varies" }, perBody).length, 0);
   has("V40: per-item without a line fails", checkPerItem("a.md", { status: "per-item", license: "varies" }, "x").join(), "needs a \"- Per item:");
   has("V40: per-item needs license varies", checkPerItem("a.md", { status: "per-item", license: "CC0" }, perBody).join(), "license: varies");
   has("V40: the line on another status fails", checkPerItem("a.md", { status: "needs-review", license: "varies" }, perBody).join(), "belongs to per-item");
   eq("V40: an active entry without the line passes", checkPerItem("a.md", { status: "active", license: "CC0" }, "x").length, 0);
-  eq("V40: the note is read and capitalised", perItemNote(perBody), "Read the licence on each sound's page.");
+  eq("V40: the note is read and capitalized", perItemNote(perBody), "Read the license on each sound's page.");
   // V41 (#96): subcategories come from the category's list in config.json.
   const { checkSubcategoryList, singletonTagReport } = await import("../checks.mjs");
   const cats = { "2d": { subcategories: ["sprites", "ui"] } };
@@ -2821,7 +2822,7 @@ await section("needs-review open question (#211)", async () => {
   const { checkLicenseUrl } = await import("../checks.mjs");
   const { normalizeEntry: ne144 } = await import("./entry-fields.mjs");
   const lBody = "## Evidence\n\n- Live [terms](https://a.test/terms) (2026-11-18): \"Free for games\"\n";
-  eq("V42: a quoted licence page passes", checkLicenseUrl("a.md", { url: "https://a.test/", license_url: "https://a.test/terms" }, lBody).length, 0);
+  eq("V42: a quoted license page passes", checkLicenseUrl("a.md", { url: "https://a.test/", license_url: "https://a.test/terms" }, lBody).length, 0);
   has("V42: an unquoted page fails", checkLicenseUrl("a.md", { url: "https://a.test/", license_url: "https://a.test/other" }, lBody).join(), "not quoted in Evidence");
   has("V42: repeating url fails", checkLicenseUrl("a.md", { url: "https://a.test/terms", license_url: "https://a.test/terms" }, lBody).join(), "defaults to url");
   has("V42: not a URL fails", checkLicenseUrl("a.md", { url: "https://a.test/", license_url: "terms page" }, lBody).join(), "http(s) URL");
@@ -2857,7 +2858,7 @@ await section("needs-review open question (#211)", async () => {
     const e = { id: "k", name: "Kit <1>", license: "CC0", commercial: true, attribution_required: false, url: "https://k.test/" };
     const html = heroExampleHtml(e, ev);
     has("hero example: escapes the name and links the entry", html, '<a href="entry/k/">Kit &lt;1&gt;</a>');
-    has("hero example: states licence, commercial use and credit", html, "CC0 · commercial OK · no credit needed");
+    has("hero example: states license, commercial use and credit", html, "CC0 · commercial OK · no credit needed");
     has("hero example: links the page quoted and the date read", html, 'Quoted from <a href="https://k.test/p">k.test/p</a>, read 2026-11-18');
     eq("hero example: empty for a missing entry", heroExampleHtml(null, ev), "");
   }
@@ -2865,7 +2866,7 @@ await section("needs-review open question (#211)", async () => {
   {
     const { alternativeRowsHtml } = await import("./home-page.mjs");
     const rows = alternativeRowsHtml([{ slug: "a", title: "Free alternatives to stock music" }, { slug: "b", title: "Free alternatives to X" }], { a: 8, b: 1 });
-    has("alternatives rows: link and capitalised name", rows, '<a href="alternatives/a/">Stock music<span>8 free sources</span>');
+    has("alternatives rows: link and capitalized name", rows, '<a href="alternatives/a/">Stock music<span>8 free sources</span>');
     has("alternatives rows: singular count", rows, "1 free source</span>");
   }
   // #118: outreach pull request tracking.
@@ -2910,10 +2911,10 @@ await section("needs-review open question (#211)", async () => {
   const { baseHeadHtml } = await import("./shared.mjs");
   const cardEntry = { id: "kit", name: "Kit <b>&", license: "CC0", commercial: true, verified: "2026-11-01", status: "active", category: "2d" };
   eq("entry card: served next to the page", entryCardRef(cardEntry).path, "entry/kit/card.png");
-  has("entry card: alt names the licence and date", entryCardRef(cardEntry).alt, "CC0 licence, read at the source 2026-11-01");
+  has("entry card: alt names the license and date", entryCardRef(cardEntry).alt, "CC0 license, read at the source 2026-11-01");
   const cardHtml = entryCardHtml(cardEntry, { siteTitle: "FGDA", categoryLabel: "2D" });
   has("entry card: escapes the name", cardHtml, "Kit &lt;b&gt;&amp;");
-  has("entry card: shows the read date", cardHtml, "Licence read at the source 2026-11-01");
+  has("entry card: shows the read date", cardHtml, "License read at the source 2026-11-01");
   has("entry card: shows the commercial verdict", cardHtml, "Commercial use OK");
   const ownHead = baseHeadHtml({ site: { siteUrl: "https://x.test/s/", title: "T", tagline: "g" }, title: "t", description: "d", url: "u", hasCard: true, ownCard: entryCardRef(cardEntry) });
   has("entry card: og:image points at the entry's card", ownHead, 'property="og:image" content="https://x.test/s/entry/kit/card.png"');
@@ -2958,7 +2959,7 @@ await section("needs-review open question (#211)", async () => {
 await section("homepage helpers out of build.mjs (#85)", async () => {
   const h = await import("./home-page.mjs");
   const vocab = { families: { "public-domain": { licenses: ["CC0"] }, "cc-by": { licenses: ["CC-BY-4.0"] } } };
-  eq("licenseFamily: a listed licence", h.licenseFamily(vocab, "CC0"), "public-domain");
+  eq("licenseFamily: a listed license", h.licenseFamily(vocab, "CC0"), "public-domain");
   eq("licenseFamily: anything else is mixed", h.licenseFamily(vocab, "custom"), "mixed");
   eq("licenseFamily: no families at all", h.licenseFamily({}, "CC0"), "mixed");
   eq("ATTRIBUTION_RANK: least owed first", h.ATTRIBUTION_RANK.none < h.ATTRIBUTION_RANK.notice && h.ATTRIBUTION_RANK.notice < h.ATTRIBUTION_RANK.required, true);
@@ -2969,7 +2970,7 @@ await section("homepage helpers out of build.mjs (#85)", async () => {
   lacks("chips: an empty category gets no chip", chips, "Fonts");
   const starters = h.starterRowsHtml([{ id: "a", name: "A & B", need: "UI", license: "CC0", commercial: true }]);
   has("starters: name escaped and linked", starters, '<a href="entry/a/">A &amp; B</a>');
-  has("starters: licence and stance", starters, "CC0 &middot; commercial OK");
+  has("starters: license and stance", starters, "CC0 &middot; commercial OK");
   eq("guides: one row per guide", h.guideRowsHtml([{ id: "g", title: "G", path: "docs/g.md" }, { id: "h", title: "H", path: "docs/h.md" }]).split("<li>").length - 1, 2);
   eq("guides: none", h.guideRowsHtml(undefined), "");
   has("stacks: row links the stack page", h.stackRowsHtml([{ meta: { id: "s", title: "S", task: "T" } }]), '<a href="stack/s/">S<span>T</span></a>');
@@ -3076,7 +3077,7 @@ await section("catalog queries, CLI and MCP (#115)", async () => {
   };
   eq("query: deprecated entries are not listed", searchAssets(data, { q: "pixel" }).map((a) => a.id).includes("d"), false);
   eq("query: commercial drops a non-commercial entry", searchAssets(data, { q: "pixel", commercial: true }).map((a) => a.id).includes("c"), false);
-  eq("query: licence by value or family", `${searchAssets(data, { license: "sil ofl" }).map((a) => a.id)}|${searchAssets(data, { license: "cc-by" }).map((a) => a.id)}`, "a|b");
+  eq("query: license by value or family", `${searchAssets(data, { license: "sil ofl" }).map((a) => a.id)}|${searchAssets(data, { license: "cc-by" }).map((a) => a.id)}`, "a|b");
   eq("query: format, case-insensitive", searchAssets(data, { format: "ttf" }).map((a) => a.id).join(), "a");
   eq("query: an engine lock hides the entry for another engine", searchAssets(data, { q: "pixel", engine: "godot" }).map((a) => a.id).includes("u"), false);
   for (const engine of ["Godot", " GoDoT "]) {
@@ -3114,7 +3115,7 @@ await section("catalog queries, CLI and MCP (#115)", async () => {
   eq("check: non-commercial and needs-review are problems", `${nc.ok}|${nc.problems.length}`, "false|2");
   has("check: the open question is given", nc.problems.join(), "Confirm the NC scope.");
   eq("check: a credit is owed, not a problem", `${checkLicense(data, "b").ok}|${checkLicense(data, "b").owes.join()}`, "true|credit: Art by B");
-  has("check: a notice licence owes the notice", checkLicense(data, "a").owes.join(), "notice");
+  has("check: a notice license owes the notice", checkLicense(data, "a").owes.join(), "notice");
   has("check: engine lock", checkLicense(data, "u", { engine: "godot" }).problems.join(), "unreal only");
   eq("check: non-commercial use skips the commercial problem", checkLicense(data, "c", { commercial: false }).problems.length, 1);
   eq("stacks: with pages", listStacks(data)[0].page, "https://x.test/s/stack/st/");
@@ -3232,8 +3233,8 @@ await section("catalog queries, CLI and MCP (#115)", async () => {
   }
 });
 
-/* licence-change feeds (#186) --------------------------------------------- */
-await section("licence-change feeds (#186)", async () => {
+/* license-change feeds (#186) --------------------------------------------- */
+await section("license-change feeds (#186)", async () => {
   const { changeEventsFromLog, changesFeedXml } = await import("./changes.mjs");
   const { changesOpml } = await import("./client-state.mjs");
   const log = [
@@ -3262,9 +3263,9 @@ await section("licence-change feeds (#186)", async () => {
   eq("changes: a moved file keeps its history, unchanged values skipped", ev.get("a").map((e) => `${e.date} ${e.field} ${e.from}>${e.to}`).join("|"), "2026-08-01 license CC0>CC-BY-4.0|2026-09-01 commercial true>false");
   eq("changes: README files are not entries", ev.has("README"), false);
   const feed = changesFeedXml({ entry: { id: "a", name: "A & B" }, events: ev.get("a"), siteUrl: "https://x.test/s/", generatedAt: "2026-11-07T00:00:00Z" });
-  has("feed: newest first", feed.indexOf("Commercial use true → false") < feed.indexOf("Licence CC0 → CC-BY-4.0") ? "ok" : "no", "ok");
+  has("feed: newest first", feed.indexOf("Commercial use true → false") < feed.indexOf("License CC0 → CC-BY-4.0") ? "ok" : "no", "ok");
   has("feed: self link", feed, '<link rel="self" href="https://x.test/s/entry/a/changes.xml" />');
-  has("feed: escaped title", feed, "A &amp; B: licence changes");
+  has("feed: escaped title", feed, "A &amp; B: license changes");
   has("feed: updated is the last change", feed, "<updated>2026-09-01T00:00:00Z</updated>");
   has("feed: an entry without changes is a valid empty feed", changesFeedXml({ entry: { id: "z", name: "Z" }, events: [], siteUrl: "https://x.test/s/", generatedAt: "2026-11-07T00:00:00Z" }), "<updated>2026-11-07T00:00:00Z</updated>");
   const opml = changesOpml([{ id: "a", name: "A <1>" }, { id: "b", name: "B" }], "https://x.test/s/");
@@ -3276,14 +3277,14 @@ await section("licence-change feeds (#186)", async () => {
 await section("entry badge (#117)", async () => {
   const { badgeSvg, badgeSnippets, textWidth } = await import("./badge.mjs");
   const svg = badgeSvg({ id: "a", license: "CC-BY-4.0", licenseFamily: "cc-by", verified: "2026-10-13" });
-  has("badge: licence and read date", svg, "CC-BY-4.0 · read 2026-10-13");
+  has("badge: license and read date", svg, "CC-BY-4.0 · read 2026-10-13");
   has("badge: accessible name", svg, 'aria-label="Free Game Dev Assets: CC-BY-4.0 · read 2026-10-13"');
-  has("badge: coloured by family", svg, 'fill="#00796b"');
-  has("badge: unknown family is grey", badgeSvg({ id: "b", license: "custom", licenseFamily: "custom", verified: null }), 'fill="#5a6472"');
+  has("badge: colored by family", svg, 'fill="#00796b"');
+  has("badge: unknown family is gray", badgeSvg({ id: "b", license: "custom", licenseFamily: "custom", verified: null }), 'fill="#5a6472"');
   has("badge: escaped", badgeSvg({ id: "c", license: "A<&>", verified: null }), "A&lt;&amp;&gt;");
   eq("badge: wider text, wider badge", textWidth("MMMM") > textWidth("iiii"), true);
   const s = badgeSnippets({ id: "a" }, "https://x.test/s/");
-  eq("badge: markdown links the entry", s.markdown, "[![Licence read by Free Game Dev Assets](https://x.test/s/badge/a.svg)](https://x.test/s/entry/a/)");
+  eq("badge: markdown links the entry", s.markdown, "[![License read by Free Game Dev Assets](https://x.test/s/badge/a.svg)](https://x.test/s/entry/a/)");
   has("badge: html too", s.html, '<img src="https://x.test/s/badge/a.svg"');
 });
 

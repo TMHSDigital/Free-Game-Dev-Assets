@@ -35,12 +35,12 @@ body:
   - type: dropdown
     id: licence
     attributes:
-      label: Licence constraint
+      label: License constraint
       description: The most restrictive terms you can accept.
       options:
         - No credit at all (CC0 / public domain)
         - Credit is fine (CC-BY)
-        - Any licence that allows commercial game use
+        - Any license that allows commercial game use
         - Copyleft is fine (GPL, CC-BY-SA)
     validations:
       required: true
@@ -53,4 +53,4 @@ body:
     id: tried
     attributes:
       label: What you already tried
-      description: Catalog entries or outside sources you looked at, and why they did not fit (wrong perspective, licence, style, quality).
+      description: Catalog entries or outside sources you looked at, and why they did not fit (wrong perspective, license, style, quality).

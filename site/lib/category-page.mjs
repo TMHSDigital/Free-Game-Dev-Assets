@@ -31,7 +31,7 @@ export function categoryJsonLd({ cat, label, description, entries, site }) {
 
 /**
  * `categories` ([{ id, label, n }]) fills the sidebar. The filter box and
- * the two licence switches only work with category.js, so they start hidden.
+ * the two license switches only work with category.js, so they start hidden.
  */
 export function categoryPageHtml({ cat, meta, entries, site, stamp, total, hasCard, now, alternatives = [], categories = [] }) {
   const label = meta.label || cat;
@@ -40,7 +40,7 @@ export function categoryPageHtml({ cat, meta, entries, site, stamp, total, hasCa
   const title = `${label} assets | ${site.title}`;
   const n = entries.length;
   const sources = `${n} ${n === 1 ? "source" : "sources"}`;
-  const description = clipText(`${sources} of free ${label} assets: ${blurb}. Every licence read at the source.`, SEO_DESCRIPTION_MAX);
+  const description = clipText(`${sources} of free ${label} assets: ${blurb}. Every license read at the source.`, SEO_DESCRIPTION_MAX);
   const repo = site.repo;
   // The category is the h1, so its group heading is an h2 and the card titles h3.
   const catalogHref = `../../?cat=${encodeURIComponent(cat)}#catalog`;
@@ -50,7 +50,7 @@ export function categoryPageHtml({ cat, meta, entries, site, stamp, total, hasCa
               <span class="sr-only">Filter ${esc(label)} by name, tag or format</span>
               <input type="search" id="page-filter" placeholder="Name, tag or format" autocomplete="off" maxlength="200" />
             </label>
-            <div class="filter-switches" role="group" aria-labelledby="page-filters-title">
+            <div class="filter-switches" role="group" aria-labeledby="page-filters-title">
               <label class="check"><input type="checkbox" id="page-commercial" /> Commercial OK <span class="facet-n" data-facet="commercial"></span></label>
               <label class="check"><input type="checkbox" id="page-no-attr" /> No attribution <span class="facet-n" data-facet="noattr"></span></label>
             </div>

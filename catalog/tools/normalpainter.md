@@ -20,11 +20,11 @@ status: active
 
 # NormalPainter
 
-Small Java editor for hand painting normal maps for 2D sprites. Instead of picking a normal colour and then painting it, you steer the direction with the tilt of a tablet pen or a gamepad stick while you draw, and a built-in light tester shows the result. It is aimed at lit pixel art, where generated normal maps tend to look wrong. Downloads for Windows, macOS and Linux are name-your-own-price on itch.io, and the source is on GitHub.
+Small Java editor for hand painting normal maps for 2D sprites. Instead of picking a normal color and then painting it, you steer the direction with the tilt of a tablet pen or a gamepad stick while you draw, and a built-in light tester shows the result. It is aimed at lit pixel art, where generated normal maps tend to look wrong. Downloads for Windows, macOS and Linux are name-your-own-price on itch.io, and the source is on GitHub.
 
 ## Notes
 
-- The MIT licence covers the editor. Normal maps you paint are your own work; the licence text travels only with copies of the program
+- The MIT license covers the editor. Normal maps you paint are your own work; the license text travels only with copies of the program
 - Needs Java 8 or later (Java 8 only on Linux, per the itch page). A tablet with tilt support gives the best results; joysticks work
 - The author calls it "in early stages of development" and a side project. The last release is 1.6.1 (2023-10-12) and the last push to `WinterAlexander/NormalPainter` was 2023-10-15 (read 2026-09-30). That is just under the three-year line for `maintenance: inactive`, which it crosses on 2026-10-15
 - For generated rather than painted normal maps from photos or height, see [materialize](materialize.md)

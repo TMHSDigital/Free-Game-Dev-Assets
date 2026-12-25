@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this catalog in research or teaching, please cite it as a dataset."
 type: dataset
-title: "Free Game Dev Assets: a dated, sourced catalog of free game assets and tools with licence metadata"
+title: "Free Game Dev Assets: a dated, sourced catalog of free game assets and tools with license metadata"
 authors:
   - name: "TMHSDigital"
     website: "https://github.com/TMHSDigital"
@@ -18,6 +18,6 @@ keywords:
   - catalog
 abstract: >-
   A curated catalog of free, commercially usable game assets and tools. Every
-  entry records the licence as read at the source on a stated date, the
+  entry records the license as read at the source on a stated date, the
   commercial stance, the credit requirement and dated evidence quotes. The
-  catalog metadata is CC0; the linked assets keep their own licences.
+  catalog metadata is CC0; the linked assets keep their own licenses.

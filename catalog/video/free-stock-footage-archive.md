@@ -24,7 +24,7 @@ Free stock video clips, loops and VJ backgrounds under Creative Commons Attribut
 ## Notes
 
 - Premium footage and the supporters club are separate paid products.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

@@ -26,7 +26,7 @@ A free 16x16 pixel art kit for top-down farming games that combines the free sam
 - Self-submission: listed by the publisher
 - Overlap: the page says the download holds the free samples of five Honeyfield packs; the Core Nature and Market & Festivals samples are also published on their own pages ([honeyfield-free-cozy-nature-sample](honeyfield-free-cozy-nature-sample.md), [honeyfield-free-market-festival-sample](honeyfield-free-market-festival-sample.md))
 - Provenance: the itch.io AI disclosure on the page reads "AI Assisted, Code, Text". The page does not describe the sprites as AI-generated, so the entry is not tagged `ai-generated`; read [../../docs/ai-assets.md](../../docs/ai-assets.md) if your store asks about AI tools
-- Paid tier: the publisher sells the full Honeyfield packs and a Honeyfield Complete bundle on the same itch.io account; the page says they keep their own licence, and they are not covered by this entry
+- Paid tier: the publisher sells the full Honeyfield packs and a Honeyfield Complete bundle on the same itch.io account; the page says they keep their own license, and they are not covered by this entry
 - Review: a maintainer re-read of the CC0 grant on the live page, as required for a self-submission, and a decision on whether the itch.io AI disclosure (Code, Text) calls for the ai-generated tag
 
 ## Evidence

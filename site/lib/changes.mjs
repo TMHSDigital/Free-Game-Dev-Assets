@@ -1,5 +1,5 @@
 /**
- * Licence changes per entry, from git history (#186): when an entry's
+ * License changes per entry, from git history (#186): when an entry's
  * `license`, `commercial`, `attribution_required` or `status` changed, and
  * from what to what. The build publishes them as one Atom feed per entry
  * (entry/<id>/changes.xml), and the shortlist bundles its entries' feeds
@@ -57,7 +57,7 @@ export function changeEventsFromLog(log) {
   return events;
 }
 
-const LABEL = { license: "Licence", commercial: "Commercial use", attribution_required: "Credit required", status: "Status" };
+const LABEL = { license: "License", commercial: "Commercial use", attribution_required: "Credit required", status: "Status" };
 
 /** One entry's changes.xml: newest change first; an entry with none is a valid, empty feed. */
 export function changesFeedXml({ entry, events = [], siteUrl, generatedAt }) {
@@ -78,8 +78,8 @@ export function changesFeedXml({ entry, events = [], siteUrl, generatedAt }) {
   return `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>${esc(feedUrl)}</id>
-  <title>${esc(`${entry.name}: licence changes`)}</title>
-  <subtitle>Changes to the licence, commercial use, credit requirement or status recorded for this source.</subtitle>
+  <title>${esc(`${entry.name}: license changes`)}</title>
+  <subtitle>Changes to the license, commercial use, credit requirement or status recorded for this source.</subtitle>
   <updated>${esc(updated)}</updated>
   <link rel="self" href="${esc(feedUrl)}" />
   <link href="${esc(page)}" />

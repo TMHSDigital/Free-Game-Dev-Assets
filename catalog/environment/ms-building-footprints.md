@@ -25,7 +25,7 @@ status: active
 
 - Redistributing the **Data** requires including CDLA Permissive 2.0 text. Derived “Results” (e.g. analysis outputs) are unrestricted under the license.
 - Imagery sources vary by region; treat footprints as approximate.
-- Keep the CDLA Permissive 2.0 text with any copy of the Data you share (section 2.1); no on-screen credit is required, and neither the licence nor the repository README asks for one.
+- Keep the CDLA Permissive 2.0 text with any copy of the Data you share (section 2.1); no on-screen credit is required, and neither the license nor the repository README asks for one.
 
 ## Evidence
 

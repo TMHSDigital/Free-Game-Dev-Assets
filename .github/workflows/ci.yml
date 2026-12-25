@@ -47,9 +47,9 @@ jobs:
       - name: Lint, test, validate, check added dates, build
         run: npm run check
 
-      # Pull requests only: a table of every changed licence field, old and
+      # Pull requests only: a table of every changed license field, old and
       # new, beside the entry's newest Evidence line, on the run's summary page.
-      - name: Summarise licence-field changes
+      - name: Summarize license-field changes
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

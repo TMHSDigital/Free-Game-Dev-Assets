@@ -76,6 +76,13 @@ export function renderGuide(md, { file, resolveLink }) {
       continue;
     }
     if (/^\s*!\[/.test(line)) fail(i, "an image");
+    // The one raw HTML allowed: a line that keeps a renamed heading's old anchor.
+    const kept = line.match(/^<a id="([a-z0-9-]+)"><\/a>$/);
+    if (kept) {
+      html.push(`<a id="${kept[1]}"></a>`);
+      i += 1;
+      continue;
+    }
     if (/^\s*<(?!https?:\/\/)[A-Za-z!/]/.test(line)) fail(i, "raw HTML");
 
     // Fenced code (``` or ~~~): literal, escaped. It closes on a fence of

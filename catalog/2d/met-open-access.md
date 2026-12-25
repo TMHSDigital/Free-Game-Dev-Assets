@@ -18,13 +18,13 @@ status: active
 
 # The Met Open Access
 
-Images of the Metropolitan Museum of Art's public-domain artworks, released for unrestricted use: paintings, arms and armour, sculpture, textiles, maps and more, useful as reference and as texture or illustration source material.
+Images of the Metropolitan Museum of Art's public-domain artworks, released for unrestricted use: paintings, arms and armor, sculpture, textiles, maps and more, useful as reference and as texture or illustration source material.
 
 ## Notes
 
 - Only works marked Open Access are covered; other images on the site may be in copyright.
 - Brand: the museum's name and logo are not part of the CC0 release.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

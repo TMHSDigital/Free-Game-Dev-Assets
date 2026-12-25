@@ -61,7 +61,7 @@ export function engineScope(entry) {
   return native.length === 1 ? ENGINES[native[0]].label : null;
 }
 
-/** Licence families with a store-build caveat (docs/shipping.md): CC-BY's anti-DRM clause, copyleft. */
+/** License families with a store-build caveat (docs/shipping.md): CC-BY's anti-DRM clause, copyleft. */
 const SHIPPING_FAMILIES = new Set(["cc-by", "copyleft"]);
 
 function credit(entry) {
@@ -104,10 +104,10 @@ export function entryPageHtml({ entry, leadHtml, restHtml, deprecatedReasonHtml,
     entry.engine_lock ? ["Engine lock", esc(ENGINE_LOCK_NOTES[entry.engine_lock] || entry.engine_lock)] : null,
     !entry.engine_lock && scope ? ["Engine", `Made for ${esc(scope)}: it only opens there.`] : null,
     entry.limits ? ["Limits", esc(entry.limits)] : null,
-    ["Licence", `${esc(licence)} <a class="facts-guide" href="../../guide/licenses/">what it means</a>${SHIPPING_FAMILIES.has(entry.licenseFamily) ? ' <a class="facts-guide" href="../../guide/shipping/">shipping to stores</a>' : ""}`],
+    ["License", `${esc(licence)} <a class="facts-guide" href="../../guide/licenses/">what it means</a>${SHIPPING_FAMILIES.has(entry.licenseFamily) ? ' <a class="facts-guide" href="../../guide/shipping/">shipping to stores</a>' : ""}`],
     ["Commercial use", esc(commercialLabel(entry.commercial))],
     ["Credit", esc(c.value)],
-    ["Licence text", `<a href="${esc(entry.license_url || entry.url)}" rel="noopener">${esc(String(entry.license_url || entry.url).replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a>`],
+    ["License text", `<a href="${esc(entry.license_url || entry.url)}" rel="noopener">${esc(String(entry.license_url || entry.url).replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a>`],
     ["Status", `${esc(entry.status)}: ${esc(STATUS_NOTES[entry.status] || "")}`],
     ...(entry.review ? [["Open question", esc(entry.review)]] : []),
     ...(entry.perItem ? [["Per item", esc(entry.perItem)]] : []),
@@ -130,7 +130,7 @@ export function entryPageHtml({ entry, leadHtml, restHtml, deprecatedReasonHtml,
   const banner = deprecated
     ? `<p class="deprecated-banner" role="note"><strong>Deprecated.</strong> ${deprecatedReasonHtml || "This entry is kept for history only."}</p>`
     : nonCommercial
-      ? `<p class="deprecated-banner noncommercial-banner" role="note"><strong>Not for commercial use.</strong> The free tier of this source is limited to non-commercial projects; the Evidence below quotes the restriction and the Notes say what a commercial licence costs.</p>`
+      ? `<p class="deprecated-banner noncommercial-banner" role="note"><strong>Not for commercial use.</strong> The free tier of this source is limited to non-commercial projects; the Evidence below quotes the restriction and the Notes say what a commercial license costs.</p>`
       : "";
   const issue = `${repo}/issues/new?template=correction.yml&title=${encodeURIComponent(`[correction] ${entry.id}`)}&entry=${encodeURIComponent(entry.id)}`;
   const pager =
@@ -140,7 +140,7 @@ export function entryPageHtml({ entry, leadHtml, restHtml, deprecatedReasonHtml,
         ${next ? `<a class="btn-ghost" href="../${esc(next.id)}/" rel="next">${esc(next.name)} <span aria-hidden="true">&rarr;</span></a>` : "<span></span>"}
       </nav>`
       : "";
-  // The publisher's preview, when the licence gate allowed one, with its credit.
+  // The publisher's preview, when the license gate allowed one, with its credit.
   const strip = entry.thumb
     ? `<figure class="entry-strip" style="--thumb-max:${2 * (Number(entry.thumb.width) || 640)}px">${thumbHtml(entry, "../../", undefined, { eager: true })}<figcaption class="entry-credit">${esc(previewCredit(entry))}. <a href="../../guide/for-publishers/#preview-images">About previews</a></figcaption></figure>`
     : "";
@@ -174,8 +174,8 @@ export function entryPageHtml({ entry, leadHtml, restHtml, deprecatedReasonHtml,
       <div class="entry-layout">
       ${strip}
       <div class="entry-lead">${leadHtml}</div>
-      <aside class="entry-aside" aria-label="Licence and actions">
-      <section class="facts-panel" aria-labelledby="facts-title">
+      <aside class="entry-aside" aria-label="License and actions">
+      <section class="facts-panel" aria-labeledby="facts-title">
         <h2 id="facts-title">At a glance</h2>
         <dl class="facts">
           ${rows}
@@ -190,13 +190,13 @@ export function entryPageHtml({ entry, leadHtml, restHtml, deprecatedReasonHtml,
       </p>
       <details class="entry-badge">
         <summary>Link to this entry</summary>
-        <p><img src="../../badge/${esc(entry.id)}.svg" alt="Licence read by Free Game Dev Assets" /></p>
+        <p><img src="../../badge/${esc(entry.id)}.svg" alt="License read by Free Game Dev Assets" /></p>
         <p>Markdown:</p>
         <pre class="attribution-string"><code>${esc(badgeSnippets(entry, site.siteUrl).markdown)}</code></pre>
         <p>HTML:</p>
         <pre class="attribution-string"><code>${esc(badgeSnippets(entry, site.siteUrl).html)}</code></pre>
       </details>
-      <p class="entry-feed"><a href="changes.xml" type="application/atom+xml">Follow licence changes</a> (an Atom feed of changes to this licence, its commercial use, credit or status)</p>
+      <p class="entry-feed"><a href="changes.xml" type="application/atom+xml">Follow license changes</a> (an Atom feed of changes to this license, its commercial use, credit or status)</p>
       <p class="page-links">
         <a href="${esc(`${repo}/blob/main/${entry.path}`)}" rel="noopener noreferrer">View the file on GitHub</a>
         <a href="${esc(issue)}" rel="noopener noreferrer">Report a problem with this entry</a>

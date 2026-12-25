@@ -25,7 +25,7 @@ A Blender add-on for building 3D scenes from 2D tilesets, painting tiles onto fa
 ## Notes
 
 - Last checked for Blender compatibility: not recorded; read the repository before relying on it in a current Blender.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

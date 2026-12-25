@@ -24,7 +24,7 @@ Generates normal, specular, occlusion and parallax maps from 2D sprites, so flat
 ## Notes
 
 - The GPL covers the tool. Maps it generates from your art are yours.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

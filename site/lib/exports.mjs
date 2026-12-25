@@ -118,7 +118,7 @@ export function homeJsonLd({ site, generatedAt, total }) {
       "@context": "https://schema.org",
       "@type": "Dataset",
       name: site.title,
-      description: `${site.tagline} ${total} sources, each with its licence as the source states it and the date it was read there.`,
+      description: `${site.tagline} ${total} sources, each with its license as the source states it and the date it was read there.`,
       url: `${base}/`,
       license: "https://creativecommons.org/publicdomain/zero/1.0/",
       isAccessibleForFree: true,
@@ -131,15 +131,15 @@ export function homeJsonLd({ site, generatedAt, total }) {
   ];
 }
 
-/** The two Atom feeds: new sources (by `added`) and licence re-reads (by `verified`). */
+/** The two Atom feeds: new sources (by `added`) and license re-reads (by `verified`). */
 export const FEEDS = {
   added: { file: "feed.xml", title: "new sources", what: "entries by the day they joined the catalog" },
-  verified: { file: "reverified.xml", title: "recently verified", what: "entries by the day their licence was last read at the source" },
+  verified: { file: "reverified.xml", title: "recently verified", what: "entries by the day their license was last read at the source" },
 };
 
 /**
  * Atom feed of the most recent entries by `kind`: "added" (new sources,
- * feed.xml) or "verified" (licence re-reads, reverified.xml). Two feeds, so
+ * feed.xml) or "verified" (license re-reads, reverified.xml). Two feeds, so
  * a re-verification sweep of old entries cannot bury the new ones.
  */
 export function atomFeed({ entries, site, generatedAt, limit = 40, kind = "added", category = null }) {

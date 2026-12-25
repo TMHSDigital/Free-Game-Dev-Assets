@@ -18,7 +18,7 @@ status: active
 
 # KayKit Platformer Pack
 
-120+ unique CC0 platformer tiles, pickups, and obstacles (370 models including recolours). Original Kay Lousberg work, not a GTA V extract.
+120+ unique CC0 platformer tiles, pickups, and obstacles (370 models including recolors). Original Kay Lousberg work, not a GTA V extract.
 
 ## Notes
 

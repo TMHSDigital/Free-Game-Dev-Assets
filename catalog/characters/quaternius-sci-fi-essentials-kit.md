@@ -24,7 +24,7 @@ Futuristic kit with animated robot enemies, guns, screens, and crates (60+ model
 
 - Textured. Source SKU adds engine projects and custom shaders (Unity URP, Unreal, Godot) per the pack page. Standard is FBX / OBJ / glTF.
 - Robot clips are on these rigs. UAL is humanoid. Do not expect a clean retarget between them.
-- Mixed kit, same cataloguing choice as Cube World: the gap is sci-fi enemies, so it lives in characters/.
+- Mixed kit, same cataloging choice as Cube World: the gap is sci-fi enemies, so it lives in characters/.
 
 ## Evidence
 

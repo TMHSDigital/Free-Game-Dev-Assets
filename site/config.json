@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "Free Game Dev Assets",
-    "tagline": "Free assets and tools for commercial games, with every licence read at its source.",
+    "tagline": "Free assets and tools for commercial games, with every license read at its source.",
     "repo": "https://github.com/TMHSDigital/Free-Game-Dev-Assets",
     "baseUrl": "/Free-Game-Dev-Assets",
     "siteUrl": "https://tmhsdigital.github.io/Free-Game-Dev-Assets/"
@@ -66,7 +66,7 @@
   "guides": [
     { "id": "licenses", "title": "Licenses", "path": "docs/licenses.md" },
     { "id": "data", "title": "Use the data (JSON, CSV, feeds)", "path": "docs/data.md" },
-    { "id": "method", "title": "How each licence is read", "path": "docs/method.md" },
+    { "id": "method", "title": "How each license is read", "path": "docs/method.md" },
     { "id": "changelog", "title": "Changelog (review ledger)", "path": "docs/review-ledger.md" },
     { "id": "for-publishers", "title": "For publishers", "path": "docs/for-publishers.md" },
     { "id": "provenance", "title": "Provenance", "path": "docs/provenance.md" },

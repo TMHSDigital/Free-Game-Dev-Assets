@@ -25,7 +25,7 @@ A free hybrid software synthesizer, standalone and as a plugin, with hundreds of
 ## Notes
 
 - The GPL covers the synth. Music you make with it is yours.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

@@ -17,13 +17,13 @@ status: per-item
 
 # Wikimedia Commons
 
-The media repository behind Wikipedia: tens of millions of photographs, diagrams, maps, scans and SVG drawings, each uploaded under its own free licence or as public domain. Useful for reference images, textures, historical material and vector maps, as long as each file's own licence is read.
+The media repository behind Wikipedia: tens of millions of photographs, diagrams, maps, scans and SVG drawings, each uploaded under its own free license or as public domain. Useful for reference images, textures, historical material and vector maps, as long as each file's own license is read.
 
 ## Notes
 
-- Licences differ per file: public domain, CC0, CC BY and CC BY-SA are the common ones, and share-alike files carry their licence to adaptations.
-- Per item: open each file's description page and read the licence and author listed there; public-domain files may not legally need credit, but Commons recommends crediting the source anyway.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Licenses differ per file: public domain, CC0, CC BY and CC BY-SA are the common ones, and share-alike files carry their license to adaptations.
+- Per item: open each file's description page and read the license and author listed there; public-domain files may not legally need credit, but Commons recommends crediting the source anyway.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

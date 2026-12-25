@@ -17,17 +17,17 @@ status: needs-review
 
 # Scan the World
 
-MyMiniFactory's collection of 3D-scanned cultural artefacts, made for **physical 3D printing**. "Freely share" on the landing page is not a game licence, and MyMiniFactory's own Terms of Use limit downloads to "your own non-commercial use" unless the design's owner has agreed otherwise. Treat it as **not usable in a commercial game** by default. For museum scans you can ship, use [smithsonian-open-access](smithsonian-open-access.md) (CC0, quoted).
+MyMiniFactory's collection of 3D-scanned cultural artifacts, made for **physical 3D printing**. "Freely share" on the landing page is not a game license, and MyMiniFactory's own Terms of Use limit downloads to "your own non-commercial use" unless the design's owner has agreed otherwise. Treat it as **not usable in a commercial game** by default. For museum scans you can ship, use [smithsonian-open-access](smithsonian-open-access.md) (CC0, quoted).
 
 ## Notes
 
-- **The platform terms are non-commercial.** MyMiniFactory's Terms of Use allow downloads "solely for your own non-commercial use", unless there is "a prior arrangement or agreement" with MyMiniFactory or the design's owner. A per-object licence could be such an agreement, but no per-object licence was read, so `license` stays `unknown`
+- **The platform terms are non-commercial.** MyMiniFactory's Terms of Use allow downloads "solely for your own non-commercial use", unless there is "a prior arrangement or agreement" with MyMiniFactory or the design's owner. A per-object license could be such an agreement, but no per-object license was read, so `license` stays `unknown`
 - The Scan the World store lists 12,437 objects, split into free and **premium** (paid) objects. Free to download is not the same as free to use
 - Per-object pages load only through the site's scripts and did not render object links on 2026-09-23, even in a browser
-- Still open (2026-10-04): no per-object licence could be read; the Scan The World user page and a scoped search return no object links or licence fields in a plain fetch. The platform terms moved to `/pages/terms-and-conditions` (the old `/terms-and-conditions` URL 404s) with the non-commercial clause unchanged. A per-object licence from the scan's owner is what would settle `license`
+- Still open (2026-10-04): no per-object license could be read; the Scan The World user page and a scoped search return no object links or license fields in a plain fetch. The platform terms moved to `/pages/terms-and-conditions` (the old `/terms-and-conditions` URL 404s) with the non-commercial clause unchanged. A per-object license from the scan's owner is what would settle `license`
 - STL/OBJ from a print pipeline are rarely game-ready: wrong scale, solid meshes, no PBR materials
 - No `attribution_string`: none could be quoted, and a guessed credit line would be a liability
-- Review: find a per-object licence from the scan's owner that would override MyMiniFactory's non-commercial download terms.
+- Review: find a per-object license from the scan's owner that would override MyMiniFactory's non-commercial download terms.
 
 ## Evidence
 

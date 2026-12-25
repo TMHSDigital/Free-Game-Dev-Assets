@@ -22,8 +22,8 @@ Free browser tool that packs PNG, JPG or WebP frames, or an animated GIF, APNG o
 
 ## Notes
 
-- `custom`: the site's Terms of Service, not a software licence. They allow personal and commercial use of the tools, claim no ownership of the sheets you make, and ask for no credit line
-- Your frames keep their own licence. The terms ask you to use only files you have the right to use; the tool grants nothing over the art you bring
+- `custom`: the site's Terms of Service, not a software license. They allow personal and commercial use of the tools, claim no ownership of the sheets you make, and ask for no credit line
+- Your frames keep their own license. The terms ask you to use only files you have the right to use; the tool grants nothing over the art you bring
 - The terms say the tools run in your browser and the site does not receive your files. That holds for the free tools only
 - The same site sells an AI sprite sheet generator on credits. It needs a Google account and uploads the picture you give it; that part is out of scope here
 - The terms are governed by the laws of the People's Republic of China and can change; the date at the top of the page shows the version in force. Re-read them before relying on a specific clause

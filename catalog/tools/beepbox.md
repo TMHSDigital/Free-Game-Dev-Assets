@@ -23,7 +23,7 @@ Browser-based chiptune sequencer. A song is stored in the page URL, so sharing a
 
 ## Notes
 
-- The MIT licence covers the program and its synth code; the site says you can use the synth code to play BeepBox songs in your own JavaScript projects
+- The MIT license covers the program and its synth code; the site says you can use the synth code to play BeepBox songs in your own JavaScript projects
 - Songs you write are your own; the site does not claim them
 - `formats` lists the export options in the editor's export dialog (`editor/ExportPrompt.ts`: .wav, .mp3, .mid, .json, .html); the homepage text quoted below does not name them
 

@@ -17,17 +17,17 @@ status: needs-review
 
 # Poly Pizza
 
-Low-poly model aggregator (10k+). **Per-model `Licence` field**: live samples include **CC0 1.0** (many Quaternius) and **CC-BY 3.0**. The licence is per file, **not per author**: the same creator's uploads here can carry different licences, and neither matches the author's own site by default. Prefer catalogued primaries ([quaternius](quaternius.md), [kenney](kenney.md)) over re-downloading mirrored packs here.
+Low-poly model aggregator (10k+). **Per-model `Licence` field**: live samples include **CC0 1.0** (many Quaternius) and **CC-BY 3.0**. The license is per file, **not per author**: the same creator's uploads here can carry different licenses, and neither matches the author's own site by default. Prefer cataloged primaries ([quaternius](quaternius.md), [kenney](kenney.md)) over re-downloading mirrored packs here.
 
 ## Notes
 
-- No site-wide license page (`/license` 404 on 2026-07-19, and `/license`, `/faq`, `/about`, `/terms` all 404 on 2026-10-04). The footer's Terms link is [/docs/tos](https://poly.pizza/docs/tos), which only says downloaders follow the Creative Commons licence on each model
-- Still open (2026-10-04): the ToS does not list which Creative Commons licences uploaders may pick, so a non-commercial or no-derivatives model cannot be ruled out and `commercial` stays `unknown`; credit is per model (CC0 none, CC-BY required), so `attribution_required` stays `unknown`
+- No site-wide license page (`/license` 404 on 2026-07-19, and `/license`, `/faq`, `/about`, `/terms` all 404 on 2026-10-04). The footer's Terms link is [/docs/tos](https://poly.pizza/docs/tos), which only says downloaders follow the Creative Commons license on each model
+- Still open (2026-10-04): the ToS does not list which Creative Commons licenses uploaders may pick, so a non-commercial or no-derivatives model cannot be ruled out and `commercial` stays `unknown`; credit is per model (CC0 none, CC-BY required), so `attribution_required` stays `unknown`
 - Open each model’s badge before shipping; filter creator when you already have the primary source
 - Attribution required when the model is CC-BY (not when CC0)
-- **Do not infer a licence from the creator.** Checked 2026-09-23: of eight models on the Quaternius profile, seven read `CC0 1.0` and one, "Animated Base Character", reads `CC-BY 3.0`, while Quaternius releases its packs as CC0 on its own site. A Quaternius model downloaded here can owe attribution that the same author's pack does not. If you want the CC0 grant, take the file from [quaternius](quaternius.md) directly
-- Read the model page's `Licence` field, not the first licence string on the page: related-model cards on the same page carry their own labels
-- Review: confirm which Creative Commons licences uploaders may pick, so non-commercial or no-derivatives models can be ruled in or out.
+- **Do not infer a license from the creator.** Checked 2026-09-23: of eight models on the Quaternius profile, seven read `CC0 1.0` and one, "Animated Base Character", reads `CC-BY 3.0`, while Quaternius releases its packs as CC0 on its own site. A Quaternius model downloaded here can owe attribution that the same author's pack does not. If you want the CC0 grant, take the file from [quaternius](quaternius.md) directly
+- Read the model page's `Licence` field, not the first license string on the page: related-model cards on the same page carry their own labels
+- Review: confirm which Creative Commons licenses uploaders may pick, so non-commercial or no-derivatives models can be ruled in or out.
 
 ## Evidence
 

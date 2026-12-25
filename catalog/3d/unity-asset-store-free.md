@@ -19,13 +19,13 @@ status: per-item
 
 # Unity Asset Store (free assets)
 
-The free assets on Unity's Asset Store: models, textures, audio, tools and templates, most under Unity's standard Asset Store EULA and some under their publisher's own licence.
+The free assets on Unity's Asset Store: models, textures, audio, tools and templates, most under Unity's standard Asset Store EULA and some under their publisher's own license.
 
 ## Notes
 
 - The url is a search with the free filter on; if Unity changes its search parameters, open the Asset Store and filter by price.
-- Per item: read the licence named on each asset's page; most use the standard Asset Store EULA, and some publishers name their own. Asset Store assets may not be redistributed or resold as assets.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Per item: read the license named on each asset's page; most use the standard Asset Store EULA, and some publishers name their own. Asset Store assets may not be redistributed or resold as assets.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

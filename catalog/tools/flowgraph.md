@@ -30,7 +30,7 @@ Design-agnostic node editor for scripting the flow of events in Unreal Engine: q
 - Engine support comes from the release list: v2.3 shipped as separate releases for UE 5.6, 5.7 and 5.8 (2026-07-11); the README and `Flow.uplugin` name no engine version, and the default branch is `5.x`
 - Install by cloning the repository or downloading a release into `YourProject/Plugins`; documentation is on the project's GitHub Pages site
 - Pairs with the dialogue plugins in this catalog rather than replacing them: Flow Graph sequences events, while DlgSystem, SUDS or Mountea handle the conversation itself; SUQS covers quest state in data tables if a graph is more than you need
-- MIT is compatible with the Unreal Engine EULA, which forbids combining engine code with copyleft licences such as GPL, LGPL and CC-BY-SA; keep the copyright notice in your third-party credits
+- MIT is compatible with the Unreal Engine EULA, which forbids combining engine code with copyleft licenses such as GPL, LGPL and CC-BY-SA; keep the copyright notice in your third-party credits
 - Maintenance: GitHub API (2026-10-13) reports the repository not archived, last push 2026-10-13
 
 ## Evidence

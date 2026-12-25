@@ -17,7 +17,7 @@ Goals, from the maintainer: be useful to visitors, reach more people, look credi
 
 - A solo developer starting a game of one of five kinds opens one page and gets one
   pick per need, why that pick, and a single list of what the whole set owes.
-- Every licence fact on a stack page comes from the entries at build time, so a stack
+- Every license fact on a stack page comes from the entries at build time, so a stack
   never disagrees with an entry and a re-verified entry updates every stack using it.
 - What the catalog does not cover for a task is stated on the page, not hidden.
 
@@ -41,7 +41,7 @@ parser reads:
 - `title`: the page title, a task phrased as an action ("Make a 2D pixel platformer").
 - `task`: one sentence naming the game and the intent to sell it.
 - `walked`: the date the stack was assembled against the catalog. It is deliberately not
-  called `verified`: walking a stack re-verifies no licence, and moves no entry's
+  called `verified`: walking a stack re-verifies no license, and moves no entry's
   `verified` date.
 
 The body:
@@ -64,11 +64,11 @@ Rules on picks:
 - A `needs-review` pick is allowed and is flagged on the page.
 - One pick per need. Where two sources honestly split a need, it becomes two needs
   ("Music, no credit" and "Music, with credit").
-- A why sentence must not state a licence. It is checked against the licence ids in
+- A why sentence must not state a license. It is checked against the license ids in
   `site/license-vocabulary.json` and `site/spdx-allowed.json` (whole words, case
   sensitive, excluding ids that are ordinary lower-case words such as `custom`,
   `unknown` and `varies`) and the phrases "Creative Commons", "public domain" and
-  "royalty-free" (any case). Licence facts come from the entry.
+  "royalty-free" (any case). License facts come from the entry.
 
 ## The stack page
 
@@ -87,10 +87,10 @@ Built at `/stack/<id>/`, from the stack file and the picked entries.
   - Open questions: `needs-review` picks, each with its entry's status note.
   - Unclear credit: picks whose `attribution_required` is neither true nor false.
 - Sections: one row per pick with the need, the entry name linked to its entry page,
-  the entry's licence and commercial label, the why sentence, and the entry's verified
+  the entry's license and commercial label, the why sentence, and the entry's verified
   age with the same aging cue as the homepage cards.
 - Gaps, when the file has them.
-- A closing line: "Stack walked <walked>. Each licence is only as current as its entry's
+- A closing line: "Stack walked <walked>. Each license is only as current as its entry's
   verified date."
 - Canonical URL, description, social tags and JSON-LD (`ItemList` of the picked entry
   pages). The page works without JavaScript; the only script is the Copy buttons, and
@@ -141,7 +141,7 @@ Links in:
 ## Testing
 
 - `site/lib/lib.test.mjs`: `parseStack` on a good file and on each malformed shape
-  (unknown section, pick line without a link, pick line without the bold need, licence
+  (unknown section, pick line without a link, pick line without the bold need, license
   name in a why sentence) with file and line; `owes` for every bucket, including a
   required credit with no canned line; `stackPageHtml` for escaping of names and credit
   lines, one `h1`, canonical, Copy script present only with a canned credit line, and
@@ -159,8 +159,8 @@ Links in:
 ## Risks
 
 - **A stack reads as an endorsement of fitness.** The page states the task and the
-  assumptions, and the closing line ties every licence to its entry's date.
-- **Picks go stale when an entry changes.** Licence facts are read at build time; only
+  assumptions, and the closing line ties every license to its entry's date.
+- **Picks go stale when an entry changes.** License facts are read at build time; only
   the why sentence can drift, and it is limited to facts the entry records.
 - **Copy all credits used for assets not shipped.** The button sits under the list
   that names each asset beside its credit line, so a reader sees what the block holds

@@ -21,13 +21,13 @@ A looping loading indicator for games and apps: 12 transparent PNG frames at 128
 
 ## Notes
 
-- Licence: short custom terms in the product description. They do not mention credit, so `attribution_required` is `unknown`.
+- License: short custom terms in the product description. They do not mention credit, so `attribution_required` is `unknown`.
 - You may not redistribute or resell the frames as a standalone asset or inside an asset pack, so they cannot go into another asset library.
 - Provenance: the page describes the animation as "original procedural art made with AI-assisted code" with no external art or fonts. The frames are code-generated, not output of an AI image model, so the entry follows the pulselite-ui-sfx precedent and is not tagged `ai-generated`; read [../../docs/ai-assets.md](../../docs/ai-assets.md) if your store asks about AI tools.
 - The publisher states engine integration has not been tested, and suggests a text status and a reduced-motion alternative alongside the animation.
 - Ko-fi answers scripted requests with 403, so the weekly link check lists this entry as refused; read it in a browser.
-- Source: the publisher's representative submitted this source in issue #304 and said so. The licence text was re-read on the live Ko-fi page on 2026-11-17.
-- Review: download the zip and confirm the files and any included licence text match the page terms (commercial use and modification, no standalone redistribution), and whether credit is asked for.
+- Source: the publisher's representative submitted this source in issue #304 and said so. The license text was re-read on the live Ko-fi page on 2026-11-17.
+- Review: download the zip and confirm the files and any included license text match the page terms (commercial use and modification, no standalone redistribution), and whether credit is asked for.
 
 ## Evidence
 

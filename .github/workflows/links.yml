@@ -1,8 +1,8 @@
 name: Check source links
 
 # Weekly: fetch every entry's url, and open or update one issue listing dead
-# links, sources that moved, and entries whose licence check is over a year
-# old. It never edits an entry: each one needs its licence re-read first.
+# links, sources that moved, and entries whose license check is over a year
+# old. It never edits an entry: each one needs its license re-read first.
 on:
   schedule:
     - cron: "41 7 * * 1"

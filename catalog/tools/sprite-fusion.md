@@ -25,7 +25,7 @@ Browser tilemap editor. Drop in any tileset, paint layers with auto-tiling and c
 - `custom`: the Sprite Fusion Terms of Service cover the site, the editor and the desktop apps. They do not claim ownership of what you make and allow commercial use of it. No credit line is asked for
 - The free tier is the Web Edition. It limits a map export to 4.5 MB. The paid Desktop Edition removes that and works offline; it is not covered here
 - The same site sells AI pixel-art generation on credits. That part is out of scope here, and the terms say nothing guarantees AI outputs are "free from third-party rights"
-- Your tileset keeps its own licence. The editor grants nothing over art you import
+- Your tileset keeps its own license. The editor grants nothing over art you import
 - The terms are governed by French law and can change when posted. Re-read them before relying on a specific clause
 
 ## Evidence

@@ -20,8 +20,8 @@ The Internet Archive's film and video collection: public-domain features, newsre
 
 ## Notes
 
-- Per item: read the licence field on each item's page, and treat items without one as unlicensed; the Archive removes infringing uploads on notice but does not clear rights.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Per item: read the license field on each item's page, and treat items without one as unlicensed; the Archive removes infringing uploads on notice but does not clear rights.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

@@ -39,9 +39,9 @@ export const ENGINE_LOCK_LABELS = { unreal: "UE only" };
 
 /** One-line meaning of each status, matching the homepage legend. */
 export const STATUS_NOTES = {
-  active: "Licence spot-checked at the source; the entry carries dated evidence.",
+  active: "License spot-checked at the source; the entry carries dated evidence.",
   "needs-review": "Useful, but a real question is open. Verify before you ship.",
-  "per-item": "An aggregator: the licence is set per file or listing. Read each item's licence before you use it.",
+  "per-item": "An aggregator: the license is set per file or listing. Read each item's license before you use it.",
   deprecated: "Kept for history only.",
 };
 
@@ -123,7 +123,7 @@ export function stackPageUrl(site, id) {
   return `${String(site.siteUrl).replace(/\/+$/, "")}/stack/${id}/`;
 }
 
-/** Absolute URL of the licence freshness page. */
+/** Absolute URL of the license freshness page. */
 export function freshnessPageUrl(site) {
   return `${String(site.siteUrl).replace(/\/+$/, "")}/freshness/`;
 }
@@ -166,8 +166,8 @@ export const SEO_DESCRIPTION_MAX = 160;
 const SEO_SUMMARY_MIN = 20;
 
 /**
- * An entry page's `<title>`: "name · licence", the name alone when that is
- * too long, and the site name nowhere (og:site_name carries it). The licence
+ * An entry page's `<title>`: "name · license", the name alone when that is
+ * too long, and the site name nowhere (og:site_name carries it). The license
  * is the part a searcher came for, so it is never the part that gets cut.
  */
 export function seoTitle(name, license, max = SEO_TITLE_MAX) {
@@ -177,13 +177,13 @@ export function seoTitle(name, license, max = SEO_TITLE_MAX) {
 }
 
 /**
- * An entry page's meta description: the licence, the commercial stance and
+ * An entry page's meta description: the license, the commercial stance and
  * the credit requirement first, then as much of the summary as fits.
  */
-/** The licence value as the start of a sentence: catalog vocabulary words become prose. */
-export function licencePhrase(license) {
+/** The license value as the start of a sentence: catalog vocabulary words become prose. */
+export function licensePhrase(license) {
   const v = String(license);
-  return { custom: "Custom licence", varies: "Mixed licences, per file", unknown: "Licence unknown", "public-domain": "Public domain" }[v] || v;
+  return { custom: "Custom license", varies: "Mixed licenses, per file", unknown: "License unknown", "public-domain": "Public domain" }[v] || v;
 }
 
 /** schema.org BreadcrumbList from [{ name, url }], in order from the site root. */
@@ -220,20 +220,20 @@ export function seoDescription(entry, max = SEO_DESCRIPTION_MAX - 5, { scope = n
           : "credit unclear";
   const scopeText = entry.engine_lock ? ` ${ENGINE_LOCK_LABELS[entry.engine_lock] || entry.engine_lock}.` : scope ? ` For ${scope} only.` : "";
   const limitsText = entry.limits ? ` ${entry.limits}.` : "";
-  const lead = `${licencePhrase(entry.license)}, ${stance}, ${credit}.${scopeText}${limitsText}`;
+  const lead = `${licensePhrase(entry.license)}, ${stance}, ${credit}.${scopeText}${limitsText}`;
   const summary = String(entry.summary || "").trim();
   if (!summary) return clipText(lead, max);
   const first = summary.split(/(?<=[.!?])\s+/)[0];
   // Clip the summary to the room the lead leaves, not the joined string:
   // clipping the whole would cut at the lead's own full stop and drop the
-  // summary entirely, leaving pages that share a licence with one description
+  // summary entirely, leaving pages that share a license with one description
   // (#286).
   const room = max - lead.length - 1;
   if (room < SEO_SUMMARY_MIN) return clipText(lead, max);
   return `${lead} ${clipText(first, room)}`;
 }
 
-/** The commercial-use colour an entry row carries (`--edge`). */
+/** The commercial-use color an entry row carries (`--edge`). */
 export function edgeVar(entry) {
   if (entry.commercial === true) return "var(--ok)";
   if (entry.commercial === false) return "var(--danger)";
@@ -242,7 +242,7 @@ export function edgeVar(entry) {
 }
 
 /** The one-line credit every page footer carries for the publisher previews. */
-export const PREVIEW_CREDIT_LINE = "Preview images belong to their publishers and are shown under each entry's licence.";
+export const PREVIEW_CREDIT_LINE = "Preview images belong to their publishers and are shown under each entry's license.";
 
 /**
  * The top bar every page shares, search included. `root` is the relative path
@@ -293,21 +293,21 @@ export function categorySidebarHtml({ root, categories, current, total, tools = 
   return `<aside class="sidebar" id="sidebar" aria-label="Categories and filters">
         <button type="button" class="filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filter-panel" hidden>Categories and filters</button>
         <div class="controls" id="filter-panel">
-          <nav aria-labelledby="categories-title">
+          <nav aria-labeledby="categories-title">
             <h2 class="side-head" id="categories-title">Categories</h2>
             <div class="side-cats">${cats.join("")}</div>
           </nav>
           ${tools}
         </div>
-        <nav class="side-links" aria-labelledby="start-title">
+        <nav class="side-links" aria-labeledby="start-title">
           <h2 class="side-head" id="start-title">Start here</h2>
           <a href="${root}#stacks">Starter stacks</a>
           <a href="${root}#starters">Safe first picks</a>
           <a href="${root}#alternatives-title">Replace a paid tool</a>
           <a href="${root}#guides">Guides</a>
-          <a href="${root}freshness/">Licence freshness</a>
+          <a href="${root}freshness/">License freshness</a>
         </nav>
-        <nav class="side-links" aria-labelledby="agents-title">
+        <nav class="side-links" aria-labeledby="agents-title">
           <h2 class="side-head" id="agents-title">For agents and scripts</h2>
           <a href="${root}guide/data/">Use the data</a>
           <a href="${root}llms.txt">llms.txt</a>
@@ -325,7 +325,7 @@ export function categorySidebarHtml({ root, categories, current, total, tools = 
 export function siteFooterHtml({ root, stamp, total, credit = true, current = null, repo = null }) {
   const links = [
     repo ? `<a href="${esc(repo)}">Contribute on GitHub</a>` : null,
-    current === "freshness" ? null : `<a href="${root}freshness/">Licence freshness</a>`,
+    current === "freshness" ? null : `<a href="${root}freshness/">License freshness</a>`,
     `<a href="${root}data.json">data.json</a>`,
     `<a href="${root}catalog.csv">CSV</a>`,
     `<a href="${root}feed.xml">feed</a>`,
@@ -336,7 +336,7 @@ export function siteFooterHtml({ root, stamp, total, credit = true, current = nu
     `<button type="button" class="link-button" data-keys-help>Keyboard shortcuts</button>`,
   ].filter(Boolean);
   return `<footer class="footer">
-      <p>Catalog metadata is CC0. Linked assets keep their own licences. This is the catalog's reading of each licence, not legal advice: re-check the live source before shipping.</p>
+      <p>Catalog metadata is CC0. Linked assets keep their own licenses. This is the catalog's reading of each license, not legal advice: re-check the live source before shipping.</p>
 ${credit ? `      <p class="footer-credit">${PREVIEW_CREDIT_LINE}</p>\n` : ""}      <p>${links.join(" · ")}</p>
       <p class="footer-privacy">Page views and searches that find nothing are counted with GoatCounter: no cookies, nothing that identifies you, and nothing is sent when your browser asks not to be tracked.</p>
       <p class="footer-sponsor">${sponsorButtonHtml()}</p>
@@ -447,7 +447,7 @@ export const OG_CARD_NAME = "og-card.png";
 
 /**
  * The <head> lines every page type shares: canonical, sitemap and feed
- * discovery, theme colours for both schemes, Open Graph and Twitter cards.
+ * discovery, theme colors for both schemes, Open Graph and Twitter cards.
  * One helper so an entry page cannot ship a thinner head than the home page.
  * `<title>` and `<meta name="description">` stay with each page. `root` is the
  * page's path back to the site root ("./", "../", "../../"): the icon, the

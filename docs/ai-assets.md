@@ -32,7 +32,7 @@ in whole or in part. If you ship any of it, it is content "created with the help
 tools" that players consume, so on Steam it belongs in the Pre-Generated part of the
 Content Survey, whoever ran the generator. Describe which assets and where they came
 from. The same holds for a library that mixes human and AI files, such as Soundza, if a
-file you use is labelled AI on its page. Other stores have their own rules; read them
+file you use is labeled AI on its page. Other stores have their own rules; read them
 before you submit.
 
 ## Mixed catalogs (human CC0 vs generator)

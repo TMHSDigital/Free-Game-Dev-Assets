@@ -19,7 +19,7 @@ status: active
 
 # Terrain3D
 
-Clipmap terrain system for Godot 4, built as a C++ GDExtension. This is the piece the catalog was missing between raw elevation data and a playable world: it imports 16-bit heightmaps, paints up to 32 texture layers with a detiling and triplanar option, and handles the LOD and collision generation that a MeshInstance-based terrain cannot at scale. Pairs directly with the DEM sources already catalogued.
+Clipmap terrain system for Godot 4, built as a C++ GDExtension. This is the piece the catalog was missing between raw elevation data and a playable world: it imports 16-bit heightmaps, paints up to 32 texture layers with a detiling and triplanar option, and handles the LOD and collision generation that a MeshInstance-based terrain cannot at scale. Pairs directly with the DEM sources already cataloged.
 
 ## Notes
 

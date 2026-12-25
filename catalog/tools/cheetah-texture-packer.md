@@ -34,7 +34,7 @@ Qt sprite atlas packer built on an aggressive MaxRects bin-packing heuristic, wi
 - Live GitHub `LICENSE` (2026-09-30): "GNU LESSER GENERAL PUBLIC LICENSE Version 3, 29 June 2007"
 - Live GitHub README (2026-09-30): "This tool was created as research implementation and never been released."
 - GitHub API (2026-09-30): `license.spdx_id` "LGPL-3.0", `pushed_at` 2016-11-05, not archived
-- Shallow clone of the default branch (2026-10-04): `LICENSE` still opens "GNU LESSER GENERAL PUBLIC LICENSE Version 3, 29 June 2007"; a grep of every `.cpp`, `.h` and `.pro` file in `src/` and the README for "licen", "GPL" and "later version" found no licence header or version statement
+- Shallow clone of the default branch (2026-10-04): `LICENSE` still opens "GNU LESSER GENERAL PUBLIC LICENSE Version 3, 29 June 2007"; a grep of every `.cpp`, `.h` and `.pro` file in `src/` and the README for "licen", "GPL" and "later version" found no license header or version statement
 
 ## Related
 

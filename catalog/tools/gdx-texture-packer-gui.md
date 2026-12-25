@@ -23,7 +23,7 @@ Desktop front end for the libGDX TexturePacker by Crashinvaders. It manages seve
 
 ## Notes
 
-- Apache-2.0 covers the application. Atlases you pack from your own sprites are your output, and nothing in the licence reaches them
+- Apache-2.0 covers the application. Atlases you pack from your own sprites are your output, and nothing in the license reaches them
 - If you only need the packer inside a Gradle build, the underlying libGDX TexturePacker lives in the libGDX repository (also Apache-2.0). This entry is the GUI
 - Last commit to master 2024-07-14 and last release 4.13.0 on 2023-11-02, so not yet inactive
 - Checklist: Apache text visible, commercial use of the software permitted, no NC/ND, tool vs atlas contents distinguished

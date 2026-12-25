@@ -45,7 +45,7 @@ export function backLinkHref(qs) {
 }
 
 /** An OPML bundle of the change feeds of `entries`, for a feed reader to import in one step. */
-export function changesOpml(entries, siteUrl, title = "Free Game Dev Assets: licence changes") {
+export function changesOpml(entries, siteUrl, title = "Free Game Dev Assets: license changes") {
   const base = String(siteUrl).replace(/\/+$/, "");
   const esx = (s) => escapeHtml(s);
   return `<?xml version="1.0" encoding="utf-8"?>

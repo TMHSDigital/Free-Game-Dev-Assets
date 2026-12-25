@@ -23,7 +23,7 @@ Several pairs and clusters below do the same job. What separates them:
 | Batch retopology | [quadriflow](quadriflow.md) | instant-meshes | Runs unattended, which is what you want in a pipeline step |
 
 Not interchangeable despite the names: [proton-scatter](proton-scatter.md) is 3D scattering
-along curves and surfaces, [scatter2d](scatter2d.md) is 2D. The four colourblindness tools
+along curves and surfaces, [scatter2d](scatter2d.md) is 2D. The four colorblindness tools
 each cover a different stage: [color-oracle](color-oracle.md) simulates full-screen on
 desktop, [sim-daltonism](sim-daltonism.md) is a live lens on macOS and iOS,
 [daltonlens](daltonlens.md) implements the more accurate models for analysis, and
@@ -166,7 +166,7 @@ desktop, [sim-daltonism](sim-daltonism.md) is a live lens on macOS and iOS,
 
 ## Godot 4 add-ons
 
-For an add-on, the licence is rarely the question. Whether it still builds against your
+For an add-on, the license is rarely the question. Whether it still builds against your
 engine version is. Maintenance was read from each repository on 2026-09-23.
 
 | Job | Take | Godot | Latest release | Last commit |
@@ -248,7 +248,7 @@ only release are Godot 3.
 Free, open-source plugins for Unreal Engine 5. The UE column is the range each project
 states, read on 2026-10-13; a blank means the project states none. The Unreal Engine
 EULA forbids combining the engine with GPL or LGPL code, so the validator rejects a
-copyleft licence here. Licensing and the Epic sample projects are covered in
+copyleft license here. Licensing and the Epic sample projects are covered in
 [`docs/unreal.md`](../../docs/unreal.md).
 
 | Job | Take | UE | Why |
@@ -256,7 +256,7 @@ copyleft licence here. Licensing and the Epic sample projects are covered in
 | Dialogue as a node graph | [dlgsystem](dlgsystem.md) | 5.6-5.8 | Graph editor, Blueprint and C++ |
 | Dialogue as a text script | [suds](suds.md) | | Plain-text scripts with choices, branches and variables |
 | Dialogue with a validator | [mountea-dialogue-system](mountea-dialogue-system.md) | 5.2-5.8 | Own graph editor; MPL-2.0, so modified plugin files stay open |
-| Save games and level persistence | [spud](spud.md) | | Saves streamed-level state without hand-written serialisation |
+| Save games and level persistence | [spud](spud.md) | | Saves streamed-level state without hand-written serialization |
 | Quests | [suqs](suqs.md) | | Data-driven objectives and tasks |
 | Event and mission flow | [flowgraph](flowgraph.md) | 5.6-5.8 | Asynchronous nodes for quests, story beats and level events |
 | Hair, tails and cloth jiggle | [kawaii-physics](kawaii-physics.md) | 5.3-5.8 | Cheap bone physics in the Anim Graph |

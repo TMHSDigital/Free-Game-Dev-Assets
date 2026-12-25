@@ -35,7 +35,7 @@ export function pluginEntry(e) {
     license: e.license,
     license_spdx: e.license_spdx || null,
     licenseFamily: e.licenseFamily,
-    // "notice" means carry the licence text with the files (MIT, OFL...),
+    // "notice" means carry the license text with the files (MIT, OFL...),
     // which owes.mjs lists apart from credits-screen lines.
     attributionClass: e.attributionClass,
     commercial: e.commercial,
@@ -50,7 +50,7 @@ export function pluginEntry(e) {
     status: e.status,
     verified: e.verified || null,
     summary: e.summary || "",
-    // Engines the entry can be used in (not locked out by licence or format).
+    // Engines the entry can be used in (not locked out by license or format).
     works_in: ENGINE_IDS.filter((k) => worksInEngine(e, k)),
     // Engines the entry is made for (tagged, native format or locked to it):
     // the site sorts these first when that engine is chosen.

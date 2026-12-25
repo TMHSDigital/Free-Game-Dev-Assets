@@ -25,7 +25,7 @@ A free sampler of 30 interface sounds in WAV and OGG, 44.1 kHz, 16 bit, mono, wi
 - Self submission: listed by the publisher (Kelvarion), who made the sounds.
 - Made with AI: the page states it in its own words (quoted in Evidence).
 - Price: the Lite download is free; the same page also sells a larger paid library. This entry covers the free sampler only, and the paid library is not covered here.
-- Licence: the download carries its own LICENSE.txt, a royalty-free commercial licence with no credit required. It forbids reselling or republishing the sounds as a pack, sample library or stock audio, and forbids registering them with a content identification system.
+- License: the download carries its own LICENSE.txt, a royalty-free commercial license with no credit required. It forbids reselling or republishing the sounds as a pack, sample library or stock audio, and forbids registering them with a content identification system.
 - Review: a maintainer reading of the publisher's own LICENSE.txt in the download, which is not quoted on the page in full.
 
 ## Evidence

@@ -2,11 +2,11 @@
 
 Where the catalog has been listed or announced, and where it still could be (#118). A living checklist: add the date and a link when an item is done, and a note when a list declines. Read each list's contribution rules before submitting; most want one line in an existing section, in their own format, and some ask for a minimum age or star count.
 
-The landing pages for posts: the [catalog](https://tmhsdigital.github.io/Free-Game-Dev-Assets/), [How each licence is read](method.md) for the method, and [Use the data](data.md) for the dataset. A draft announcement is in [launch-post.md](launch-post.md).
+The landing pages for posts: the [catalog](https://tmhsdigital.github.io/Free-Game-Dev-Assets/), [How each license is read](method.md) for the method, and [Use the data](data.md) for the dataset. A draft announcement is in [launch-post.md](launch-post.md).
 
 ## Curated lists
 
-Each open pull request to another repository has a tracking issue here, labelled `outreach` and titled with the reference ("Outreach: magictools (ellisonleao/magictools#538)"). A daily workflow (`.github/workflows/outreach-prs.yml`, `site/outreach-prs.mjs`) comments on the tracking issue when someone reviews or comments, and closes it when the pull request is merged or closed. To track a new one, open an issue in that shape; the first run records its state quietly.
+Each open pull request to another repository has a tracking issue here, labeled `outreach` and titled with the reference ("Outreach: magictools (ellisonleao/magictools#538)"). A daily workflow (`.github/workflows/outreach-prs.yml`, `site/outreach-prs.mjs`) comments on the tracking issue when someone reviews or comments, and closes it when the pull request is merged or closed. To track a new one, open an issue in that shape; the first run records its state quietly.
 
 | Target | What to add | Status |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Keep each hub copy pointing at the live files, or re-upload on a schedule, so it
 
 | Target | Angle | Status |
 | --- | --- | --- |
-| r/gamedev | "Every licence quoted and dated": the method, not a list dump | |
+| r/gamedev | "Every license quoted and dated": the method, not a list dump | |
 | r/godot and the Godot forum | The Godot stacks and the Godot plugin | |
 | itch.io community | Jam stacks: assets that need no credit | |
 | Hacker News (Show HN) | The validator and the data: a catalog that fails its own build when a claim has no evidence | |
@@ -41,7 +41,7 @@ Keep each hub copy pointing at the live files, or re-upload on a schedule, so it
 
 | Target | What to send | Status |
 | --- | --- | --- |
-| Organisers of upcoming itch.io jams | The three jam stacks: 2D no-credit, 3D low-poly, audio in 10 minutes | |
+| Organizers of upcoming itch.io jams | The three jam stacks: 2D no-credit, 3D low-poly, audio in 10 minutes | |
 | Recurring large jams with resource pages | The same, for their resources page | |
 
 ## Publishers

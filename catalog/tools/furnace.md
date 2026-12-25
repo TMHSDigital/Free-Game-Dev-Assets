@@ -25,8 +25,8 @@ Multi-system chiptune tracker that emulates a long list of sound chips (Yamaha F
 
 - The GPL covers the program. Music you write and render is your own; shipping Furnace itself inside a closed product would be a GPL event
 - **ASIO builds are GPL-3.0:** the `LICENSE` says enabling ASIO support at build time "will result in a GPLv3-licensed binary". Irrelevant to the music you export
-- Emulation cores and libraries carry their own licences in their source trees
-- Chip emulation is not a licence to any ROM, sample set or trademarked patch name
+- Emulation cores and libraries carry their own licenses in their source trees
+- Chip emulation is not a license to any ROM, sample set or trademarked patch name
 
 ## Evidence
 

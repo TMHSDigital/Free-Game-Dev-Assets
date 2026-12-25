@@ -24,7 +24,7 @@ A large library of free high-resolution photographs under the Unsplash License: 
 
 - Unsplash+ is a separate paid tier and is not covered here.
 - You may not sell a photo without significant modification, or compile Unsplash images into a similar or competing service.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

@@ -22,7 +22,7 @@ Voxel-style cube characters, animals, enemies, and environment models in one kit
 
 ## Notes
 
-- This is a mixed kit. You also get terrain/prop cubes. Catalogued under characters because that is the unmet need, not because the zip is characters-only.
+- This is a mixed kit. You also get terrain/prop cubes. Cataloged under characters because that is the unmet need, not because the zip is characters-only.
 - Animations are on the cube rigs. Not a Mixamo retarget source.
 - Standard vs Source split is the usual Quaternius pattern. License badge on this pack page is CC0.
 

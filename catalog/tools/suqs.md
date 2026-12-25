@@ -28,7 +28,7 @@ Data-driven quest system for Unreal Engine. Quest structures, objectives and tas
 - Install by cloning the repository (git submodule) or unzipping it into `YourProject/Plugins/SUQS`; it builds from source, so the project needs C++ enabled
 - Engine support: the README refers to the UE5 editor but names no minor versions, and the `.uplugin` has no `EngineVersion` key, so no `ue_versions` is recorded
 - Companion to SUDS (dialogue) and SPUD (saving) by the same author; quest progress can be persisted through SPUD
-- MIT is compatible with the Unreal Engine EULA, which forbids combining engine code with copyleft licences such as GPL, LGPL and CC-BY-SA; keep the copyright notice in your third-party credits
+- MIT is compatible with the Unreal Engine EULA, which forbids combining engine code with copyleft licenses such as GPL, LGPL and CC-BY-SA; keep the copyright notice in your third-party credits
 - Maintenance: GitHub API (2026-10-13) reports the repository not archived, last push 2026-10-13
 
 ## Evidence

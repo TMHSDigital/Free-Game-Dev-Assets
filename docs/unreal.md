@@ -2,11 +2,11 @@
 
 > This is the catalog's reading of Epic's terms, not legal advice. Every quote below was read on the live page on 2026-10-13; re-read the source before you ship.
 
-Unreal's free content changed a lot after the Unreal Marketplace became Fab in October 2024. This page covers what the catalog records for Unreal sources, the licence traps that are specific to Unreal, and where the Unreal entries are.
+Unreal's free content changed a lot after the Unreal Marketplace became Fab in October 2024. This page covers what the catalog records for Unreal sources, the license traps that are specific to Unreal, and where the Unreal entries are.
 
 ## What the catalog records
 
-- `engine_lock: unreal` marks a licence that only permits use in Unreal Engine-based products. Epic writes this on a Fab listing as "UE-Only Content - Licensed for Use Only with Unreal Engine-based Products". The site shows a **UE only** badge. An entry without it may still be *made for* Unreal; it just carries no engine restriction that we could read.
+- `engine_lock: unreal` marks a license that only permits use in Unreal Engine-based products. Epic writes this on a Fab listing as "UE-Only Content - Licensed for Use Only with Unreal Engine-based Products". The site shows a **UE only** badge. An entry without it may still be *made for* Unreal; it just carries no engine restriction that we could read.
 - `ue_versions` is the engine range the source itself states (a Fab listing's "Unreal Engine versions" field, a README, a `.uplugin` or release names). Each entry's Notes say where it came from. It is not a range we tested.
 - Unreal plugins are filed in `tools/` with the `unreal` subcategory and `delivery: [unreal-plugin]`. Unreal projects and content packs use `delivery: [unreal-project]`. The site's Engine and Delivery filters cover both.
 
@@ -16,7 +16,7 @@ The Unreal Engine EULA forbids mixing the engine with copyleft code or content. 
 
 What that means for this catalog:
 
-- **Plugins.** A GPL or LGPL Unreal plugin cannot ship in a UE game, so the validator rejects a copyleft licence on any entry with an Unreal format. [Mountea Dialogue System](../catalog/tools/mountea-dialogue-system.md) is MPL-2.0, which the EULA does not name; its entry explains the per-file obligation.
+- **Plugins.** A GPL or LGPL Unreal plugin cannot ship in a UE game, so the validator rejects a copyleft license on any entry with an Unreal format. [Mountea Dialogue System](../catalog/tools/mountea-dialogue-system.md) is MPL-2.0, which the EULA does not name; its entry explains the per-file obligation.
 - **CC-BY-SA art.** [docs/licenses.md](licenses.md) treats CC-BY-SA as commercial-OK with share-alike. That holds for most engines, but **not for Unreal**: the EULA names it. Check aggregator entries (OpenGameArt, LPC sprites, Freesound) file by file before importing into an Unreal project.
 - **GPL tools are fine.** Blender, GIMP, Krita and the other GPL editors in `tools/` are not combined with the engine; their output is yours. The clause is about code and content inside your Unreal project.
 
@@ -36,8 +36,8 @@ Most free Epic listings on Fab now sit under the **Fab Standard License**, whose
 ## Megascans and MetaHuman
 
 - **Megascans**: free claiming of the whole library ended at the end of 2024 (Epic's Fab launch post: "Acquire the Quixel Megascans library for free through the end of 2024"). Since January 2025 Epic gives a [free starter set](../catalog/3d/megascans-starter-content.md) under the Fab Standard License, with some tree packs and scenes Unreal-only. A Megascans clause in the Epic Content License still limits Megascans acquired outside a plan to "internal evaluation purposes", so the entry stays `needs-review` until Epic reconciles the two. Paid Megascans are covered by [fab-megascans-standard](../catalog/3d/fab-megascans-standard.md).
-- **MetaHuman**: from UE 5.6 it is covered by the Unreal Engine licence and Epic says MetaHumans can be used with any engine. Over $1 million in annual revenue, rendering outside Unreal needs a UE seat licence. The Epic Content License still says acquired MetaHuman *content* "may only be used and shared as UE-Only Content". The [entry](../catalog/characters/metahuman.md) quotes all three and stays `needs-review`.
-- **Free and Limited-Time Free listings** on Fab rotate every two weeks. The catalog lists [the program](../catalog/3d/fab-free-content.md), not individual giveaways; read each listing's licence.
+- **MetaHuman**: from UE 5.6 it is covered by the Unreal Engine license and Epic says MetaHumans can be used with any engine. Over $1 million in annual revenue, rendering outside Unreal needs a UE seat license. The Epic Content License still says acquired MetaHuman *content* "may only be used and shared as UE-Only Content". The [entry](../catalog/characters/metahuman.md) quotes all three and stays `needs-review`.
+- **Free and Limited-Time Free listings** on Fab rotate every two weeks. The catalog lists [the program](../catalog/3d/fab-free-content.md), not individual giveaways; read each listing's license.
 
 ## Where the Unreal entries are
 

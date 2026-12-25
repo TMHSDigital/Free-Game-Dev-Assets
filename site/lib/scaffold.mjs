@@ -61,7 +61,7 @@ export function newEntryText(template, { id, category, today }) {
     .replace(/^category: .*$/m, `category: ${category}`)
     .replace(/^added: .*$/m, `added: ${today}`)
     .replace(/^verified: .*$/m, `verified: ${today}`)
-    // Set active once the licence is read and quoted.
+    // Set active once the license is read and quoted.
     .replace(/^status: .*$/m, "status: needs-review");
 }
 
@@ -104,7 +104,7 @@ const yamlString = (s) => `"${String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\
  * A draft entry from a parsed New source form. It always starts
  * `needs-review`, and subcategories, formats and tags are left empty, so
  * validate fails until a maintainer has read the source and filled them in.
- * A licence outside the vocabulary becomes `unknown`. The reporter's quote
+ * A license outside the vocabulary becomes `unknown`. The reporter's quote
  * goes into Evidence, marked as reported, for the maintainer to re-read.
  * Returns `{ text, warnings }`.
  */
@@ -116,11 +116,11 @@ export function entryFromIssue(template, form, { id, issue, today, vocab }) {
   const reported = (form["License as stated on the live page"] || "").trim();
   const term = vocab.licenses?.[reported];
   const license = term ? reported : "unknown";
-  if (!term) warnings.push(`licence "${reported}" is not in site/license-vocabulary.json; set to unknown`);
+  if (!term) warnings.push(`license "${reported}" is not in site/license-vocabulary.json; set to unknown`);
   const commercial = Object.prototype.hasOwnProperty.call(FORM_COMMERCIAL, form["Commercial / game use"]) ? FORM_COMMERCIAL[form["Commercial / game use"]] : "unknown";
   const attribution = Object.prototype.hasOwnProperty.call(FORM_ATTRIBUTION, form["Credit required?"]) ? FORM_ATTRIBUTION[form["Credit required?"]] : "unknown";
   const credit = (form["Credit line as the source words it"] || "").trim();
-  const quote = (form["Licence quote and date"] || "").replace(/\s+/g, " ").trim();
+  const quote = (form["License quote and date"] || form["Licence quote and date"] || "").replace(/\s+/g, " ").trim();
   const quoteDate = quote.match(/\b(\d{4}-\d{2}-\d{2})\b/)?.[1];
   const verified = quoteDate && quoteDate <= today ? quoteDate : today;
   if (!quoteDate) warnings.push("the quote has no YYYY-MM-DD date; verified is set to today");
@@ -156,7 +156,7 @@ export function entryFromIssue(template, form, { id, issue, today, vocab }) {
     "",
     "## Evidence",
     "",
-    quote ? `- Reported in #${issue}: ${quote}` : `- Reported in #${issue} without a quote: read the licence page and quote it here.`,
+    quote ? `- Reported in #${issue}: ${quote}` : `- Reported in #${issue} without a quote: read the license page and quote it here.`,
     "",
   ];
   return { text: `${head}\n${body.join("\n")}`, warnings };

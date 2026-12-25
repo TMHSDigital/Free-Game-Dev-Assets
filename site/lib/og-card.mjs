@@ -76,7 +76,7 @@ const escCard = (s) =>
 export function entryCardRef(entry) {
   return {
     path: `entry/${entry.id}/${ENTRY_CARD_NAME}`,
-    alt: `${entry.name}: ${entry.license} licence, read at the source ${entry.verified || "(date not recorded)"}`,
+    alt: `${entry.name}: ${entry.license} license, read at the source ${entry.verified || "(date not recorded)"}`,
   };
 }
 
@@ -84,7 +84,7 @@ const COMMERCIAL_WORDS = { true: "Commercial use OK", false: "Not for commercial
 
 /**
  * The 1200x630 page site/entry-cards.mjs screenshots for one entry: its
- * name, category, licence, commercial verdict and the date the licence was
+ * name, category, license, commercial verdict and the date the license was
  * read. `fontRoot` is where the self-hosted fonts are served.
  */
 export function entryCardHtml(entry, { siteTitle, categoryLabel = entry.category, fontRoot = "/" }) {
@@ -111,8 +111,8 @@ h1 { margin: 12px 0 0; font-weight: 800; font-size: ${long ? 60 : 76}px; line-he
 <div class="site">${escCard(siteTitle)}</div>
 <div class="cat">${escCard(categoryLabel)}</div>
 <h1>${escCard(entry.name)}</h1>
-<div class="facts"><span class="pill">Licence: ${escCard(entry.license)}</span><span class="pill ${ok ? "ok" : "warn"}">${escCard(commercial)}</span>${entry.status === "active" ? "" : `<span class="pill warn">${escCard(entry.status)}</span>`}</div>
-<div class="read">Licence read at the source ${escCard(entry.verified || "(date not recorded)")}</div>
+<div class="facts"><span class="pill">License: ${escCard(entry.license)}</span><span class="pill ${ok ? "ok" : "warn"}">${escCard(commercial)}</span>${entry.status === "active" ? "" : `<span class="pill warn">${escCard(entry.status)}</span>`}</div>
+<div class="read">License read at the source ${escCard(entry.verified || "(date not recorded)")}</div>
 </body></html>
 `;
 }

@@ -25,7 +25,7 @@ Godot 4.3+ in-game developer console in GDScript, opened with the tilde key duri
 ## Notes
 
 - Self-submission: listed by the publisher, Lost Rabbit Digital
-- Review: a maintainer re-read of the licence, as required for a self-submission
+- Review: a maintainer re-read of the license, as required for a self-submission
 - Based on jitspoe's Godot Console; that project's `LICENSE.md` reads "MIT No Attribution" (read 2026-12-12)
 - In a release export the console is locked by default; the `console/enable_on_release_build` project setting or `Console.enable_on_release_build` turns it on
 - The engine-error capture needs Godot 4.5+ and is skipped on 4.3 and 4.4 (README)

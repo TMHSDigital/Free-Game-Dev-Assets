@@ -17,7 +17,7 @@ One markdown file per source under a category folder. To add one, run `npm run n
 
 ## Pick by the job
 
-Most sources in a category share a licence, so the licence rarely tells you which one to use.
+Most sources in a category share a license, so the license rarely tells you which one to use.
 These guides compare sources that look interchangeable and aren't. Several are measured from the
 files themselves, not the store pages.
 
@@ -48,4 +48,4 @@ that mixes several kinds is filed by its main one: dedicated HDRI publishers are
 
 Optional frontmatter (2D/UI): `grid_dimensions`, `camera_perspective`, `hardware_tags`. Any entry: `attribution_string` (required when `attribution_required` is true), `maintenance` (`archived` or `inactive`, for a source repository that is archived or has had no push in three years; the site shows it as a badge and the weekly link check reports a GitHub source whose state disagrees). See [`TEMPLATE.md`](TEMPLATE.md).
 
-Status legend: `active` = licence read at the source and quoted with a date · `needs-review` = useful but verify before shipping · `per-item` = an aggregator whose licence is set per item; read each item's own terms · `deprecated` = keep for history only.
+Status legend: `active` = license read at the source and quoted with a date · `needs-review` = useful but verify before shipping · `per-item` = an aggregator whose license is set per item; read each item's own terms · `deprecated` = keep for history only.

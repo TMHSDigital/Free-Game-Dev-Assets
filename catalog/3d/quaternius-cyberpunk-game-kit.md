@@ -23,7 +23,7 @@ status: active
 ## Notes
 
 - Live pack page License field is CC0. Body: free to use in personal and commercial projects.
-- Live page marks Textured with an x (untextured meshes). Catalogued as original CC0 geometry, not as a textured city pack.
+- Live page marks Textured with an x (untextured meshes). Cataloged as original CC0 geometry, not as a textured city pack.
 - Complements [quaternius-modular-sci-fi-megakit](quaternius-modular-sci-fi-megakit.md).
 - CC0 re-export does not license Rockstar assets. See [`docs/fivem.md`](../../docs/fivem.md).
 - Attribution example (optional): `Cyberpunk Game Kit by Quaternius (CC0)`

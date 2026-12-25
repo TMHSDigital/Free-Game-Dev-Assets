@@ -38,13 +38,13 @@ function header(site) {
 
 > ${site.tagline}
 
-A curated catalog of free game assets, libraries and tools. It holds links and licence metadata only; nothing is rehosted. Each licence was read at its source on the entry's verified date, and the entry page quotes it with dates. "needs-review" means a real question is open: read the entry's Notes before shipping. "per-item" marks an aggregator whose licence is set per file or listing: read each item's licence. Deprecated entries are not listed.
+A curated catalog of free game assets, libraries and tools. It holds links and license metadata only; nothing is rehosted. Each license was read at its source on the entry's verified date, and the entry page quotes it with dates. "needs-review" means a real question is open: read the entry's Notes before shipping. "per-item" marks an aggregator whose license is set per file or listing: read each item's license. Deprecated entries are not listed.
 
-Licence freshness, every entry by check date: ${freshnessPageUrl(site)}
+License freshness, every entry by check date: ${freshnessPageUrl(site)}
 
 ## Data
 
-- [data.json](${base(site)}/data.json): every entry with its licence fields; schema at ${base(site)}/data.schema.json
+- [data.json](${base(site)}/data.json): every entry with its license fields; schema at ${base(site)}/data.schema.json
 - [catalog.csv](${base(site)}/catalog.csv): one row per entry
 - One entry: ${base(site)}/entry/<id>/index.json (the same record; the page is ${base(site)}/entry/<id>/)
 - Search: ${base(site)}/?q=<words>#catalog opens the catalog filtered to those words
@@ -101,7 +101,7 @@ export function llmsFullTxt({ entries, site, categories, bodies, resolverFor, st
       const notesMd = sectionMarkdown(body, "Notes");
       const notes = notesMd ? absoluteLinks(notesMd, resolveLink, page) : null;
       out.push(
-        `### ${e.name}\n\nPage: ${page}\nSource: ${e.url}\nLicence: ${facts(e)}; verified ${e.verified}\n\n${lead}${notes ? `\n\n${notes}` : ""}\n`
+        `### ${e.name}\n\nPage: ${page}\nSource: ${e.url}\nLicense: ${facts(e)}; verified ${e.verified}\n\n${lead}${notes ? `\n\n${notes}` : ""}\n`
       );
     }
   }

@@ -1,5 +1,5 @@
 /**
- * Licence freshness: how recently each licence was read at its source.
+ * License freshness: how recently each license was read at its source.
  * Buckets come from verifiedAge, the function the homepage cards use, so the
  * summary and the cards cannot disagree. Pure: `now` is passed in.
  */
@@ -34,7 +34,7 @@ export function freshnessStats(entries, now) {
 
 /** The one-line summary, for the homepage and the top of /freshness/. */
 export function freshnessLineHtml(stats, stamp, href) {
-  return `<strong>${stats.fresh} of ${stats.total}</strong> licences re-read in the last ${VERIFIED_FRESH_DAYS} days. <a href="${esc(href)}">Every check, oldest first</a>.`;
+  return `<strong>${stats.fresh} of ${stats.total}</strong> licenses re-read in the last ${VERIFIED_FRESH_DAYS} days. <a href="${esc(href)}">Every check, oldest first</a>.`;
 }
 
 /** Days an entry counts as new on the home page. */
@@ -82,14 +82,14 @@ function rowHtml(r) {
             <td data-label="Age">${age}</td>
             <td data-label="Status"><span class="verified is-${r.bucket}">${BUCKET_WORDS[r.bucket]}</span></td>
             <td data-label="Entry"><a href="../entry/${esc(r.entry.id)}/">${esc(r.entry.name)}</a></td>
-            <td data-label="Licence">${esc(r.entry.license)}</td>
+            <td data-label="License">${esc(r.entry.license)}</td>
           </tr>`;
 }
 
 export function freshnessPageHtml({ stats, site, stamp, total, hasCard }) {
   const url = freshnessPageUrl(site);
-  const title = `Licence freshness | ${site.title}`;
-  const desc = `When each licence in the catalog was last read at its source, oldest first. As of ${stamp}.`;
+  const title = `License freshness | ${site.title}`;
+  const desc = `When each license in the catalog was last read at its source, oldest first. As of ${stamp}.`;
   return `<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -105,21 +105,21 @@ export function freshnessPageHtml({ stats, site, stamp, total, hasCard }) {
     <main class="section entry-page freshness-page" id="content">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="../#catalog">Catalog</a> <span aria-hidden="true">/</span>
-        <span aria-current="page">Licence freshness</span>
+        <span aria-current="page">License freshness</span>
       </nav>
-      <h1>Licence freshness</h1>
+      <h1>License freshness</h1>
       <p class="freshness-line">${freshnessLineHtml(stats, stamp, "#every-check")}</p>
-      <div class="entry-lead"><p>An entry's verified date is when someone last read its licence at the source. Each entry's page quotes that licence with dates. Deprecated entries are not counted.</p></div>
-      <section aria-labelledby="recent">
+      <div class="entry-lead"><p>An entry's verified date is when someone last read its license at the source. Each entry's page quotes that license with dates. Deprecated entries are not counted.</p></div>
+      <section aria-labeledby="recent">
         <h2 id="recent">Most recently checked</h2>
         <p>Checked on ${esc(stamp)} or in the ${RECENT_DAYS} days before it, newest first. The catalog keeps only the latest check date, so a first check and a recheck look the same.</p>
         ${recentHtml(stats.recent, stamp)}
       </section>
-      <section aria-labelledby="every-check">
+      <section aria-labeledby="every-check">
         <h2 id="every-check">Every check, oldest first</h2>
         <table class="fresh-table">
           <thead>
-            <tr><th scope="col">Checked</th><th scope="col">Age</th><th scope="col">Status</th><th scope="col">Entry</th><th scope="col">Licence</th></tr>
+            <tr><th scope="col">Checked</th><th scope="col">Age</th><th scope="col">Status</th><th scope="col">Entry</th><th scope="col">License</th></tr>
           </thead>
           <tbody>
           ${stats.rows.map(rowHtml).join("\n          ")}

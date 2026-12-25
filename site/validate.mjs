@@ -14,10 +14,10 @@ import {
   checkAiGuide,
   checkThumbManifest,
   checkCategoryReadmeRows,
-  checkComparisonLicences,
+  checkComparisonLicenses,
   checkCategorySets,
   checkCountTables,
-  checkLicenceGuide,
+  checkLicenseGuide,
   checkLineEndings,
   checkEntryCount,
   checkEntryText,
@@ -34,7 +34,7 @@ import {
 import { ANY_SCHEME_RE, EXTERNAL_SCHEME_RE, isListed, latestAllowedDate } from "./lib/shared.mjs";
 import { ledgerSections, readmeRecentBlock, recentBlock } from "./lib/ledger.mjs";
 import { readCatalog } from "./lib/entry-files.mjs";
-import { licenceTerms, listStackFiles } from "./lib/stacks.mjs";
+import { licenseTerms, listStackFiles } from "./lib/stacks.mjs";
 import { cliArgs } from "./lib/cli.mjs";
 
 // No flags: a mistyped one fails instead of being ignored.
@@ -195,7 +195,7 @@ export function validateRepo({ root = ROOT, listFiles = repoFiles } = {}) {
   );
   const vocab = JSON.parse(fs.readFileSync(path.join(site, "license-vocabulary.json"), "utf8"));
   errors.push(...checkPreviewVocabulary(vocab));
-  errors.push(...checkLicenceGuide(vocab, fs.readFileSync(path.join(root, "docs", "licenses.md"), "utf8")));
+  errors.push(...checkLicenseGuide(vocab, fs.readFileSync(path.join(root, "docs", "licenses.md"), "utf8")));
   const aliases = JSON.parse(fs.readFileSync(path.join(site, "value-aliases.json"), "utf8"));
   const formatVocab = JSON.parse(fs.readFileSync(path.join(site, "format-vocabulary.json"), "utf8"));
   const categories = catalogCategories(catalog);
@@ -239,7 +239,7 @@ export function validateRepo({ root = ROOT, listFiles = repoFiles } = {}) {
   for (const rel of strayStacks) errors.push(`${rel}: stacks live directly in stacks/; the build does not read subfolders`);
   for (const { rel, text } of stackFiles) if (hasEmoji(text)) errors.push(`${rel} contains emoji`);
   const entriesByPath = new Map(records.map(({ rel, meta }) => [rel, { id: String(meta.id), status: String(meta.status) }]));
-  errors.push(...checkStacks(stackFiles, entriesByPath, licenceTerms(vocab, [...spdxAllowed]), today));
+  errors.push(...checkStacks(stackFiles, entriesByPath, licenseTerms(vocab, [...spdxAllowed]), today));
 
   const byCategory = new Map();
   for (const record of records) {
@@ -254,7 +254,7 @@ export function validateRepo({ root = ROOT, listFiles = repoFiles } = {}) {
     errors.push(
       ...checkCategoryReadmeRows(cat, readText(readme), group)
     );
-    errors.push(...checkComparisonLicences(cat, readText(readme), entriesByRel));
+    errors.push(...checkComparisonLicenses(cat, readText(readme), entriesByRel));
   }
 
   errors.push(
@@ -317,7 +317,7 @@ export function validateRepo({ root = ROOT, listFiles = repoFiles } = {}) {
     errors.push(...checkRelativeLinks(file, root, realRoot));
   }
 
-  // Thumbnails: the manifest, the files and the licence gate must agree.
+  // Thumbnails: the manifest, the files and the license gate must agree.
   const thumbsDir = path.join(site, "public", "thumbs");
   const manifestPath = path.join(site, "thumbs.json");
   const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, "utf8")) : null;

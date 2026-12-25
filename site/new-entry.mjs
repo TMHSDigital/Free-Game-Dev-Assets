@@ -3,7 +3,7 @@
  * Starts a catalog entry from catalog/TEMPLATE.md:
  *   node site/new-entry.mjs <category> <id>
  * Writes catalog/<category>/<id>.md with the id, category and today's date
- * filled in, then prints the steps that still need a person: the licence
+ * filled in, then prints the steps that still need a person: the license
  * research, the category README row, and the checks.
  *
  * Or drafts one from a "New source" issue form (read-only `gh issue view`):
@@ -84,7 +84,7 @@ console.log(`wrote ${rel}${fromIssue ? ` (draft from #${fromIssue})` : ""}
 
 Next:
   1. ${fromIssue ? "Read the live source yourself and check every field the reporter gave; fill" : "Fill every frontmatter field from the live source page (CONTRIBUTING.md,\n     \"Frontmatter rules\"), and replace the example body. Fill"} subcategories,
-     formats and tags. Quote the licence in ## Evidence with today's date: (${today}).
+     formats and tags. Quote the license in ## Evidence with today's date: (${today}).
   2. Add a row for [${id}.md](${id}.md) to catalog/${category}/README.md.
   3. node site/sync-counts.mjs   (README counts, badge, expectedEntryCount)
   4. npm test && npm run validate   (quick; every message names ${rel} by

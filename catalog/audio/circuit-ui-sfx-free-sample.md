@@ -22,7 +22,7 @@ Twelve free retro game sound effects covering UI clicks, confirmations, errors, 
 
 ## Notes
 
-- Licence: the 12 sample sounds are CC0; the separate paid Circuit UI SFX Vol. 1 pack is not covered by this entry.
+- License: the 12 sample sounds are CC0; the separate paid Circuit UI SFX Vol. 1 pack is not covered by this entry.
 - Attribution: not required. The publisher's optional credit suggestion is "Circuit UI SFX Free Sample by SecondWindMC".
 - Provenance: the publisher's submission (PR #322) says the sounds are procedurally generated in code, not recorded, and that AI assistance was used in the production workflow. The sample page does not say how the sounds were made.
 - Engines: WAV files can be imported directly into Godot, GDevelop, Unity, Unreal, or custom engines. The page links separate Godot and GDevelop usage guides.

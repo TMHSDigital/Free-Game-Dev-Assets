@@ -18,7 +18,7 @@ export function owes(picked) {
   const credit = (i) => i.entry.attribution_required;
   return {
     credits: items.filter((i) => credit(i) === true).map((i) => ({ ...i, line: i.entry.attribution_string || null })),
-    // Licences that oblige you to carry their notice with the files (MIT, OFL,
+    // Licenses that oblige you to carry their notice with the files (MIT, OFL,
     // Apache...), which is not a credits-screen line (license-vocabulary.json).
     notices: items.filter((i) => i.entry.attributionClass === "notice"),
     // A notice pick owes something, so it is not also listed as owing nothing.
@@ -112,7 +112,7 @@ export function creditsFile(owed, { format = "md", pageUrl = () => "", date = ""
   out.push(md ? "# Credits" : "CREDITS\n=======");
   out.push(
     "",
-    `Made from ${madeFrom} on ${source}${date ? ` on ${date}` : ""}. Each licence was checked at its source on the date its catalog entry shows. This is the catalog's reading, not legal advice: re-read the source before you ship.`
+    `Made from ${madeFrom} on ${source}${date ? ` on ${date}` : ""}. Each license was checked at its source on the date its catalog entry shows. This is the catalog's reading, not legal advice: re-read the source before you ship.`
   );
 
   if (owed.credits.length) {
@@ -128,12 +128,12 @@ export function creditsFile(owed, { format = "md", pageUrl = () => "", date = ""
   }
   if (owed.notices.length) {
     heading("Notices to keep with the files");
-    out.push("Carry each licence and copyright notice with what you redistribute. This is not a credits-screen line.", "");
+    out.push("Carry each license and copyright notice with what you redistribute. This is not a credits-screen line.", "");
     list(owed.notices);
   }
   if (owed.perFile.length) {
     heading("Check each file");
-    out.push("Some files in these sources qualify and some do not. Check the licence of each file you take.", "");
+    out.push("Some files in these sources qualify and some do not. Check the license of each file you take.", "");
     list(owed.perFile);
   }
   if (owed.openQuestions.length) {

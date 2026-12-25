@@ -1,6 +1,6 @@
 /**
  * A category page. The list is complete without this script; with it the
- * page gains the Cards / List toggle, a filter box and the two licence
+ * page gains the Cards / List toggle, a filter box and the two license
  * switches in the sidebar (counts beside each), and the sidebar folds
  * behind a button on small screens. The filter state is kept in the URL
  * (?q=, commercial=1, noattr=1), so a filtered list can be shared.

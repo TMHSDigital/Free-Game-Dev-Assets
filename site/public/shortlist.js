@@ -112,7 +112,7 @@ function renderPanel() {
   document.getElementById("shortlist-items").innerHTML = ids
     .map((id) => {
       const e = byId[id];
-      return `<li><a href="entry/${encodeURIComponent(id)}/">${escapeHtml(e.name)}</a> <span class="shortlist-licence">${escapeHtml(e.license)}</span>
+      return `<li><a href="entry/${encodeURIComponent(id)}/">${escapeHtml(e.name)}</a> <span class="shortlist-license">${escapeHtml(e.license)}</span>
         <button type="button" class="link-button" data-shortlist-remove="${escapeHtml(id)}">Remove<span class="sr-only"> ${escapeHtml(e.name)}</span></button></li>`;
     })
     .join("");
@@ -161,7 +161,7 @@ document.addEventListener("click", (e) => {
   if (what === "md" || what === "txt") exportFile(what);
   if (what === "opml") {
     const siteUrl = data.site?.siteUrl || "";
-    download("licence-changes.opml", changesOpml(ids.map((id) => byId[id]), siteUrl), "text/x-opml");
+    download("license-changes.opml", changesOpml(ids.map((id) => byId[id]), siteUrl), "text/x-opml");
   }
   if (what === "clear") {
     update([]);

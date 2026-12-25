@@ -16,13 +16,13 @@ import { readArgs, runsAsMain } from "../lib/cli.mjs";
 export const TOOLS = [
   {
     name: "search_assets",
-    description: "Search the Free Game Dev Assets catalog of free game assets and tools. Every licence was read at its source; results carry the licence, whether commercial use is OK, the credit owed and the date the licence was last checked.",
+    description: "Search the Free Game Dev Assets catalog of free game assets and tools. Every license was read at its source; results carry the license, whether commercial use is OK, the credit owed and the date the license was last checked.",
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", description: "Words to search for, e.g. \"pixel font\"" },
         category: { type: "string", description: "3d, 2d, audio, characters, environment, fonts, shaders-vfx, animation, video or tools" },
-        license: { type: "string", description: "A licence value (CC0, CC-BY-4.0, MIT...), SPDX id, or licence family" },
+        license: { type: "string", description: "A license value (CC0, CC-BY-4.0, MIT...), SPDX id, or license family" },
         commercial: { type: "boolean", description: "Only sources usable in a commercial game (including per-file ones)" },
         no_attribution: { type: "boolean", description: "Only sources that need no credit line" },
         engine: { type: "string", enum: ["godot", "unity", "unreal"], description: "Hide sources made only for other engines" },

@@ -64,7 +64,7 @@ function owesHtml(owed) {
     groups.push(`<div class="owes-group"><h3>Credits to ship</h3><ul class="credit-list" id="credits-list">${items}</ul>${allButton}</div>`);
   }
   if (owed.notices.length) {
-    groups.push(`<div class="owes-group"><h3>Notices to keep with the files</h3><p>Carry each licence and copyright notice with what you redistribute from ${names(owed.notices)}. This is not a credits-screen line.</p></div>`);
+    groups.push(`<div class="owes-group"><h3>Notices to keep with the files</h3><p>Carry each license and copyright notice with what you redistribute from ${names(owed.notices)}. This is not a credits-screen line.</p></div>`);
   }
   if (owed.noCredit.length) {
     const n = owed.noCredit.length;
@@ -85,7 +85,7 @@ function owesHtml(owed) {
 
 /** One pick: the entry's card with the need above its title and the reason below its meta line. */
 function rowHtml(r, now, repo) {
-  const flag = r.entry.status === "needs-review" ? ' <span class="pick-flag">needs review</span>' : r.entry.status === "per-item" ? ' <span class="pick-flag">licence per item</span>' : "";
+  const flag = r.entry.status === "needs-review" ? ' <span class="pick-flag">needs review</span>' : r.entry.status === "per-item" ? ' <span class="pick-flag">license per item</span>' : "";
   const lead = `<p class="pick-need">${esc(r.need)}${flag}</p>`;
   const trail = `<p class="pick-why">${r.whyHtml}</p>`;
   // Picks sit under a section h2, so the card titles are h3.
@@ -99,7 +99,7 @@ export function stackPageHtml({ stack, sections, gapsHtml, leadHtml, owed, site,
   const title = `${meta.title} | ${site.title}`;
   const sectionHtml = sections
     .map(
-      (s) => `<section class="stack-section" aria-labelledby="sec-${esc(s.name.toLowerCase())}">
+      (s) => `<section class="stack-section" aria-labeledby="sec-${esc(s.name.toLowerCase())}">
         <h2 id="sec-${esc(s.name.toLowerCase())}">${esc(s.name)}</h2>
         <ul class="pick-list entry-list">
           ${s.rows.map((r) => rowHtml(r, now, repo)).join("\n          ")}
@@ -108,7 +108,7 @@ export function stackPageHtml({ stack, sections, gapsHtml, leadHtml, owed, site,
     )
     .join("\n      ");
   const gaps = gapsHtml.length
-    ? `<section class="stack-section" aria-labelledby="sec-gaps">
+    ? `<section class="stack-section" aria-labeledby="sec-gaps">
         <h2 id="sec-gaps">Gaps</h2>
         <ul class="gap-list">${gapsHtml.map((g) => `<li>${g}</li>`).join("")}</ul>
       </section>`
@@ -142,13 +142,13 @@ export function stackPageHtml({ stack, sections, gapsHtml, leadHtml, owed, site,
       <h1>${esc(meta.title)}</h1>
       <div class="entry-lead"><p>${esc(meta.task)}</p>${leadHtml}</div>
       ${shortlistAll}
-      <section class="owes" aria-labelledby="owes-title">
+      <section class="owes" aria-labeledby="owes-title">
         <h2 id="owes-title">What this stack owes</h2>
         ${owesHtml(owed)}
       </section>
       ${sectionHtml}
       ${gaps}
-      <p class="stack-note">Stack walked ${esc(meta.walked)}. Each licence is only as current as its entry's verified date.</p>
+      <p class="stack-note">Stack walked ${esc(meta.walked)}. Each license is only as current as its entry's verified date.</p>
     </main>
     ${siteFooterHtml({ root: "../../", stamp, total })}
     ${script}

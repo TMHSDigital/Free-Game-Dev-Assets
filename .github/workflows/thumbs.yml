@@ -1,7 +1,7 @@
 name: Monthly thumbnail refresh
 
 # On the first of each month: re-fetch the publisher previews that are due
-# (older than 180 days, licence changed, or new eligible entries), push the
+# (older than 180 days, license changed, or new eligible entries), push the
 # changed files to a thumbs/<month> branch and open or update one issue with
 # the compare link. The repository does not let Actions open pull requests,
 # and a token-made pull request would not run CI, so the maintainer opens it

@@ -1,6 +1,6 @@
 /**
  * Theme choice (#111): dark by default, light when the reader picks it, kept
- * in this browser. Loaded as a plain blocking script in <head> so the colours
+ * in this browser. Loaded as a plain blocking script in <head> so the colors
  * are right before the first paint; the Content-Security-Policy allows no
  * inline script, so this file is it. The header button switches between the
  * two. It also registers the offline service worker (sw.js) and the keyboard
@@ -79,7 +79,7 @@
     if (!help) {
       help = document.createElement("dialog");
       help.className = "keys-help";
-      help.setAttribute("aria-labelledby", "keys-help-title");
+      help.setAttribute("aria-labeledby", "keys-help-title");
       const rows = KEYS.map(([k, what]) => `<div><dt><kbd>${k}</kbd></dt><dd>${what}</dd></div>`).join("");
       help.innerHTML = `<h2 id="keys-help-title">Keyboard shortcuts</h2><dl>${rows}</dl><form method="dialog"><button class="btn-ghost">Close</button></form>`;
       document.body.append(help);
@@ -91,7 +91,7 @@
   const moveBy = (step) => {
     const cards = visibleCards();
     if (!cards.length) {
-      // An entry page: its pager links the neighbours in the category.
+      // An entry page: its pager links the neighbors in the category.
       const near = document.querySelector(`.page-pager a[rel="${step > 0 ? "next" : "prev"}"]`);
       if (near) location.href = near.href;
       return;

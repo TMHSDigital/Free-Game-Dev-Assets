@@ -1,17 +1,17 @@
 # Shipping to Steam, consoles and app stores
 
-Most free-asset licences were written for files you hand to someone else, not for a
+Most free-asset licenses were written for files you hand to someone else, not for a
 game sold through a store that wraps it in DRM, signs it, and forbids users from
 changing it. Three clauses cause most of the trouble at release time: the CC-BY
 anti-DRM clause, copyleft terms against app-store terms, and LGPL's relinking rule on
 platforms that allow no dynamic linking. Steam also asks you to disclose AI content.
-Each section quotes the licence text it relies on, with the date it was read. This is
+Each section quotes the license text it relies on, with the date it was read. This is
 the catalog's reading, not legal advice.
 
 ## The CC-BY anti-DRM clause
 
-The Creative Commons licences with conditions (CC BY and its variants; not CC0) forbid
-you to use technical measures to stop others from using the work as the licence allows.
+The Creative Commons licenses with conditions (CC BY and its variants; not CC0) forbid
+you to use technical measures to stop others from using the work as the license allows.
 
 - **CC BY 3.0**, Section 4(a), read 2026-11-03: "When You Distribute or Publicly Perform
   the Work, You may not impose any effective technological measures on the Work that
@@ -39,24 +39,24 @@ What to do:
   versions of its sprites for exactly this reason: OGA-BY 3.0 is CC-BY without the
   anti-DRM clause.
 - For a CC BY 3.0 asset you need, ask the author for a waiver or a 4.0 or OGA-BY
-  licence, or ship the file where players can reach it (a loose file beside the
+  license, or ship the file where players can reach it (a loose file beside the
   executable rather than inside an encrypted package).
-- Share-alike (CC-BY-SA) licences carry the same clause, as well as their copyleft.
+- Share-alike (CC-BY-SA) licenses carry the same clause, as well as their copyleft.
 
 ## App stores and copyleft
 
 Store terms of use can restrict copying and changing what a customer downloads, which
-sits badly with licences that require every recipient to be free to do both. The
+sits badly with licenses that require every recipient to be free to do both. The
 [OpenGameArt](../catalog/2d/opengameart.md) FAQ, read 2026-09-26, answers the question of
 using its art on the Apple App Store with "Not necessarily": Apple's terms "conflict
 with the terms of the GNU GPL, the GNU LGPL, CC-BY-SA, and CC-BY". The catalog's advice
-for an App Store build is to prefer CC0, OGA-BY or a permissive code licence (MIT, BSD,
+for an App Store build is to prefer CC0, OGA-BY or a permissive code license (MIT, BSD,
 Apache-2.0), or to get the author's written consent first.
 
 The same reasoning applies to GPL code you link into the game: a store build is a
 distribution, and you cannot meet the GPL's terms if the store forbids what the GPL
 grants. GPL tools you only use to make assets, such as an editor, are a different case;
-see [the licence guide](licenses.md).
+see [the license guide](licenses.md).
 
 ## LGPL on consoles and closed platforms
 
@@ -91,9 +91,9 @@ and what it means for an entry tagged `ai-generated`, are in
 
 ## Before you submit
 
-1. List every third-party asset and library in the build, with its licence.
+1. List every third-party asset and library in the build, with its license.
 2. CC BY 3.0, CC-BY-SA, GPL or LGPL in a console, iOS or other locked-down build: replace
    it, get the author's consent, or keep it out of that build.
-3. LGPL on desktop: link it dynamically and ship its licence and source offer.
-4. Ship your credits and licence notices; see [the licence guide](licenses.md).
+3. LGPL on desktop: link it dynamically and ship its license and source offer.
+4. Ship your credits and license notices; see [the license guide](licenses.md).
 5. AI-made content: fill in the Content Survey's AI section.

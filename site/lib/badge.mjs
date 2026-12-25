@@ -1,11 +1,11 @@
 /**
  * The per-entry badge (#117): a static SVG at badge/<id>.svg saying the
- * catalog read the source's licence and when, for publishers to link back
- * with. Coloured by licence family. Pure.
+ * catalog read the source's license and when, for publishers to link back
+ * with. Colored by license family. Pure.
  */
 import { esc } from "./shared.mjs";
 
-const FAMILY_COLOURS = {
+const FAMILY_COLORS = {
   "public-domain": "#2e7d32",
   permissive: "#1565c0",
   "cc-by": "#00796b",
@@ -20,13 +20,13 @@ export function textWidth(text) {
   return Math.ceil(w);
 }
 
-/** The badge SVG: "Free Game Dev Assets | <licence> · read <date>". */
+/** The badge SVG: "Free Game Dev Assets | <license> · read <date>". */
 export function badgeSvg(entry) {
   const left = "Free Game Dev Assets";
   const right = `${entry.license}${entry.verified ? ` · read ${entry.verified}` : ""}`;
   const lw = textWidth(left) + 12;
   const rw = textWidth(right) + 12;
-  const colour = FAMILY_COLOURS[entry.licenseFamily] || "#5a6472";
+  const colour = FAMILY_COLORS[entry.licenseFamily] || "#5a6472";
   const label = `${left}: ${right}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${lw + rw}" height="20" role="img" aria-label="${esc(label)}">
   <title>${esc(label)}</title>
@@ -45,7 +45,7 @@ export function badgeSnippets(entry, siteUrl) {
   const base = String(siteUrl).replace(/\/+$/, "");
   const page = `${base}/entry/${entry.id}/`;
   const img = `${base}/badge/${entry.id}.svg`;
-  const alt = `Licence read by Free Game Dev Assets`;
+  const alt = `License read by Free Game Dev Assets`;
   return {
     markdown: `[![${alt}](${img})](${page})`,
     html: `<a href="${page}"><img src="${img}" alt="${alt}" /></a>`,

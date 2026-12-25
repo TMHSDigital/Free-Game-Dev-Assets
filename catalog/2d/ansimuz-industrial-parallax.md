@@ -24,9 +24,9 @@ A night-time industrial skyline split into four seamless, looping layers for a s
 ## Notes
 
 - **Measured from the download, 2026-09-23:** four PNG layers (`foreground` 272x104, `buildings` 272x150, `far-buildings` 213x142, `bg` 272x160), the layered PSD, and a `license.txt`
-- Small pixel-art canvas, about 272 pixels wide. Scale with nearest-neighbour filtering (in Godot, the texture filter set to Nearest) or it will blur
+- Small pixel-art canvas, about 272 pixels wide. Scale with nearest-neighbor filtering (in Godot, the texture filter set to Nearest) or it will blur
 - One scene. ansimuz is the author of [ansimuz-sunnyland](ansimuz-sunnyland.md); ansimuz's paid packs on itch.io are separate and not covered here
-- OpenGameArt hosts it; the CC0 is in both the submission's licence field and the author's bundled `license.txt`
+- OpenGameArt hosts it; the CC0 is in both the submission's license field and the author's bundled `license.txt`
 
 ## Evidence
 

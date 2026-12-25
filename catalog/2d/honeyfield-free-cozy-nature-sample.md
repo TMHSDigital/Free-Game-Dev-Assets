@@ -26,7 +26,7 @@ A free spring sample of the paid Honeyfield Core Nature pack, in 16x16 pixel art
 - Self-submission: listed by the publisher
 - Overlap: a spring nature sample of the same pack (19 sprites, 13 animations, 2 terrain sets) is part of the [honeyfield-free-cozy-farm-pixel-starter](honeyfield-free-cozy-farm-pixel-starter.md) download
 - Provenance: the itch.io AI disclosure on the page reads "AI Assisted, Code, Text". The page does not describe the sprites as AI-generated, so the entry is not tagged `ai-generated`; read [../../docs/ai-assets.md](../../docs/ai-assets.md) if your store asks about AI tools
-- Paid tier: the full Core Nature pack is sold on the same itch.io account; the page says the paid packs keep their own licence, and it is not covered by this entry
+- Paid tier: the full Core Nature pack is sold on the same itch.io account; the page says the paid packs keep their own license, and it is not covered by this entry
 - Review: a maintainer re-read of the CC0 grant on the live page, as required for a self-submission, and a decision on whether the itch.io AI disclosure (Code, Text) calls for the ai-generated tag
 
 ## Evidence

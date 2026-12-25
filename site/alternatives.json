@@ -4,7 +4,7 @@
     {
       "slug": "synty-low-poly-packs",
       "title": "Free alternatives to Synty low-poly packs",
-      "context": "Synty sells themed low-poly 3D packs (towns, dungeons, sci-fi) for game engines. These catalog sources offer free low-poly 3D kits and characters in a similar flat, stylised look; each card shows the licence as read at the source.",
+      "context": "Synty sells themed low-poly 3D packs (towns, dungeons, sci-fi) for game engines. These catalog sources offer free low-poly 3D kits and characters in a similar flat, stylized look; each card shows the license as read at the source.",
       "categories": ["3d", "characters"],
       "tags": ["low-poly", "modular"],
       "subcategories": ["modular"]
@@ -29,7 +29,7 @@
     {
       "slug": "aseprite",
       "title": "Free alternatives to Aseprite",
-      "context": "Aseprite is a paid pixel-art and sprite animation editor. These catalog sources are free pixel-art editors and sprite tools; each tool's own licence is separate from the art you make with it.",
+      "context": "Aseprite is a paid pixel-art and sprite animation editor. These catalog sources are free pixel-art editors and sprite tools; each tool's own license is separate from the art you make with it.",
       "categories": ["tools"],
       "tags": ["sprite-editor"],
       "subcategories": ["pixel"]
@@ -43,7 +43,7 @@
     {
       "slug": "stock-music-subscriptions",
       "title": "Free alternatives to stock music subscriptions",
-      "context": "Subscription libraries license music for videos and games for a monthly fee. These catalog sources offer free music for games; several ask for credit, and each card shows what the licence asks.",
+      "context": "Subscription libraries license music for videos and games for a monthly fee. These catalog sources offer free music for games; several ask for credit, and each card shows what the license asks.",
       "categories": ["audio"],
       "tags": ["chiptune", "loops"],
       "subcategories": ["music", "loops", "jingles"]

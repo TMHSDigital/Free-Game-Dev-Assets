@@ -1,7 +1,7 @@
 /**
  * "Free alternatives to ..." pages (#189): one per common search, defined in
  * site/alternatives.json, listing the active catalog entries that answer it
- * with their recorded licence verdicts. Pure.
+ * with their recorded license verdicts. Pure.
  */
 import { groupedEntriesHtml } from "./cards.mjs";
 import { baseHeadHtml, breadcrumbLd, clipText, entryPageUrl, esc, SEO_DESCRIPTION_MAX, SEO_TITLE_MAX, PAGE_MODULES, siteHeaderHtml, siteFooterHtml } from "./shared.mjs";
@@ -18,7 +18,7 @@ export function alternativesPageUrl(site, slug) {
  * The active entries a page lists: any id in `ids`, or an entry in one of
  * `categories` carrying one of `tags` or `subcategories`, less `exclude`.
  * Only `active` entries: a page meant for search traffic shows settled
- * licences only.
+ * licenses only.
  */
 export function alternativesFor(def, entries) {
   const ids = new Set(def.ids || []);
@@ -83,7 +83,7 @@ export function alternativesPageHtml({ def, entries, categories, site, stamp, to
   const url = alternativesPageUrl(site, def.slug);
   const n = entries.length;
   const sources = `${n} free ${n === 1 ? "source" : "sources"}`;
-  const description = clipText(`${def.title}: ${sources} for games, each licence read at the source and dated.`, SEO_DESCRIPTION_MAX);
+  const description = clipText(`${def.title}: ${sources} for games, each license read at the source and dated.`, SEO_DESCRIPTION_MAX);
   const title = `${def.title} | ${site.title}`;
   const repo = site.repo;
   // Grouped by category in the catalog's order, as on the home page.
@@ -109,7 +109,7 @@ export function alternativesPageHtml({ def, entries, categories, site, stamp, to
       </nav>
       <h1>${esc(def.title)}</h1>
       <p class="section-blurb">${esc(def.context)}</p>
-      <p class="section-blurb">${esc(sources)}, active entries only. Licences are as the catalog read them at the source on each entry's verified date; re-check the live source before shipping.</p>
+      <p class="section-blurb">${esc(sources)}, active entries only. Licenses are as the catalog read them at the source on each entry's verified date; re-check the live source before shipping.</p>
       <div class="entry-list" id="entry-grid">
 ${grid}
       </div>

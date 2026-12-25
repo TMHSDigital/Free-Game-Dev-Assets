@@ -15,7 +15,7 @@ permissions:
   id-token: write
 
 # One deploy at a time. A run in progress finishes; the next one queues
-# behind it rather than cancelling a production deploy halfway.
+# behind it rather than canceling a production deploy halfway.
 concurrency:
   group: pages
   cancel-in-progress: false

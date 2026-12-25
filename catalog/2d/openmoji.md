@@ -24,8 +24,8 @@ An open-source emoji and icon set in one consistent outline style, covering the 
 
 ## Notes
 
-- Share-alike: changed versions of the emoji must carry the same licence. Using them unchanged in a game still needs the credit.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Share-alike: changed versions of the emoji must carry the same license. Using them unchanged in a game still needs the credit.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

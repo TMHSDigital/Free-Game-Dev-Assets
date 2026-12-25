@@ -28,7 +28,7 @@ Community guide to Unreal Engine's Gameplay Ability System plugin, with a small 
 - Version recorded from the README: "The Sample Project and documentation are current with **Unreal Engine 5.3**"; the `.uproject` declares `"EngineAssociation": "5.3"`; branches for older engine versions exist but the README says they "are no longer supported"
 - GAS changes between engine releases, so check the engine source for anything newer than 5.3; the README itself says "The best documentation will always be the plugin source code"
 - The author also maintains GASShooter, a sister sample linked from the README for more advanced multiplayer shooter techniques
-- MIT is compatible with the Unreal Engine EULA, which forbids combining engine code with copyleft licences such as GPL and LGPL; keep the copyright notice if you reuse the sample code
+- MIT is compatible with the Unreal Engine EULA, which forbids combining engine code with copyleft licenses such as GPL and LGPL; keep the copyright notice if you reuse the sample code
 - Maintenance: GitHub API (2026-10-13) reports the repository not archived, last push 2024-04-06
 
 ## Evidence

@@ -24,7 +24,7 @@ Toon shooter kit: characters with 17 animations, enemies, and environment pieces
 
 - Do not treat this as an FPS arm/hand rig. You still need to build or buy viewmodel hands.
 - 17 clips on the character rigs. Pair with UAL only if you retarget and accept toon vs UAL style mismatch.
-- Mixed kit (chars + env). Catalogued here for the shooter characters.
+- Mixed kit (chars + env). Cataloged here for the shooter characters.
 
 ## Evidence
 

@@ -21,20 +21,20 @@ Curated pixel palettes and tools. **No site-wide commercial grant** — most pal
 
 ## Notes
 
-- `lospec.com/terms` still 404; the footer links [Terms and Conditions](https://lospec.com/terms-and-conditions) instead. Read on 2026-09-26: a generic website/store ToS with no licence for palettes, so there is still no site-wide grant. Open question: each palette's own terms (most pages show none), which keeps `commercial` and `attribution_required` at `unknown`
+- `lospec.com/terms` still 404; the footer links [Terms and Conditions](https://lospec.com/terms-and-conditions) instead. Read on 2026-09-26: a generic website/store ToS with no license for palettes, so there is still no site-wide grant. Open question: each palette's own terms (most pages show none), which keeps `commercial` and `attribution_required` at `unknown`
 - [privacy-policy](https://lospec.com/privacy-policy) / [about](https://lospec.com/about) have no palette license grant
 - Hardware palettes are often usable as color lists; artist palettes need author terms
 - Prefer [paleto-vol01](paleto-vol01.md) when you need a verified commercial-ok starter set
-- Review: settle each palette's own terms, since the site has no licence grant and most palette pages show none.
+- Review: settle each palette's own terms, since the site has no license grant and most palette pages show none.
 
 ## Evidence
 
 - Live Sweetie 16 / DawnBringer 16 pages (2026-07-20): no license field → catalog-level `commercial: unknown`
 - Live [palette-list/tag/cc0](https://lospec.com/palette-list/tag/cc0) (2026-07-20): some uploads self-tag CC0 (e.g. Paleto) — not a site-wide grant → keep `needs-review`
-- Live [Terms and Conditions](https://lospec.com/terms-and-conditions) (2026-09-26): covers use of the site and store ("This website is operated by Lospec"); sections on user submissions and prohibited uses, no licence granted for palette content
-- Live [Sweetie 16](https://lospec.com/palette-list/sweetie-16) (2026-09-26): "Palette created by GrafxKid", tags and download count only; no licence field
-- Live [Terms and Conditions](https://lospec.com/terms-and-conditions) (2026-10-04): unchanged; the only content clauses are about comments and prohibited uses ("You agree that your comments will not violate any right of any third-party, including copyright"), and no licence is granted for palettes
-- Live [Sweetie 16](https://lospec.com/palette-list/sweetie-16) (2026-10-04): "Palette created by GrafxKid", "Number of colors: 16", tags "artist, grafxkid, skeddlespicks"; still no licence field. Open question unchanged: palettes carry no per-item licence, so `commercial` and `attribution_required` stay `unknown`
+- Live [Terms and Conditions](https://lospec.com/terms-and-conditions) (2026-09-26): covers use of the site and store ("This website is operated by Lospec"); sections on user submissions and prohibited uses, no license granted for palette content
+- Live [Sweetie 16](https://lospec.com/palette-list/sweetie-16) (2026-09-26): "Palette created by GrafxKid", tags and download count only; no license field
+- Live [Terms and Conditions](https://lospec.com/terms-and-conditions) (2026-10-04): unchanged; the only content clauses are about comments and prohibited uses ("You agree that your comments will not violate any right of any third-party, including copyright"), and no license is granted for palettes
+- Live [Sweetie 16](https://lospec.com/palette-list/sweetie-16) (2026-10-04): "Palette created by GrafxKid", "Number of colors: 16", tags "artist, grafxkid, skeddlespicks"; still no license field. Open question unchanged: palettes carry no per-item license, so `commercial` and `attribution_required` stay `unknown`
 
 ## Related
 

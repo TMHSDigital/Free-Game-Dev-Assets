@@ -6,10 +6,10 @@ run should not spend time re-deciding.
 
 ## 2026-11-18 (re-verify the oldest readings, #94; backlog decisions)
 
-Re-read 68 licences at their sources: the 53 entries last read on 2026-07-19/20 (#94) and the 15 others older than 90 days. Every quoted licence line was still there, so no licence, commercial or attribution field changed; each entry gained a dated "Re-read" Evidence line linking the page read, and `verified: 2026-11-18`. Pages that refuse scripts (itch.io, Ko-fi, MoCap Online) were read in a browser.
+Re-read 68 licenses at their sources: the 53 entries last read on 2026-07-19/20 (#94) and the 15 others older than 90 days. Every quoted license line was still there, so no license, commercial or attribution field changed; each entry gained a dated "Re-read" Evidence line linking the page read, and `verified: 2026-11-18`. Pages that refuse scripts (itch.io, Ko-fi, MoCap Online) were read in a browser.
 
-- **Method:** a script compared each entry's quoted Evidence words with the live page, its `license_url` and, for GitHub sources, the LICENSE file; every entry the script could not match was read by hand. Quotes that only matched loosely were replaced by the page's own licence line.
-- **Did not change:** copyright years that moved on (Sky3D now 2023-2026, the retro shader collection 2024-2026) are recorded in the new quote; the licences are the same.
+- **Method:** a script compared each entry's quoted Evidence words with the live page, its `license_url` and, for GitHub sources, the LICENSE file; every entry the script could not match was read by hand. Quotes that only matched loosely were replaced by the page's own license line.
+- **Did not change:** copyright years that moved on (Sky3D now 2023-2026, the retro shader collection 2024-2026) are recorded in the new quote; the licenses are the same.
 - **Same day, owner decisions:** GPL/LGPL recorded as -only or -or-later (#95), a `per-item` status (#99), the tag and subcategory cleanup (#96), the `delivery` field (#97), `license_url` (#144, no archiving), publishers on 176 entries (#98), per-entry social cards (#117), jam stacks (#188), alternatives pages (#189), GoatCounter (#120).
 
 ## 2026-11-07 (audit pass 5 fixes #246 to #272, then 15 backlog issues)
@@ -17,9 +17,9 @@ Re-read 68 licences at their sources: the 53 entries last read on 2026-07-19/20 
 Worked on main, one commit per issue or pair. Every change ran `npm run check`; the browser-side ones were also clicked through on a local build.
 
 - **Bugs:** logos already in `thumbs.json` → `shared` count toward the three-hash rule (#246); check-added compares UTC days (#247); bot workflows read every open issue (#248); the 404 page suggests stacks (#249); `--stale-days=N` (#250).
-- **Site:** one `FILTERS` table behind every catalog filter (#252) and a "Licence read" freshness filter (#271); the homepage uses the shared header and footer (#253); "Add all picks to my shortlist" on stack pages (#272); the shortlist shows what the set owes, and the catalog can copy a link to the view and download the shown results as CSV or JSON (#110); this changelog (#91).
-- **Checks and tooling:** one Markdown link reader for validate and the renderer (#254); entry checks run from one registry (#255); one `normalizeEntry` (#256) and one `isListed` (#257); test sections that survive a throw and `TEST_ONLY` (#203); `npm run coverage` (#268); CI on Windows (#267); the link check lists known script-refusing hosts as checked by hand and fetches the licence pages quoted in Evidence (#89).
-- **Backlog, same day:** search reads entry bodies (#92); every needs-review entry states its open question, V39 (#211); a credits audit page (#187); per-entry licence-change feeds and an OPML for the shortlist (#186); a CLI and an MCP server over data.json (#115); theme toggle, manifest and an offline copy (#111); per-entry badges (#117, cards still open); the README cut from 438 to 254 lines (#121); homepage helpers out of build.mjs (#85).
+- **Site:** one `FILTERS` table behind every catalog filter (#252) and a "License read" freshness filter (#271); the homepage uses the shared header and footer (#253); "Add all picks to my shortlist" on stack pages (#272); the shortlist shows what the set owes, and the catalog can copy a link to the view and download the shown results as CSV or JSON (#110); this changelog (#91).
+- **Checks and tooling:** one Markdown link reader for validate and the renderer (#254); entry checks run from one registry (#255); one `normalizeEntry` (#256) and one `isListed` (#257); test sections that survive a throw and `TEST_ONLY` (#203); `npm run coverage` (#268); CI on Windows (#267); the link check lists known script-refusing hosts as checked by hand and fetches the license pages quoted in Evidence (#89).
+- **Backlog, same day:** search reads entry bodies (#92); every needs-review entry states its open question, V39 (#211); a credits audit page (#187); per-entry license-change feeds and an OPML for the shortlist (#186); a CLI and an MCP server over data.json (#115); theme toggle, manifest and an offline copy (#111); per-entry badges (#117, cards still open); the README cut from 438 to 254 lines (#121); homepage helpers out of build.mjs (#85).
 - **Did not change:** the link checker does not pose as a browser to get past a host's bot blocking (#89 suggested a retry with browser headers). Branch protection (#3) is still a repository setting for the maintainer.
 
 ## 2026-10-22 (open issues sweep: #77 to #114)
@@ -28,24 +28,24 @@ One branch, seven commits, 23 issues closed. Every change ran `npm test`, `npm r
 
 - **Validation (V24-V26):** list fields must be lists and the two boolean fields booleans, with the fix in the message (#79); the body heading must equal `name`, and 24 entries were brought in line (#95); `added` is required, a real date, not in the future (#90). The frontmatter parser strips trailing ` # comments` (#79), reads a block list after a comment line (#84), and reports an unquoted ` #word` instead of truncating it (sonniss-gdc was the one case; its name is now quoted). One link-scheme rule across validate, the link resolver and the page checks (#83). A duplicate id fails the build, not just validate (#81).
 - **Data:** `added: YYYY-MM-DD` on all 415 entries, backfilled from each file's first commit (155 in 2026-07, 136 in 08, 86 in 09, 38 in 10). Not enforced: `added <= verified`; six entries were researched before they were committed. Maintenance from the 2026-10-19 link check (#77): microsoft-rocketbox archived, octave-ui-sounds inactive, ue5coro archived (final push 2026-10-16, README states the archival). http-only hosts noted on cmu-mocap and makehuman; Fab search-URL caveats on three entries.
-- **Did not change:** the 12 bare `GPL-3.0` / `GPL-2.0` / `LGPL-3.0` / `BSD` / `CC-BY` licence values from #95. Each entry's Notes already says the bare value is deliberate (checked 2026-09-22) and the vocabulary documents the ambiguity; the sources re-read on 2026-10-22 (Audacity, Blockbench, EzSpriteSheet, LibreSprite, Materialize READMEs and licence files) state a version and no "only" or "or later" election, so there is still no project statement to record. The shared blender.org demo-files URL on two entries stays: the page genuinely hosts both bundles and has no per-item anchor.
-- **Site:** Sponsors iframes replaced by a static link (#101); one `baseHeadHtml` for every page type (#104); sitemap `lastmod` from git (#108); `<title>` is "name · licence" and the description leads with licence, stance and credit, with a page check at 60/160 (#103); print stylesheet (#105); chips are a radiogroup and the scroll position is a "You are in" line, control borders at 3:1 (#107); Back works for category and sort, `/` ignores modifiers, one spelling (Licence), "Camera view" with a visible note (#106); "Did you mean" on an empty search (#109); two feeds, `feed.xml` by `added` and `reverified.xml` by `verified`, "New in the last 30 days" on the home page and a "Recently added" sort (#90).
+- **Did not change:** the 12 bare `GPL-3.0` / `GPL-2.0` / `LGPL-3.0` / `BSD` / `CC-BY` license values from #95. Each entry's Notes already says the bare value is deliberate (checked 2026-09-22) and the vocabulary documents the ambiguity; the sources re-read on 2026-10-22 (Audacity, Blockbench, EzSpriteSheet, LibreSprite, Materialize READMEs and license files) state a version and no "only" or "or later" election, so there is still no project statement to record. The shared blender.org demo-files URL on two entries stays: the page genuinely hosts both bundles and has no per-item anchor.
+- **Site:** Sponsors iframes replaced by a static link (#101); one `baseHeadHtml` for every page type (#104); sitemap `lastmod` from git (#108); `<title>` is "name · license" and the description leads with license, stance and credit, with a page check at 60/160 (#103); print stylesheet (#105); chips are a radiogroup and the scroll position is a "You are in" line, control borders at 3:1 (#107); Back works for category and sort, `/` ignores modifiers, one spelling (License), "Camera view" with a visible note (#106); "Did you mean" on an empty search (#109); two feeds, `feed.xml` by `added` and `reverified.xml` by `verified`, "New in the last 30 days" on the home page and a "Recently added" sort (#90).
 - **Build and tooling:** incremental build writes only changed bytes and prunes stale output: clean 25.0 s, no-change rebuild 1.6 s on the E: drive (#80). check-links validates `--stale-days` before fetching, keeps API failures out of `problems`, and does not retry a full timeout (#82, #86). Actions pinned to SHAs (#88). `CITATION.cff` (#114). `reverify.yml` opens a monthly batch issue of entries checked over 150 days ago (#93; the July checks fall due in December). `release.yml` tags `vYYYY.MM.DD` with the exports attached (#113).
 - **Left for the maintainer:** #3 (branch protection is a repository setting), #72 (the Code of Conduct needs a private contact address to name).
 
 ## 2026-10-13 (Unreal Engine sources)
 
-22 new entries, each read at the source on 2026-10-13: Fab listings in a browser (plain fetches return 403), GitHub licences, READMEs, `.uplugin` files and the repository API.
+22 new entries, each read at the source on 2026-10-13: Fab listings in a browser (plain fetches return 403), GitHub licenses, READMEs, `.uplugin` files and the repository API.
 
-- **Schema (V23):** optional `engine_lock: unreal` for listings Epic marks "UE-Only Content", and `ue_versions` for the engine range a source states. The validator rejects GPL/LGPL on any entry with an Unreal format, because the UE EULA forbids combining the engine with them (clause quoted in `docs/unreal.md`). New format `unreal-plugin`, a Format-filter group "Unreal Engine", and licence `BSD-3-Clause-Clear` (UE5Coro).
+- **Schema (V23):** optional `engine_lock: unreal` for listings Epic marks "UE-Only Content", and `ue_versions` for the engine range a source states. The validator rejects GPL/LGPL on any entry with an Unreal format, because the UE EULA forbids combining the engine with them (clause quoted in `docs/unreal.md`). New format `unreal-plugin`, a Format-filter group "Unreal Engine", and license `BSD-3-Clause-Clear` (UE5Coro).
 - **Now `active` (15):** lyra-starter-game, cropout-sample-project, electric-dreams-environment (all `engine_lock: unreal`), and the twelve plugins in the tools README's Unreal section.
 - **`needs-review` (7):**
   - game-animation-sample, stack-o-bot, city-sample and paragon-characters: no UE-only line on the listing, contrary to earlier research. City Sample's Buildings, Vehicles and Crowds packs do carry it.
   - megascans-starter-content: the Epic Content License's Megascans clause still limits Megascans acquired outside a plan to "internal evaluation purposes", which conflicts with the starter set being under the Fab Standard License.
   - metahuman: the cross-engine use statement and the Content License's UE-only wording for acquired MetaHuman content disagree.
-  - fab-free-content: an aggregator, so the licence is per listing.
+  - fab-free-content: an aggregator, so the license is per listing.
 - **Did not change:** the existing OpenGameArt/LPC/CC-BY-SA entries. CC-BY-SA is barred only for Unreal projects; `docs/licenses.md` and `docs/unreal.md` now say so instead of flagging each entry.
-- **Not added this pass:** game-ci, Valley of the Ancient (UE5 Early Access era), Epic's built-in plugins (PCG, Substrate, MegaLights and similar ship with the engine and carry no separate licence), and individual Limited-Time Free items.
+- **Not added this pass:** game-ci, Valley of the Ancient (UE5 Early Access era), Epic's built-in plugins (PCG, Substrate, MegaLights and similar ship with the engine and carry no separate license), and individual Limited-Time Free items.
 
 ## 2026-10-04 (needs-review sweep #54-#57, 2D fields #41, client tests #67)
 
@@ -55,13 +55,13 @@ Every entry listed in #54-#57 (37) was re-read at its source on 2026-10-04. Each
   - budgetpixel-sfx: CC BY 4.0, games named. Still tagged `ai-generated`.
   - accurig.
   - gaea: EULA.txt from the official archive. Community Edition is non-commercial, so `commercial: false`.
-  - pnggauntlet and xnormal: the licence is read from the files inside the official installer, since the web has none. Notes say so.
+  - pnggauntlet and xnormal: the license is read from the files inside the official installer, since the web has none. Notes say so.
   - charge-materials: CC BY 4.0, from the asset detail panel.
   - penzilla: corrected to `commercial: false`. The Standard License needs a paid invoice for any use and credit is mandatory.
   - fontshare: the ITF FFL allows games. Notes warn that its ban on file conversion may cover SDF/atlas baking.
   - charmorph: `commercial: varies`, because the `mb_*` bases make the exported model AGPL.
 - **Corrected but still `needs-review`:**
-  - echothief: the SDSURF licence PDF bars "gaming" without a separate commercial licence, so `license: custom`, `commercial: false`.
+  - echothief: the SDSURF license PDF bars "gaming" without a separate commercial license, so `license: custom`, `commercial: false`.
   - ccmixter, free-music-archive and sketchfab: `commercial: varies`.
   - prelinger-archives: credit is not required. Only 1,871 of 10,468 items carry the public-domain dedication.
 - **Still `needs-review` (open questions are in each entry's Notes):** convology-xt, freesound, musopen, pacdv, soundbible, cheetah-texture-packer, ezspritesheet, fracplanet, multipaint, pngyu, wwise, dcss-tiles, godot-shaders, lospec, material-maker-gallery, opengameart, poly-pizza, scan-the-world, textureking, destockd, mixkit-stock-video, nasa-image-video-library, truebones-zoo. These are mostly per-file aggregators, or questions only the publisher can answer.
@@ -70,20 +70,20 @@ Every entry listed in #54-#57 (37) was re-read at its source on 2026-10-04. Each
 
 ## 2026-10-04 (repo review, #59-#75)
 
-A whole-repo review (code, docs, live site) filed #59-#75. This run fixed the code and doc items. No entry's licence data changed.
+A whole-repo review (code, docs, live site) filed #59-#75. This run fixed the code and doc items. No entry's license data changed.
 
 - **Exports:** feed.xml gets a feed-level `<author>` (#59). catalog.csv puts an apostrophe before cells starting `= + - @`, tab or CR (#62).
 - **Build robustness:** `LINK_RE` is now shared by markdown.mjs and llms.mjs, so balanced-paren hrefs read the same in both (#60). renderInline strips NUL before using it as the slot marker. The validator rejects C0 control characters (#61).
 - **One entry walker:** `site/lib/entry-files.mjs` is used by build, validate, sync-counts and check-links; hidden and `_scratch` folders are skipped everywhere. The validator enforces kebab-case ids (#64).
 - **Link check:** the pure parts moved to `site/lib/link-check.mjs`, with tests. Multi-part suffixes (`co.uk`, `github.io`, ...) are handled, and report URLs are inert code spans. V16 rejects localhost, `.local` and IP-literal URLs (#65).
-- **Client:** lookup maps have no prototype. The shortlist export normalises the trailing slash (#66). The shortlist button's accessible name starts with its visible text (#63).
-- **Docs:** "not legal advice" in the README, licences guide, every page footer and the CREDITS export (#68). README positioning against magictools and awesome-gamedev, with credit (#71). ROADMAP made count-free (#69). Contributor steps aligned; TEMPLATE starts `needs-review` (#70). Specs moved to `docs/design/` (since moved again, to `docs/internal/design/`). research-index taken out of the user guides, and trust-score relabelled as a rubric (#73).
+- **Client:** lookup maps have no prototype. The shortlist export normalizes the trailing slash (#66). The shortlist button's accessible name starts with its visible text (#63).
+- **Docs:** "not legal advice" in the README, licenses guide, every page footer and the CREDITS export (#68). README positioning against magictools and awesome-gamedev, with credit (#71). ROADMAP made count-free (#69). Contributor steps aligned; TEMPLATE starts `needs-review` (#70). Specs moved to `docs/design/` (since moved again, to `docs/internal/design/`). research-index taken out of the user guides, and trust-score relabeled as a rubric (#73).
 - **SEO:** homepage WebSite + Dataset JSON-LD (#74).
 - **Not changed, deliberately:** homepage weight (#75) needs a decision about pre-rendering every row versus slimming data.js. The Code of Conduct contact (#72) needs a private address from the maintainer. Client-side JS still has no tests (#67, partly done).
 
 ## 2026-09-30 (magictools import)
 
-Candidates were taken from the awesome list ellisonleao/magictools: every non-paid item in every section. Its emoji licence legend was not trusted. Each source was re-read at its own licence page, repo or bundled licence file on 2026-09-30. The catalog went from 334 to 376 entries.
+Candidates were taken from the awesome list ellisonleao/magictools: every non-paid item in every section. Its emoji license legend was not trusted. Each source was re-read at its own license page, repo or bundled license file on 2026-09-30. The catalog went from 334 to 376 entries.
 
 - **Added, 42 sources, 32 `active`:**
   - **Tools, 32:**
@@ -100,21 +100,21 @@ Candidates were taken from the awesome list ellisonleao/magictools: every non-pa
   - ezspritesheet: GPL-3 plus an EULA credit clause.
   - pngyu: "BSD" with no clause count.
   - pnggauntlet: the full terms are only inside the installer.
-  - multipaint: no licence anywhere.
+  - multipaint: no license anywhere.
   - fracplanet: the GPLv2 badge disagrees with the v3-or-later headers.
   - textureking: bans redistribution "combined with another product".
   - pacdv: games are never named.
-  - soundbible: licence is per file, including NC.
-  - budgetpixel-sfx: AI-generated, and the licence changed on 2026-09-23.
-- **Vocabulary:** licences `GPL-3.0-only`, `CPL-1.0`, `LGPL-3.0` and `BSD` were added. `LGPL-3.0` and `BSD` have no SPDX id: their `spdx_ambiguous` note says to record the precise value once the project states it. Formats `AIFF` and `BMP` were added.
+  - soundbible: license is per file, including NC.
+  - budgetpixel-sfx: AI-generated, and the license changed on 2026-09-23.
+- **Vocabulary:** licenses `GPL-3.0-only`, `CPL-1.0`, `LGPL-3.0` and `BSD` were added. `LGPL-3.0` and `BSD` have no SPDX id: their `spdx_ambiguous` note says to record the precise value once the project states it. Formats `AIFF` and `BMP` were added.
 - **Placement:** Pixel Composer and Fracplanet go in tools, following material-maker and gaea. Octave links its GitHub repo, because raisedbeaches.com is http only and raisesound.com is parked.
 - **Rejected, do not re-research without news.** The full reasons are in the local `RESEARCH/reject-log.md`.
-  - Unclear provenance or no licence:
+  - Unclear provenance or no license:
     - Live Normal: app gone.
     - GameAsset.net: scraped, no operator.
     - 420 RPG icons: based on commercial game art.
-    - nidorx/matcaps, Charas, Canyon Terrain Editor, AudioSauna, Voxelle Desktop: no licence or terms.
-    - blender-models.com: per-model licences, including NC.
+    - nidorx/matcaps, Charas, Canyon Terrain Editor, AudioSauna, Voxelle Desktop: no license or terms.
+    - blender-models.com: per-model licenses, including NC.
   - Restricted or duplicate:
     - DEM.Net: revenue-capped MIT.
     - gamesounds.xyz: mirror of sonniss-gdc.
@@ -130,21 +130,21 @@ Candidates were taken from the awesome list ellisonleao/magictools: every non-pa
 
 The ten issues left open after the review, on the `issues-sweep` branch.
 
-- **Tags (#36):** tags no longer restate the licence, the credit requirement or the
+- **Tags (#36):** tags no longer restate the license, the credit requirement or the
   entry's own publisher. 124 entries lost such a tag (`cc0` 40 more after #49, `ofl` 20,
-  `open-source` 19, `kenney`/`quaternius`/`kaykit`/`blender-studio` and others). Licence
+  `open-source` 19, `kenney`/`quaternius`/`kaykit`/`blender-studio` and others). License
   tags are retired in `site/value-aliases.json` (V19); V21 rejects a tag equal to the
   entry's publisher. Search now weights `publisher` like a tag. Decided: a `varies`
-  entry lists its licence mix in the body, not in tags.
+  entry lists its license mix in the body, not in tags.
 - **Formats (#37):** `site/format-vocabulary.json` is the closed list (117 values in
   use); V20 rejects anything else. Its `groups` drive the Format filter. Kept: `model`
   (piper-plus, whose page names no container) and `various` (three aggregators).
-- **Filters (#45):** Licence (families in `license-vocabulary.json`, every value in
+- **Filters (#45):** License (families in `license-vocabulary.json`, every value in
   exactly one) and Format selects, in the URL as `?licence=` and `?format=`.
 - **Shortlist (#47):** a star on cards and entry pages (`localStorage`
   `fgda:shortlist`), a panel with CREDITS.md / CREDITS.txt download. `owes()` moved to
   `site/lib/owes.mjs` (no imports, copied to `dist/owes.js`) so the stack pages and the
-  shortlist share it; it gained a `notices` bucket for MIT/OFL-type licences.
+  shortlist share it; it gained a `notices` bucket for MIT/OFL-type licenses.
 - **Maintenance (#42):** optional `maintenance: archived | inactive` (V22), a badge and
   an entry-page row. Set from the GitHub API on 11 sources: archived glitch-archive,
   meta-animated-drawings, microsoft-movebox; inactive (no push in 3 years)
@@ -162,7 +162,7 @@ The ten issues left open after the review, on the `issues-sweep` branch.
   changed: opengameart commercial true, freesound commercial varies. Still open, with
   the question in Notes: lospec (per-palette terms), convology-xt (terms behind the
   download form), godot-shaders and opengameart (credit per upload), freesound (credit
-  per sound), material-maker-gallery (per-item licence script-rendered), wwise (game
+  per sound), material-maker-gallery (per-item license script-rendered), wwise (game
   EULA not public), charmorph (AGPL reach into exported meshes).
 - **Added (#43):** 15 sources (Godot Engine, TrenchBroom, Ogmo Editor, func_godot,
   BeepBox, Bosca Ceoil Blue, Furnace, OpenMPT, Synfig, OpenToonz, Pencil2D, Kenney
@@ -203,17 +203,17 @@ most of them on the `review-fixes` branch, one commit per issue or per interlock
   subcategory synonyms (`tiles`, `pixel-art`, `ir`, `gui`, `base-mesh`, `public-domain`
   as a subcategory); one spelling for duplicate tags and formats; publisher on six
   entries; three URLs moved to durable pages.
-- **Catalog (licence facts, re-read live 2026-09-26):** material-symbols,
+- **Catalog (license facts, re-read live 2026-09-26):** material-symbols,
   ms-building-footprints and microsoft-rocketbox no longer ask for on-screen credit;
-  their licences (Apache-2.0, CDLA-Permissive-2.0, MIT) need the licence text kept, and
+  their licenses (Apache-2.0, CDLA-Permissive-2.0, MIT) need the license text kept, and
   none of the publishers asks for more. Two 2D fields set where the page says so
   (bondoki-rotating-gems 52x52, lpc-revised-basics 3/4 view).
 - **Deliberately not changed:** `charge-materials` and `blender-ellie-poses` keep a bare
-  `CC-BY`: Blender's card says only "CC-BY", and guessing a version would be a licence
+  `CC-BY`: Blender's card says only "CC-BY", and guessing a version would be a license
   claim. Fonts are not self-hosted: that would commit third-party binaries. No check yet
-  for notice-only licences marked credit-required: `nasa-3d-resources` would need its
+  for notice-only licenses marked credit-required: `nasa-3d-resources` would need its
   credit wording re-read first.
-- **Still open for a person:** #3 (branch protection), #36 (licence and publisher tags),
+- **Still open for a person:** #3 (branch protection), #36 (license and publisher tags),
   #37 (a canonical format list), #38 (category moves), #40 (re-verify needs-review
   entries), #41 (the rest of the 2D fields: the sources do not state them), #42, #43,
   #45, #47.
@@ -232,14 +232,14 @@ Sub-project E, the items that reach outside the repo, each approved by the maint
 first.
 
 - **Repository description** set with `gh repo edit`, without the em dash: "Curated
-  catalog of free, commercially usable game assets, libraries and tools. Each licence
+  catalog of free, commercially usable game assets, libraries and tools. Each license
   recorded from its source with the date it was read. Links only, nothing rehosted."
 - **Pull requests opened**, one line each, placed alphabetically, disclosing that the
   maintainer runs the catalog: ellisonleao/magictools#418 (Graphics > Assets/
   Placeholders, +1), Kavex/GameDev-Resources#81 (Multiple Graphic Collections, +1),
   Calinou/awesome-gamedev#98 (Assorted Assets with reference 459, +4). The last list
   accepts only freedom-respecting material; the PR says the catalog links to sources
-  under various licences and that its own metadata is CC0, and may be declined.
+  under various licenses and that its own metadata is CC0, and may be declined.
 - **Still for the maintainer:** upload `docs/images/readme/og-card.png` as the social
   preview (Settings > General > Social preview); GitHub has no API for it.
 - Also fixed: the entry pages spec now names `site/lib/lib.test.mjs` as the home of its
@@ -254,13 +254,13 @@ in conversation (no spec).
 
 - The top of the README now leads with one line on what the catalog is and what each
   entry records, then the routes: the site ("Browse 319 sources", still checked by the
-  validator), the five starter stacks, the licence freshness page, the master index and
-  the licence guide, and a dated "Recent" line. The image showcase moved below "Start
+  validator), the five starter stacks, the license freshness page, the master index and
+  the license guide, and a dated "Recent" line. The image showcase moved below "Start
   here", unchanged.
 - No counts or ages that go stale were added: the freshness figures stay on the site,
   which rebuilds weekly. The "Recent" line is updated by hand with each release.
-- A claim was narrowed before commit: "each with its licence quoted from the source"
-  holds only for `active` entries, so the line says every entry records the licence and
+- A claim was narrowed before commit: "each with its license quoted from the source"
+  holds only for `active` entries, so the line says every entry records the license and
   the date it was read, and active entries quote the source.
 - Measured on github.com at 1280x800 with the README scrolled to its top: the Browse
   link, all five stack links, the freshness link and the Recent line sit within the
@@ -269,7 +269,9 @@ in conversation (no spec).
   E (social preview image, repo description, awesome-list submissions) needs the
   maintainer's own clicks; the text can be prepared on request.
 
-## 2026-09-25 (licence freshness)
+<a id="2026-09-25-licence-freshness"></a>
+
+## 2026-09-25 (license freshness)
 
 Sub-project C from the site brainstorm, built from
 `docs/internal/design/2026-09-25-licence-freshness-design.md` in five commits
@@ -278,7 +280,7 @@ Sub-project C from the site brainstorm, built from
 - **What shipped.** A line under the homepage hero, "Checked within 180 days: 317 of
   317. Older than a year: 0. Oldest check: 2026-07-19 (68 days). As of 2026-09-25",
   and `/freshness/`: the same line, the 76 entries checked on the build day or in the
-  30 days before it, and every entry oldest first. A "Licence freshness" footer link on
+  30 days before it, and every entry oldest first. A "License freshness" footer link on
   every page, a sitemap entry (324 URLs) and a line in `llms.txt`. The buckets are the
   cards' own; deprecated entries are not counted.
 - **Weekly rebuild.** `pages.yml` also runs Mondays at 06:17 UTC, so the ages move when
@@ -314,7 +316,7 @@ from the entry pages and starter stacks reviews, each fix with a test that faile
   a balancing paren, and `<url>` autolinks render. A malformed escape in a body link is
   a named error; a `?query` on a relative link is kept. A page diff against the previous
   build changed only the two banners.
-- **Stack checks (`1b677aa`).** The licence check also catches OFL, GPL, CC BY, any-case
+- **Stack checks (`1b677aa`).** The license check also catches OFL, GPL, CC BY, any-case
   cc0, public-domain and royalty free as whole words, and skips link targets. A BOM or
   trailing spaces no longer break the frontmatter. Build and validator read one list of
   stack files; a stack in a subfolder fails both. `llms-full.txt` gives credit lines.
@@ -342,17 +344,17 @@ Sub-project A from the site brainstorm, built from
   Skiff), so only its page has Copy buttons.
 - **Gates.** V15 (`site/checks.mjs`) runs in the validator and the build. It fails a
   pick that is missing, deprecated or malformed, and any title, task, lead, gap or why
-  sentence that names a licence: a stack states no licence facts of its own. Proved by
+  sentence that names a license: a stack states no license facts of its own. Proved by
   pointing a pick at `freepd`: both exit 1 naming `stacks/2d-pixel-platformer.md:18`.
 - **Writing the stacks.** Every why sentence was checked against its entry; three were
   cut to the entry's own words (Bondoki's GIFs, VT323's uses, Tiled's "ortho"). The
   top-down stack's one gap restates task B's finding: no straight-down character set
   that turns in four directions (0 `top_down` entries tagged `4-directional`).
-- **Final review.** Two findings fixed in `3724fbb`: the licence check now covers every
+- **Final review.** Two findings fixed in `3724fbb`: the license check now covers every
   line of prose in a stack, and four statements the entries do not record were removed
   (the platformer lead's credit claim and "drawn for a side view", which the UI pack is
   not; "works in any engine" twice; "match and combo effects"). Seven minors deferred:
-  short licence names such as "OFL" pass the check; link targets inside a why sentence
+  short license names such as "OFL" pass the check; link targets inside a why sentence
   are scanned; a BOM on the frontmatter line gives a misleading error; the Copy all
   fallback selects labels as well as credit lines; the validator walks `stacks/`
   recursively while the build reads the top level; a broken link in a why sentence
@@ -435,14 +437,14 @@ The previous section's next action, then two chosen on the maintainer's "your ca
 The previous section's next action, then three more. One commit per batch.
 
 - **A, older OpenGameArt downloads (`4c8e212`).** The four OGA entries added before
-  2026-09-23 had their downloads opened. No licence file contradicted a page, but two
+  2026-09-23 had their downloads opened. No license file contradicted a page, but two
   entries were wrong:
   - `congusbongus-footsteps-surfaces`: the credit line named only congusbongus, while the
     pack's own `license.txt` files credit six CC BY 3.0 Freesound authors; `formats` said
     WAV (it is 78 OGG files); the surface list claimed snow, which is not in the pack.
   - `lpc-revised-basics`: all 39 items in the bundled Credits files are OGA-BY, so the
     no-share-alike option covers everything; `commercial` was `varies` though all three
-    offered licences allow commercial use. Now `true`, with the page's seven authors in
+    offered licenses allow commercial use. Now `true`, with the page's seven authors in
     the credit line.
 - **B, OpenGameArt as publisher (`bf54aa2`).** CONTRIBUTING said "never the host" and
   listed OpenGameArt as a publisher group in the same paragraph. Removed from four
@@ -472,16 +474,16 @@ The previous section's next action, then three more. One commit per batch.
 The previous section's next action: a layered parallax source, then match-3 gems. One
 commit, `5bd86a1`. Entry count 315 to 319 (2D 54). **Both new task tests now pass.**
 
-- Added, each archive downloaded to measure it and to read any bundled licence:
+- Added, each archive downloaded to measure it and to read any bundled license:
   `ansimuz-industrial-parallax` and `gustavo-saraiva-city-parallax` (publisher-stated
   parallax layers, both CC0), `bondoki-rotating-gems` and `sylly-gem-match-3` (match-3
   gems, both CC0). The two parallax sets carry `camera_perspective: side_scroller`.
 - **New lesson, from a rejected candidate:** GrumpyDiamond's Parallax Mountain Background
-  shows CC0 on its OpenGameArt page, but the licence file inside its download says
-  "cc-BY-3.0" and asks for credit. Not added. The OGA licence field is the uploader's
-  claim; a bundled licence file can contradict it, and only opening the archive shows
+  shows CC0 on its OpenGameArt page, but the license file inside its download says
+  "cc-BY-3.0" and asks for credit. Not added. The OGA license field is the uploader's
+  claim; a bundled license file can contradict it, and only opening the archive shows
   that. Every OGA entry added in this session had its download opened (Bondoki ships loose
-  GIFs with no licence file, which the entry says); older OGA entries
+  GIFs with no license file, which the entry says); older OGA entries
   were not, and are worth the same check.
 - Also rejected: CraftPix's OGA parallax sets (OGA-BY 3.0, credit required, and listed as
   teasers for paid packs) and "3 Parallax Backgrounds" (GPL 3.0, which is a poor fit for
@@ -490,7 +492,7 @@ commit, `5bd86a1`. Entry count 315 to 319 (2D 54). **Both new task tests now pas
   carry `publisher: OpenGameArt`, and V7 requires one publisher per domain.
 - Next highest-value action: ~~**open the archives of the older OpenGameArt entries**~~
   Done as batch A of the 2026-09-24 section above. And
-  compare any bundled licence file with the licence field, following the GrumpyDiamond
+  compare any bundled license file with the license field, following the GrumpyDiamond
   finding. The OGA entries added before today were checked against the page only. Then
   the third MODE=full review on or after 2026-10-17.
 
@@ -506,7 +508,7 @@ One commit, `6990bea`. Entry count 310 to 315 (2D 50, Audio 30).
 - **Task E, a mobile puzzle game: failed on the core art.** UI, UI sounds, particles and
   fonts were covered, but "puzzle", "casual", "gem" and "dice" returned nothing relevant
   and "card" returned nothing card-game related.
-- Added, each licence read at source and each archive downloaded to the scratchpad to
+- Added, each license read at source and each archive downloaded to the scratchpad to
   measure its contents (nothing but metadata committed): `kenney-puzzle-pack-2`,
   `kenney-playing-cards-pack`, `kenney-boardgame-pack` (all CC0),
   `subspaceaudio-5-chiptunes` (CC0, confirmed by the author's own `INFO.txt` as well as
@@ -532,7 +534,7 @@ One commit, `6990bea`. Entry count 310 to 315 (2D 50, Audio 30).
 The previous section's next action: read the full Pixabay Content License and the Mixkit
 User Terms. One commit, `71a5abc`, four entries.
 
-- **Pixabay:** the full licence is section 5 of the Terms of Service (the old
+- **Pixabay:** the full license is section 5 of the Terms of Service (the old
   `/service/license/` URL now redirects to the summary). The grant is irrevocable,
   worldwide and royalty-free, to "download, use, copy, modify or adapt". Games are never
   named. What carries a game is the Standalone definition: content combined with other
@@ -560,14 +562,14 @@ User Terms. One commit, `71a5abc`, four entries.
 The previous section's next action: `video`, one entry. One commit, `8f3955b`. Entry
 count 305 to 310; `video` 1 to 6.
 
-- Added, each licence read at source in a browser today: `pexels-videos`,
+- Added, each license read at source in a browser today: `pexels-videos`,
   `pixabay-videos`, `coverr` (all `active`), `mixkit-stock-video` and
   `prelinger-archives` (both `needs-review`).
 - **No video source names games.** The three `active` ones are general grants (use,
   copy, modify, commercially, no credit) whose exclusions do not touch shipping inside a
   game; each entry says that is the basis, rather than claiming a games sentence exists.
   Pexels at least names apps.
-- **Mixkit is the catalog's clearest game-versus-video case.** On one licence page, the
+- **Mixkit is the catalog's clearest game-versus-video case.** On one license page, the
   Sound Effects Free License lists "Video games" and the Stock Video Free License does
   not. Stock video stays `needs-review` on that omission alone; the guide now cites the
   pair instead of the stale "Mixkit is video-first" line.
@@ -580,11 +582,11 @@ count 305 to 310; `video` 1 to 6.
   releases"; Pexels "the largest library". None was read at a source, and Pexels' terms
   ban scraping for machine learning too. All removed or reworded.
 - Not read, and named in the entries: the Mixkit User Terms (cited by both Mixkit
-  licences as holding "important limits"), and the full Pixabay Content License (the page
-  rendered no licence body; the entries quote the summary).
+  licenses as holding "important limits"), and the full Pixabay Content License (the page
+  rendered no license body; the entries quote the summary).
 - Next highest-value action: ~~**read the two binding documents the entries could not:**~~
   Done in the binding documents section above.
-  the Mixkit User Terms and the full Pixabay Content License. Both licences point to them
+  the Mixkit User Terms and the full Pixabay Content License. Both licenses point to them
   for limits, and between them they govern four entries (`mixkit-sfx`,
   `mixkit-stock-video`, `pixabay-audio`, `pixabay-videos`). Either could settle Mixkit
   video's games question, or add a restriction to the three entries now marked `active`.
@@ -601,7 +603,7 @@ The maintainer took the recommended default on all three open decisions. One com
   falls back to the old summary card. Retake it when the hero changes (noted in
   `site/README.md`).
 - **`data.json`:** kept and documented in `site/README.md` as the public JSON: top-level
-  keys, entry fields, regeneration on every push, and the caveat that licence facts are
+  keys, entry fields, regeneration on every push, and the caveat that license facts are
   as current as each `verified` date.
 - **`camera_perspective` / `grid_dimensions`:** 2D and UI only, stated in TEMPLATE and
   CONTRIBUTING. All 52 entries that set either field are in `2d`, so no data changed.
@@ -689,7 +691,7 @@ commit, `4c4a111`.
 ## 2026-09-23 (after the second full run)
 
 The second full run's next action: the sticky filter panel on phones. One commit
-(`0585922`, labelled batch E in the log; it is a site fix, not the prompt's additions batch).
+(`0585922`, labeled batch E in the log; it is a site fix, not the prompt's additions batch).
 
 - **Fixed.** On screens up to 640px wide or 600px tall the panel scrolls away with the
   page instead of pinning. Measured in touch emulation: at 375x800 the entries went from
@@ -717,24 +719,24 @@ The fifteenth pass's next action: a fresh MODE=full run, measured from zero. Fin
 script ran.
 
 - Measured: 305 entries (275 active, 28 needs-review, 2 deprecated); commercial true 274,
-  unknown 20, varies 9, false 2; 22 licence values, all in the vocabulary. Required fields
+  unknown 20, varies 9, false 2; 22 license values, all in the vocabulary. Required fields
   305/305. `license_spdx` 239, `publisher` 135. Every `verified:` under 90 days (the 73
   July dates cross 90 on 2026-10-17). Every entry reaches `data.json` with no field
   dropped, and every entry has a listing row. Validator, build and tests exit 0.
-- **No licence defects found.** 26 "commercial but mentions non-commercial" keyword hits
+- **No license defects found.** 26 "commercial but mentions non-commercial" keyword hits
   were read by hand; all were "commercial and non-commercial" phrasing.
 - Contrast measured on the live site in both schemes: 2,968 text nodes each, none below
   AA. Dialog focus trap, Escape and focus return pass. No horizontal scroll at 375px.
 - Executed, one commit each, in the order A, C, B, D so B's checks ran clean:
   - **A** (`a1b0ccb`): 4 `formats` case clashes (6 entries) and 4 `subcategories` pairs
-    (4 entries) normalised; CONTRIBUTING now states a spelling convention for both
+    (4 entries) normalized; CONTRIBUTING now states a spelling convention for both
     fields, which had none; em dashes removed from 2 entry lines added by review passes
     and from the site tagline, hero and footer.
   - **C** (`e420bdc`): `godotsteam` custom to **MIT** and active, read on Codeberg in a
     browser; the Steamworks SDK is stated as Valve's separate agreement. `vroid-studio`
     attribution unknown to false, from Article 13 of pixiv's VRoid Studio terms.
   - **B** (`766e6b7`): **V13** rejects `formats`/`subcategories` values that differ only
-    by case or punctuation; **V14** rejects `unknown` licence, commercial or attribution
+    by case or punctuation; **V14** rejects `unknown` license, commercial or attribution
     on an `active` entry. 51 assertions across 14 checks; both also proved by mutating
     real entries.
   - **D** (`ff120aa`): nav and entry title links 20px to 44px on touch screens, via inline
@@ -767,8 +769,8 @@ The fourteenth pass's next action: clear the bot-blocked backlog with a real bro
   with no election; the project README says "either version 2 of the License, or (at
   your option) any later version". A project-authored README sentence is exactly the
   evidence the second pass's parked rule accepts. The last unconfirmed GPL value is gone.
-- **`musopen` resolved to `varies`, and the Wayback 404 is explained:** the licence URLs
-  no longer exist. Licences are per recording. On Chopin's Op. 9 page, five recordings
+- **`musopen` resolved to `varies`, and the Wayback 404 is explained:** the license URLs
+  no longer exist. Licenses are per recording. On Chopin's Op. 9 page, five recordings
   link the Public Domain Mark and one links CC BY-NC-SA 3.0. The site Terms of Use also
   carry a boilerplate "personal, non-commercial" clause for site materials; the entry
   reports it rather than resolving it. Stays `needs-review`.
@@ -778,26 +780,26 @@ The fourteenth pass's next action: clear the bot-blocked backlog with a real bro
   found on pixiv's policies page, so `attribution_required` stays `unknown`.
 - **`scan-the-world` is now `commercial: false`.** MyMiniFactory's Terms allow downloads
   "solely for your own non-commercial use" absent an agreement with the design's owner.
-  No per-object licence rendered, so `license` stays `unknown`, `needs-review`.
-- **Mixkit's licence was readable without accepting cookies.** The text is in the page
+  No per-object license rendered, so `license` stays `unknown`, `needs-review`.
+- **Mixkit's license was readable without accepting cookies.** The text is in the page
   behind the consent dialog. The twelfth pass's "accepting cookies is the owner's call"
-  turned out not to be needed. The licence names video games, bans standalone
+  turned out not to be needed. The license names video games, bans standalone
   redistribution "in a tool or template", and bans registering sounds with a rights
   management service. The audio README's "unchecked" Content ID line now quotes it.
 - `verified:` moved on five entries, each with a dated Evidence quote from a page read
   today. `godot-shaders` and the other loading URLs kept their dates: they loaded, but
-  their licence text was not re-read.
+  their license text was not re-read.
 - Tooling note: a leftover `serve` process from the fourteenth pass locked `site/dist`
   and broke the build with EPERM. Stop preview servers by process, not only the task.
 - Still open, and needing a person rather than a browser: the two `camera_perspective`
   scope questions, `og:image` hosting, and whether `site/dist/data.json` is a public
   endpoint. Smaller: VRoid's credit terms, Musopen's ToS clause, Scan the World's
-  per-object licences.
+  per-object licenses.
 - Next highest-value action: ~~**a fresh MODE=full run of the review prompt.**~~ Done in
   the second full run above. Fifteen
   passes have run against measurements taken on 2026-09-22 at 294 entries. The catalog is
   now 305 entries with new checks, guides and a changed site; re-measuring from zero is
-  how the next pass avoids optimising against stale numbers.
+  how the next pass avoids optimizing against stale numbers.
 
 ## 2026-09-23 (fourteenth pass, same session)
 
@@ -831,10 +833,10 @@ stranger would leave.
   person" also returns ccMixter, whose summary has both words. Accepted.
 - Stale cross-reference fixed: the Toon Shooter entry still called itself the closest
   thing to first-person arms. It and the guns pack now link the arms entry.
-- Batch T, one commit. `verified:` untouched throughout: tags and search are not licence
+- Batch T, one commit. `verified:` untouched throughout: tags and search are not license
   facts.
-- Deferred, unchanged: `tenacity`'s licence, the two `camera_perspective` questions,
-  Mixkit's licence text, and the first pass's 12 bot-blocked URLs.
+- Deferred, unchanged: `tenacity`'s license, the two `camera_perspective` questions,
+  Mixkit's license text, and the first pass's 12 bot-blocked URLs.
 - Next highest-value action: ~~**clear the bot-blocked backlog with a real browser.**~~
   Done in the fifteenth pass above.
   `tenacity` (Codeberg 403), Mixkit (cookie wall; whether to accept cookies to read it
@@ -862,12 +864,12 @@ The twelfth pass's next action: the two task-test gaps. **Both now have entries.
   to find where they come from first.
 - **Caught before commit:** a Notes line claimed the Cell Fracture page shows a bare
   "GPL-3.0"; the page says "v3.0 or later". Removed. The Jummit README's CC0 header was
-  first read as a README-only licence; the README actually splits the repository, code MIT
+  first read as a README-only license; the README actually splits the repository, code MIT
   and all other files CC0. Rewritten to say so.
 - Not added: `ZachAR3/Destructibles-CSharp` (MIT, needs Godot .NET, no releases). The
   Cell Fracture entry cites its 5 to 50 piece guidance.
-- Deferred, unchanged: `tenacity`'s licence, the two `camera_perspective` questions,
-  Mixkit's licence text.
+- Deferred, unchanged: `tenacity`'s license, the two `camera_perspective` questions,
+  Mixkit's license text.
 - Next highest-value action: ~~**re-run the first pass's task test end to end.**~~ Done in
   the fourteenth pass above. Every gap it
   found now has an entry or a guide; re-running it is the check that those answers hold
@@ -885,7 +887,7 @@ now has decision support.**
 - **The open question is answered: Content ID does reach sound effects, indirectly.**
   Freesound's FAQ explains it: musicians register songs containing raw sounds from free
   libraries, so later videos using the same raw sound get matched, and processing a sound
-  makes a match less likely. Zapsplat's licence acknowledges mistaken automated claims.
+  makes a match less likely. Zapsplat's license acknowledges mistaken automated claims.
   The mechanism works on any widely downloaded sound, CC0 included.
 - **Impulse responses:** shipping changes what you owe. Runtime convolution ships the IR
   file; Adventure Kid asks for credit when its IRs are redistributed "in software".
@@ -893,13 +895,13 @@ now has decision support.**
   Mixkit that is not on record. And Fesliyan's music policy (no YouTube monetisation, no
   livestreaming) was nearly attributed to its sound effects; that page is the music policy,
   and the separate SFX policy has none of those restrictions. **Lesson:** on a site that
-  sells two things, find the policy for the thing you are cataloguing.
-- **Unchecked, stated as unchecked:** Mixkit's licence text would not load behind a cookie
+  sells two things, find the policy for the thing you are cataloging.
+- **Unchecked, stated as unchecked:** Mixkit's license text would not load behind a cookie
   consent dialog, and accepting cookies to get past it is not a review pass's decision.
   The README says "unchecked", not "not addressed".
 - README "Start here" now links ten guides, including both audio ones.
-- Deferred, unchanged: `tenacity`'s licence, the two `camera_perspective` questions,
-  Mixkit's licence text.
+- Deferred, unchanged: `tenacity`'s license, the two `camera_perspective` questions,
+  Mixkit's license text.
 - Next highest-value action: ~~**the two task-test gaps still unsourced since the first
   pass: rigged first-person arms, and rubble / pre-fractured debris geometry.**~~ Done in
   the thirteenth pass above. The
@@ -916,12 +918,12 @@ own.
 - **The finding: Content ID lands on your players, not on you.** Only one of twelve music
   entries mentioned Content ID. Checked at each source: Incompetech's own page says claims
   follow when "the credit was placed in the video itself" rather than in the description
-  text, so an in-game credit satisfies the licence but not YouTube, and every streamer
+  text, so an in-game credit satisfies the license but not YouTube, and every streamer
   needs the description credit. Pixabay's own guide says "many music composers, including
   those that share their work on Pixabay, have their content digitally fingerprinted",
   flaggable but not always flagged. ENDE forbids anyone registering its tracks. Soundimage,
   Tallbeard and Kenney say nothing; the table says "not addressed", which is not the same
-  as safe. Notes added to three entries; no `verified` dates moved (not licence text).
+  as safe. Notes added to three entries; no `verified` dates moved (not license text).
 - Pixabay blocks scripts, so its pages were read in a real browser. Worth remembering for
   other 403 sources: a browser read is still a primary-source read.
 - Index fixes: the heading "Music (attribution usually required)" was false (four of six
@@ -933,7 +935,7 @@ own.
   second table. The widened check found no drift in the tables it had been skipping.
   **Lesson:** batch K proved V11 against single-table READMEs only. When a check changes
   how it finds its input, test it on the unusual shapes, not the common one.
-- Deferred, unchanged: `tenacity`'s licence, the two `camera_perspective` questions.
+- Deferred, unchanged: `tenacity`'s license, the two `camera_perspective` questions.
 - Remaining measured cluster: `audio/sfx` (14).
 - Next highest-value action: ~~**`audio/sfx`**~~: done in the twelfth pass above, which
   also answered whether Content ID reaches sound effects (it does, indirectly).
@@ -943,26 +945,26 @@ own.
 The ninth pass's next action (`tools/godot`), plus a maintainer-requested README rewrite.
 
 - **Batch P: a Godot 4 add-on maintenance table** in `catalog/tools/README.md`, read from
-  each repository: licence, last commit, latest release, archived flag, Godot version.
-- **Licence reversal on `godot-mod-loader`, MIT to CC0.** The entry linked
+  each repository: license, last commit, latest release, archived flag, Godot version.
+- **License reversal on `godot-mod-loader`, MIT to CC0.** The entry linked
   `Godot-Modding/loader`, recorded MIT, and said that older drafts claiming CC0 "are
   wrong". The drafts were right. That repository is a placeholder: a one-line README, a
   LICENSE and a docs folder, no code. The project is `GodotModding/godot-mod-loader`,
   confirmed by both Godot Asset Library listings and its own CC0 LICENSE. `verified`
   moved with three dated Evidence lines. **Lesson worth keeping:** an earlier pass
-  "corrected" a true claim by verifying the wrong repository. A licence has to belong to
+  "corrected" a true claim by verifying the wrong repository. A license has to belong to
   the thing people actually download, so confirm the canonical source before reading its
-  licence.
+  license.
 - Also found: GodotSteam's GitHub repo is archived (moved to Codeberg, still active);
   Creature 2D Runtimes is a Godot 3 runtime last touched in 2020, listed under a
-  "Godot 4 add-ons" heading (now labelled); Waterways' default branch and only release
+  "Godot 4 add-ons" heading (now labeled); Waterways' default branch and only release
   are Godot 3, with Godot 4 on branches. Notes only on all three.
 - Checked and left alone: Sky3D, scatter2d and gdquest-godot-shaders show `NOASSERTION`
-  on GitHub, but their licence files are ordinary MIT and, for GDQuest, a documented
+  on GitHub, but their license files are ordinary MIT and, for GDQuest, a documented
   MIT-code / CC-BY-NC-SA-art split that its entry already handles correctly.
 - **README rewritten** around what a visitor is trying to do: a task-to-guide table
   linking the eight comparison guides, which the front page had never linked; an
-  accurate field reference; a licence-guide table including `fonts.md` and `geodata.md`;
+  accurate field reference; a license-guide table including `fonts.md` and `geodata.md`;
   and a section on what the validator actually enforces. Kept every badge and the three
   patterns check V6 validates. Rendered through GitHub's markdown API in README mode
   before commit, which caught four false claims.
@@ -972,8 +974,8 @@ The ninth pass's next action (`tools/godot`), plus a maintainer-requested README
   pre-existing sentences.
 - **CONTRIBUTING corrected.** It called listing an entry in its category README
   "optional", which the validator has always rejected, and told contributors to use any
-  licence name, which check V1 has rejected since batch B. Both now match the validator.
-- Deferred, unchanged: `tenacity`'s licence, the two `camera_perspective` questions.
+  license name, which check V1 has rejected since batch B. Both now match the validator.
+- Deferred, unchanged: `tenacity`'s license, the two `camera_perspective` questions.
 - Remaining measured clusters: `audio/sfx` (14), `audio/music` (11).
 - Next highest-value action: ~~**the audio clusters**, starting with music~~: music done
   in the eleventh pass above; `audio/sfx` remains.
@@ -982,16 +984,16 @@ The ninth pass's next action (`tools/godot`), plus a maintainer-requested README
 
 Both of the eighth pass's next actions. Two commits.
 
-- **`poly-pizza` updated.** The licence-label finding was re-checked before being written
-  down: the first reading took the first licence string anywhere on each page, which can
+- **`poly-pizza` updated.** The license-label finding was re-checked before being written
+  down: the first reading took the first license string anywhere on each page, which can
   come from a related-model card. Read properly from each model's structured `Licence`
   field, with the creator confirmed as Quaternius on all eight, it holds: one model is
   `CC-BY 3.0`, seven are `CC0 1.0`, and the author's own site says CC0. The entry now
-  says the licence is per file, not per author, and warns about the same page-reading
-  trap. `verified` moved to 2026-09-23 because the entry's claim (licences vary per model)
+  says the license is per file, not per author, and warns about the same page-reading
+  trap. `verified` moved to 2026-09-23 because the entry's claim (licenses vary per model)
   was read live today, with two dated Evidence lines, so V8 holds. Still `needs-review`.
 - **Batch O: `catalog/characters/README.md` gained "Choosing a rigged character
-  source"**, sorted by licence first and then by engine-readiness.
+  source"**, sorted by license first and then by engine-readiness.
 - **The finding: three sources, three skeletons.** KayKit uses 41 joints with its own
   short names, weapon hand-slots and no finger bones; the Quaternius model uses a 53-joint
   Rigify rig with fingers; GDQuest's mannequin uses 45 joints with Unreal-mannequin-style
@@ -1003,11 +1005,11 @@ Both of the eighth pass's next actions. Two commits.
   Blender 5.0. The entries record that only for the Singularity rigs; Rain is a direct
   download. The Quaternius skeleton figures are also scoped to the model actually
   measured, not to the Universal Base Characters pack, which was not opened.
-- Deferred, unchanged: `tenacity`'s licence, the two `camera_perspective` schema and
+- Deferred, unchanged: `tenacity`'s license, the two `camera_perspective` schema and
   scope questions.
 - Remaining measured clusters: `audio/sfx` (14), `tools/godot` (12), `audio/music` (11).
 - Next highest-value action: ~~**`tools/godot`**~~: done in the tenth pass above, which
-  also found the mod-loader licence reversal.
+  also found the mod-loader license reversal.
 
 ## 2026-09-23 (eighth pass, same session)
 
@@ -1031,13 +1033,13 @@ held back as a matter of art style, turned out to be mostly measurable.
   "Public Domain" and one (Animated Base Character) showed "Creative Commons
   Attribution", while Quaternius itself releases the packs as CC0. That is direct evidence
   for the `poly-pizza` entry's `needs-review` status and belongs in its notes next run: an
-  aggregator's per-file licence label cannot be trusted over the author's own statement.
+  aggregator's per-file license label cannot be trusted over the author's own statement.
 - **Method limits, stated in the README as well.** Quaternius packs are served through
   itch, whose free-download flow would not issue a file outside a browser session (the
   signed key was rejected every time without browser cookies). The Quaternius figures come
   from eight models on Poly Pizza, so they are indicative, not pack-wide. KayKit ships
   official GitHub repos (`KayKit-Game-Assets/*`), which is why its sample is complete.
-- Deferred, unchanged: `tenacity`'s licence, the `camera_perspective` scope question for
+- Deferred, unchanged: `tenacity`'s license, the `camera_perspective` scope question for
   `characters` and `3d`, the single-valued `camera_perspective` schema question.
 - Remaining measured clusters: `characters/rigged` (14), `audio/sfx` (14), `tools/godot`
   (12), `audio/music` (11). The KayKit and Quaternius rig numbers from this pass already
@@ -1064,7 +1066,7 @@ Recorded here because it changes what the site promises and fixes a defect.
   boundaries and within filters, with arrow keys, a "4 of 23" position, and focus
   returning to the entry you ended on. An entry opened from a permalink that the current
   filters exclude gets no pager, because there is no honest "next" for it.
-- Both batches verified in a browser at 1200px and 375px in both colour schemes: every
+- Both batches verified in a browser at 1200px and 375px in both color schemes: every
   control at least 44px, WCAG AA on all new text, no overflow, no console errors.
 - **Parked, do not re-litigate:** chips filter, they do not jump. Making one control
   both filter and navigate was considered and rejected in design. Grouping is
@@ -1084,14 +1086,14 @@ ledger's own figure was wrong.**
   item before working it**, because a count written three passes ago describes a
   catalog that no longer exists.
 - Executed: three comparison tables, chosen by cluster size and by how little the
-  licence column helps.
+  license column helps.
   - `catalog/2d/README.md`: **Choosing a pixel tileset** (10 sources). Sorted by grid
     size and projection, the two things that actually decide it.
   - `catalog/3d/README.md`: **Choosing a PBR texture source** (8 sources). Sorted by
-    licence first: six are genuine CC0, `sharetextures` and `freepbr` are custom grants
+    license first: six are genuine CC0, `sharetextures` and `freepbr` are custom grants
     that permit shipping a game but restrict passing the textures on.
   - `catalog/fonts/README.md`: **Choosing a pixel font** (9 sources). Sorted by kind of
-    retro, and by CJK coverage, which three have and the licence column cannot show.
+    retro, and by CJK coverage, which three have and the license column cannot show.
 - **The 2D tileset table is one this session owed.** Batch H added six pixel tile packs
   to a category that already had four, leaving ten CC0 sources that look
   interchangeable. Adding sources without adding a way to choose between them is a debt,
@@ -1101,9 +1103,9 @@ ledger's own figure was wrong.**
   identical to a catalog listing row, and V11 produced seven false positives. It now
   finds the listing by its `| ID |` header rather than by row shape. To stop that from
   becoming a check that measures nothing if the header ever changes, a category README
-  with entries and no such table is now itself an error. Both behaviours are fixtured
+  with entries and no such table is now itself an error. Both behaviors are fixtured
   and were re-proved by mutating the real catalog.
-- Deferred, unchanged: `tenacity`'s licence (Codeberg 403s automated requests), the
+- Deferred, unchanged: `tenacity`'s license (Codeberg 403s automated requests), the
   `camera_perspective` scope question for `characters` and `3d`, and the single-valued
   `camera_perspective` schema question from the sixth pass.
 - Remaining clusters, now measured rather than guessed, largest first: `3d/environment`
@@ -1141,7 +1143,7 @@ can honestly be.
   is in the entry, and a `multi-perspective` tag makes it findable by search.
 - Every 2D entry that can carry a single honest value now does. What remains absent is
   absent for a stated reason, which was not true before this pass.
-- Deferred, unchanged: `tenacity`'s licence (Codeberg 403s automated requests), the
+- Deferred, unchanged: `tenacity`'s license (Codeberg 403s automated requests), the
   eight decision-support clusters without comparison lines, and the `camera_perspective`
   scope question for `characters` and `3d`.
 - Next highest-value action: ~~**the eight decision-support clusters**~~: worked in
@@ -1160,7 +1162,7 @@ closed**, four passes after it was first measured.
   - `armm1998-zelda-like`: **4-directional**. 272x256 sheet of 16x32 frames, four
     facings, four-frame walk plus a sword set in each direction.
   - `kenney-roguelike-characters`: **front-facing only**. 918x203 on a 16px tile with
-    1px spacing: bodies, hair, clothing, armour, shields and weapons, every frame the
+    1px spacing: bodies, hair, clothing, armor, shields and weapons, every frame the
     front view. No side or back facings, no animation frames anywhere in the pack.
   Tagged `4-directional` and `front-facing` so site search reaches them.
 - **Correction to the fourth pass.** The `kenney-roguelike-characters` note claimed
@@ -1168,16 +1170,16 @@ closed**, four passes after it was first measured.
   the opposite: it is a layered parts kit meant to be composited. What it lacks is
   turning, not layering. Fixed. The lesson is the same one the fourth pass recorded
   about perspective: the sheet answers questions the store page does not.
-- `verified:` deliberately unchanged on all three. Frame layout is not licence text,
+- `verified:` deliberately unchanged on all three. Frame layout is not license text,
   and the findings sit in Notes rather than Evidence because an Evidence line in this
-  repo means proof of licence and commercial stance.
+  repo means proof of license and commercial stance.
 - Sources opened: `kenney_roguelike-characters.zip` from the Kenney asset page,
   `gfx_3.zip` attached to the OpenGameArt submission, and `content/character/*/sprite.png`
   in [pixel-boy/NinjaAdventure](https://github.com/pixel-boy/NinjaAdventure), the
   author's own game repo built from the itch pack. **The itch download itself is behind
   a form**, so the Ninja Adventure layout is verified from that repo rather than from
   the pack archive; a future run with a browser could confirm against the itch zip.
-- Deferred, unchanged: `tenacity`'s licence (Codeberg 403s automated requests), the
+- Deferred, unchanged: `tenacity`'s license (Codeberg 403s automated requests), the
   eight decision-support clusters without comparison lines, the three deliberately
   untagged tile packs, and the `camera_perspective` scope question for `characters`
   and `3d`.
@@ -1206,7 +1208,7 @@ Sourcing, against the gap the View filter exposed. Batch H.
   submission says "Character with sword animation and character tamplet" without
   enumerating directions. Both entries say so in their notes. Confirming directional
   coverage means downloading and opening the sheets, which no pass has done.
-- Deferred, unchanged: `tenacity`'s licence (Codeberg 403s automated requests), the
+- Deferred, unchanged: `tenacity`'s license (Codeberg 403s automated requests), the
   eight decision-support clusters without comparison lines, the three deliberately
   untagged tile packs, and the scope question about `camera_perspective` on
   `characters` and `3d`.
@@ -1277,19 +1279,19 @@ Picked up the two items the first pass deferred. Batches F and E.
     krita and meshlab have per-file `GPL-2.0-or-later` headers but ship the GPLv3 text,
     so the distribution is GPLv3 with no single election. audacity says "GPLv3" while
     most files are GPLv2-or-later and VST3 code constrains the combination. blockbench,
-    libresprite and materialize ship stock licence text with no election. **tenacity
+    libresprite and materialize ship stock license text with no election. **tenacity
     could not be read at all**: Codeberg returned 403 to automated requests, so its
     value is unchanged and unconfirmed, and it is the one worth a manual look.
   - Eight of the ten decision-support clusters still have no comparison line: the four
-    colourblindness tools are described in prose but the remaining clusters (Godot
+    colorblindness tools are described in prose but the remaining clusters (Godot
     scatter, dungeon tilesets, and the rest) are untouched.
   - Everything in the first-pass list below that is not struck through here.
 - Parked, do not re-litigate:
-  - **A stock GPL licence file proves nothing about the project's election.** Its own
+  - **A stock GPL license file proves nothing about the project's election.** Its own
     "How to Apply These Terms" appendix contains the words "any later version". A pass
     in this session nearly recorded eight wrong answers by pattern-matching that phrase
     in 35KB LICENSE files. Only a project-authored statement counts: a source-file
-    header, a README sentence, or a short project-written licence note.
+    header, a README sentence, or a short project-written license note.
   - **krita and meshlab are not defects.** Their bare `GPL-3.0` is the honest value.
     Checked 2026-09-22 against two sources each.
   - **Annotated cells in category README tables are deliberate.** `CC0*`, `CC-BY?`,

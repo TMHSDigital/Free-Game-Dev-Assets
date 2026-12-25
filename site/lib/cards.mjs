@@ -27,7 +27,7 @@ export function tileHtml(entry, label = entry.category) {
 }
 
 /** The entry's thumbnail image, or its tile. `root` is the page's path to the site root. */
-/** Stored previews narrower than this are shown whole on the surface colour, not cropped and scaled up. */
+/** Stored previews narrower than this are shown whole on the surface color, not cropped and scaled up. */
 export const SMALL_THUMB_WIDTH = 400;
 
 export function thumbHtml(entry, root = "", label, { eager = false } = {}) {
@@ -85,7 +85,7 @@ export function entryCardHtml(entry, { root = "", repo, now, view = "list", lead
     <p>${esc(entry.summary || "")}</p>
     <div class="meta-line">
       <span>${esc(entry.category)}</span>${formats}${taxonomy}
-      <span class="verified is-${age.bucket}" title="Licence last checked at the source">${esc(ageText)}</span>
+      <span class="verified is-${age.bucket}" title="License last checked at the source">${esc(ageText)}</span>
     </div>
     ${trail}<div class="entry-links">
       <a href="${esc(entry.url)}" rel="noopener noreferrer">Open source</a>

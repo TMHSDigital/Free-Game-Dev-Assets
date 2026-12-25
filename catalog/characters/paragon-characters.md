@@ -20,7 +20,7 @@ status: needs-review
 
 # Paragon Characters (Epic, on Fab)
 
-One entry for the free character packs Epic released from its cancelled MOBA Paragon, now listed on Fab under the Epic Games seller. A Fab search for "paragon" filtered to Epic Games returned 24 listings on 2026-10-13, among them Greystone, Sparrow, Wraith, Gideon, Wukong, Kwang, Morigesh, Yin, Terra, Serath, The Fey, Sevarog, Rampage, Aurora, Khaimera, Zinx, Grux, Countess, Muriel, Phase, Steel, Shinbi, Revenant and a Minions pack. Each pack includes the character model, animations, Animation Blueprints, skins and FX as Unreal Engine assets. They are AAA-quality heroes, heavy for small projects, and they come as Unreal content rather than standalone FBX.
+One entry for the free character packs Epic released from its canceled MOBA Paragon, now listed on Fab under the Epic Games seller. A Fab search for "paragon" filtered to Epic Games returned 24 listings on 2026-10-13, among them Greystone, Sparrow, Wraith, Gideon, Wukong, Kwang, Morigesh, Yin, Terra, Serath, The Fey, Sevarog, Rampage, Aurora, Khaimera, Zinx, Grux, Countess, Muriel, Phase, Steel, Shinbi, Revenant and a Minions pack. Each pack includes the character model, animations, Animation Blueprints, skins and FX as Unreal Engine assets. They are AAA-quality heroes, heavy for small projects, and they come as Unreal content rather than standalone FBX.
 
 ## Notes
 

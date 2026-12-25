@@ -7,7 +7,7 @@ A starting point for Godot 4 physics and destruction pipelines. Focus: **free or
 | Need | Catalog entry | Notes |
 | --- | --- | --- |
 | Industrial / tech props | [Kenney](../catalog/3d/kenney.md) | Space Kit + Industrial Kit work well for server racks, pipes, consoles, flat-shaded looks |
-| Modular low-poly / characters | [Quaternius](../catalog/3d/quaternius.md), [KayKit](../catalog/3d/kaykit.md) | Prototyping and stylized kits; [Prototype Bits](../catalog/3d/kaykit-prototype-bits.md) for greybox |
+| Modular low-poly / characters | [Quaternius](../catalog/3d/quaternius.md), [KayKit](../catalog/3d/kaykit.md) | Prototyping and stylized kits; [Prototype Bits](../catalog/3d/kaykit-prototype-bits.md) for graybox |
 | Input glyphs | [Kenney Input Prompts](../catalog/2d/kenney-input-prompts.md) | CC0 64×64 incl. Deck / Switch 2 / Quest |
 | PBR surfaces | [ambientCG](../catalog/3d/ambientcg.md), [cgbookcase](../catalog/3d/cgbookcase.md) | Seamless materials; cgbookcase is extra photoscans |
 | HDRI / IBL | [Poly Haven](../catalog/environment/poly-haven.md), [Open HDRI](../catalog/environment/open-hdri.md) | Two CC0 IBL vendors; Open HDRI is unclipped linear EXRs |
@@ -18,7 +18,7 @@ A starting point for Godot 4 physics and destruction pipelines. Focus: **free or
 | Music (no attribution) | [Abstraction Music Loop Bundle](../catalog/audio/tallbeard-abstraction-music-loop-bundle.md) | CC0 loops; listing names shipping a game you sell |
 | Music (with credit) | [Incompetech](../catalog/audio/incompetech.md) | CC-BY; avoid ND tracks elsewhere |
 
-Paid Sonniss impact packs can fill metal/glass destruction gaps on a small budget, but they are **not** catalogued here as free.
+Paid Sonniss impact packs can fill metal/glass destruction gaps on a small budget, but they are **not** cataloged here as free.
 
 ## Godot 4 add-ons (free)
 

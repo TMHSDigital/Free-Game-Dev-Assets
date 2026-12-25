@@ -23,7 +23,7 @@ import { batchEntries, displayOrder, nextBatchLimit } from "./rendering.mjs";
 
   const DEFAULTS = FILTER_DEFAULTS;
   const state = { ...DEFAULTS };
-  // Licence families and format groups come from the build (license-vocabulary.json, format-vocabulary.json).
+  // License families and format groups come from the build (license-vocabulary.json, format-vocabulary.json).
   const LICENSE_FAMILIES = data.filters?.licenseFamilies || {};
   const FORMAT_GROUPS = data.filters?.formatGroups || {};
 
@@ -126,7 +126,7 @@ import { batchEntries, displayOrder, nextBatchLimit } from "./rendering.mjs";
 
   /* ------------------------------------------------------------- search */
 
-  // Each entry's searchable fields, normalised once, on the first search (search.js).
+  // Each entry's searchable fields, normalized once, on the first search (search.js).
   let searchIndex = null;
   // Entry bodies (Notes and Evidence) arrive on the first search (#92); the
   // index is rebuilt once with them and the view re-filtered.
@@ -290,7 +290,7 @@ import { batchEntries, displayOrder, nextBatchLimit } from "./rendering.mjs";
   /**
    * The number beside every filter option: how many results choosing it
    * would give with the other filters as they are (search.js facetCounts).
-   * An option that would give none is greyed out, unless it is the one set.
+   * An option that would give none is grayed out, unless it is the one set.
    */
   function renderFacets() {
     const counts = facetCounts(data.entries, state, {

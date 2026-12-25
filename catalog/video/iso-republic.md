@@ -23,8 +23,8 @@ Free stock photos and video clips released under CC0, from city and nature foota
 
 ## Notes
 
-- The licence page also sets out conditions for commercial projects; read it if a clip shows recognisable people or property.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- The license page also sets out conditions for commercial projects; read it if a clip shows recognizable people or property.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

@@ -9,7 +9,7 @@ commercial: varies
 attribution_required: true
 formats: [OTF, TTF]
 tags: [aggregator, foundry]
-attribution_string: "See the licence on the typeface's own GitHub or foundry page"
+attribution_string: "See the license on the typeface's own GitHub or foundry page"
 added: 2026-08-24
 verified: 2026-08-24
 status: active

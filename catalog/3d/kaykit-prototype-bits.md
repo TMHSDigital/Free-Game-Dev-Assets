@@ -18,7 +18,7 @@ status: active
 
 # KayKit Prototype Bits
 
-64+ CC0 greybox/prototype meshes (incl. a character compatible with KayKit Character Animations). Single 1024×1024 gradient atlas — downsample to 128×128 for mobile/web.
+64+ CC0 graybox/prototype meshes (incl. a character compatible with KayKit Character Animations). Single 1024×1024 gradient atlas — downsample to 128×128 for mobile/web.
 
 ## Notes
 

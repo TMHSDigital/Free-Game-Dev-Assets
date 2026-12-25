@@ -28,7 +28,7 @@
     "AGPL-3.0-only": { "spdx": "AGPL-3.0-only", "attribution": "notice" },
     "BSD": {
       "spdx": null,
-      "spdx_ambiguous": "The project says 'BSD license' without a clause count or licence file. Record BSD-2-Clause or BSD-3-Clause instead once the project ships the text.",
+      "spdx_ambiguous": "The project says 'BSD license' without a clause count or license file. Record BSD-2-Clause or BSD-3-Clause instead once the project ships the text.",
       "attribution": "notice"
     },
     "SIL OFL": {
@@ -64,7 +64,7 @@
     }
   },
   "families": {
-    "_doc": "Groups for the site's Licence filter. Every license value above belongs to exactly one family (lib.test.mjs checks this).",
+    "_doc": "Groups for the site's License filter. Every license value above belongs to exactly one family (lib.test.mjs checks this).",
     "public-domain": { "label": "CC0 / public domain", "licenses": ["CC0", "Unlicense", "public-domain"] },
     "cc-by": { "label": "CC-BY (credit)", "licenses": ["CC-BY", "CC-BY-3.0", "CC-BY-4.0"] },
     "permissive": { "label": "Permissive (MIT, Apache, BSD, OFL)", "licenses": ["MIT", "ISC", "Apache-2.0", "BSD", "BSD-2-Clause", "BSD-3-Clause", "BSD-3-Clause-Clear", "SIL OFL", "CDLA-Permissive-2.0", "CPL-1.0", "Zlib"] },

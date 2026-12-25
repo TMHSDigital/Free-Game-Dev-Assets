@@ -25,7 +25,7 @@ A fantasy computer for tiny retro games: built-in code, sprite, map, sound and m
 ## Notes
 
 - A paid Pro build adds features; the MIT source covers the free version.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

@@ -23,7 +23,7 @@ French libre type foundry (VTF). Display and experimental faces, not a UI workho
 ## Notes
 
 - Credit is required by the foundry's about page even when a face is OFL (OFL itself does not always demand a credits-screen line). Use `attribution_string`
-- Modified derivatives must ship under the same licence as the original face
+- Modified derivatives must ship under the same license as the original face
 - Do not treat this as a substitute for Inter / Noto in HUD body type. These are display/experimental
 - Contrast [fontshare](fontshare.md): Velvetyne states OFL plus libre freedoms in HTML. Fontshare's ITF terms were not readable this catalog
 

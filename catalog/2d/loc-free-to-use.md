@@ -23,7 +23,7 @@ Over a hundred themed sets of historical photographs, posters, maps and films th
 
 - Each item also carries its own rights advisory on its catalog page.
 - Review: read the rights advisory on each item, since the sets page calls them rights-free but states no commercial terms.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

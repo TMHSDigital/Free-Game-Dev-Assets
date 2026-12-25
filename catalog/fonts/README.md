@@ -18,7 +18,7 @@ need CJK. All nine are safe to embed; only the last is CC0 rather than OFL.
 | **Japanese** | [dotgothic16](dotgothic16.md) | Fontworks, on a 16px grid, covers what the Latin faces cannot |
 | **Pan-CJK, several sizes** | [ark-pixel-font](ark-pixel-font.md) | 10/12/16px, mono and proportional, language-specific glyphs. OFL on the font, MIT covers build tools only |
 | **CJK at 8x8** | [quanpixel](quanpixel.md) | The smallest CJK option. Download `QuanPixel.zip`; the itch slug still says galmuri-extended |
-| No licence file at all | [ggbotnet-fonts-cc0](ggbotnet-fonts-cc0.md) | 45 faces, **CC0**, so nothing to ship alongside. The same account's OFL collection is a different thing |
+| No license file at all | [ggbotnet-fonts-cc0](ggbotnet-fonts-cc0.md) | 45 faces, **CC0**, so nothing to ship alongside. The same account's OFL collection is a different thing |
 
 Match the font's design grid to your tile grid where you can: DotGothic16 is drawn for
 16px, QuanPixel for 8px. A 16px face in an 8px UI needs scaling and will blur.

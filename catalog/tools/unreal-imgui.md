@@ -30,7 +30,7 @@ Unreal Engine plugin that integrates Dear ImGui, the immediate-mode GUI library,
 - Install by cloning into `YourProject/Plugins`; a docking variant of Dear ImGui is on the `docking` branch, and the fork's README notes its NetImGui branch is not up to date with the fork's changes
 - Alternative: [VesCodes/ImGui](https://github.com/VesCodes/ImGui) is a separate MIT plugin (not a fork) with docking, multi-viewports, editor and per-PIE contexts and NetImGui remote drawing, last pushed 2026-05-22; its README states no general engine version range, only that Slate-application use before UE 5.4 needs an engine patch
 - Debug tooling: strip or compile out ImGui in shipping builds if players should not reach it
-- MIT is compatible with the Unreal Engine EULA, which forbids combining engine code with copyleft licences such as GPL and LGPL; keep the copyright notices (plugin, Dear ImGui, ImPlot) in your third-party credits
+- MIT is compatible with the Unreal Engine EULA, which forbids combining engine code with copyleft licenses such as GPL and LGPL; keep the copyright notices (plugin, Dear ImGui, ImPlot) in your third-party credits
 - Maintenance: GitHub API (2026-10-13) reports IDI-Systems/UnrealImGui not archived, last push 2026-02-10; segross/UnrealImGui not archived, last push 2024-07-22
 
 ## Evidence

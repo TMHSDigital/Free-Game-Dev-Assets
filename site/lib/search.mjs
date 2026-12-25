@@ -29,7 +29,7 @@ export function joinedCompounds(text) {
  * An entry's searchable text in three fields. Name, publisher and tags are
  * what a reader means by a word, so a hit there ranks above one in the other
  * metadata, which ranks above a summary-only hit. Tags no longer repeat the
- * publisher or licence (V19, V21), so those fields are searched directly.
+ * publisher or license (V19, V21), so those fields are searched directly.
  */
 export const FIELD_WEIGHTS = [3, 2, 1, 0.5];
 /**
@@ -62,7 +62,7 @@ export function bodySearchText(md) {
 
 /**
  * A few words readers use for the same thing as the catalog's own wording.
- * A query word also matches each listed phrase (normalised text, so a phrase
+ * A query word also matches each listed phrase (normalized text, so a phrase
  * may hold a space).
  */
 export const SYNONYMS = {
@@ -81,6 +81,19 @@ export const SYNONYMS = {
   walking: ["locomotion"],
   running: ["locomotion"],
   japanese: ["cjk"],
+  // The catalog is in American spelling; British queries find the same entries.
+  licence: ["license"],
+  licences: ["licenses"],
+  licenced: ["licensed"],
+  colour: ["color"],
+  colours: ["colors"],
+  grey: ["gray"],
+  armour: ["armor"],
+  neighbour: ["neighbor"],
+  artefact: ["artifact"],
+  artefacts: ["artifacts"],
+  greybox: ["graybox"],
+  greyscale: ["grayscale"],
 };
 
 /**
@@ -149,7 +162,7 @@ export function scoreFields(fields, tests) {
 
 /**
  * Every filter except the category and the search words. `now` (ms) dates
- * the freshness filter: an entry passes `fresh` when its licence was read at
+ * the freshness filter: an entry passes `fresh` when its license was read at
  * most FRESH_DAYS[fresh] days before it.
  */
 export function passesFilters(entry, state, formatGroups = {}, now = Date.now()) {
@@ -179,7 +192,7 @@ export function passesFilters(entry, state, formatGroups = {}, now = Date.now())
 
 /**
  * The engine filter. An entry is hidden when it only works in another
- * engine: its licence is locked to one (engine_lock), or everything it
+ * engine: its license is locked to one (engine_lock), or everything it
  * ships is native to one (nativeEngines). Entries made for the chosen
  * engine sort first. Everything else is engine-agnostic and stays listed.
  *
@@ -220,7 +233,7 @@ export function nativeEngines(entry) {
   return portable ? [] : engines;
 }
 
-/** False when the entry only works in an engine other than `engine`: by licence (engine_lock) or by format. */
+/** False when the entry only works in an engine other than `engine`: by license (engine_lock) or by format. */
 export function worksInEngine(entry, engine) {
   if (!ENGINES[engine]) return true;
   if (entry.engine_lock && entry.engine_lock !== engine) return false;
@@ -261,7 +274,7 @@ export function sorterFor(state) {
 
 /**
  * Grouping by category is only meaningful under the default sort with no
- * category filter: sorting by date or licence inside category buckets would
+ * category filter: sorting by date or license inside category buckets would
  * hide the order the reader asked for.
  */
 export function shouldGroup(state) {
@@ -354,7 +367,7 @@ export const FILTERS = Object.freeze([
   { field: "category", urlKey: "cat", kind: "choice", default: "all", chip: "category" },
   { field: "sort", urlKey: "sort", kind: "choice", default: "name", control: "#sort", chip: "sort" },
   { field: "perspective", urlKey: "view", kind: "choice", default: "any", control: "#perspective", chip: "view" },
-  { field: "license", urlKey: "licence", kind: "choice", default: "any", control: "#license-family", chip: "licence" },
+  { field: "license", urlKey: "licence", kind: "choice", default: "any", control: "#license-family", chip: "license" },
   { field: "format", urlKey: "format", kind: "choice", default: "any", control: "#format-group", chip: "format" },
   {
     field: "delivery", urlKey: "delivery", kind: "choice", default: "any", control: "#delivery", chip: "delivery",
@@ -362,7 +375,7 @@ export const FILTERS = Object.freeze([
   },
   { field: "engine", urlKey: "engine", kind: "choice", default: "any", control: "#engine", chip: "engine" },
   {
-    field: "fresh", urlKey: "fresh", kind: "choice", default: "any", control: "#fresh", chip: "licence read",
+    field: "fresh", urlKey: "fresh", kind: "choice", default: "any", control: "#fresh", chip: "license read",
     options: { "6m": `in the last ${VERIFIED_FRESH_DAYS} days`, "12m": `in the last ${VERIFIED_AGING_DAYS} days` },
   },
   { field: "active", urlKey: "active", kind: "switch", default: true, control: "#filter-active", chipOff: "hiding active" },
@@ -561,7 +574,7 @@ export function similarity(a, b) {
 /**
  * Up to `limit` entries closest to a slug. Deprecated entries still have
  * pages, but a live one is the better guess. A one-word slug ("kenny") is
- * also matched against each word of a name, so a misspelt publisher finds
+ * also matched against each word of a name, so a misspelled publisher finds
  * "Kenney UI Pack" instead of drowning in the pack's other letters.
  */
 export function closestEntries(slug, entries, { minScore = 0.4, limit = 5 } = {}) {

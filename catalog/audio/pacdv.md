@@ -22,12 +22,12 @@ Small free sound-effect library from PacDV: ambience, domestic, interface beeps 
 ## Notes
 
 - Grant: use the sounds "free of charge" in "video, film, audio and multimedia productions." Whether "multimedia" covers a shipped game is not stated, and the catalog does not read silence as a yes for audio (see DEEP-RESEARCH.md)
-- The grant does not say commercial either. The home page says the sounds are "royalty free" and have featured in commercials and games, which is marketing, not a licence term
+- The grant does not say commercial either. The home page says the sounds are "royalty free" and have featured in commercials and games, which is marketing, not a license term
 - Forbidden: re-selling or re-licensing the sounds, posting them on a web site for download, hot-linking individual files
 - Credit is optional: "please consider linking back" but "you don't have to"
 - The interface page offered MP3 downloads on 2026-09-30; check other categories for WAV
 - Email contact@pacdv.com for written confirmation before shipping a game. For UI sounds with a clear game grant use [kenney-interface-sounds](kenney-interface-sounds.md)
-- Re-checked 2026-10-04: grant paragraph unchanged. Still open: whether "multimedia productions" covers a commercially sold game; no licence or terms page beyond that paragraph exists on the site
+- Re-checked 2026-10-04: grant paragraph unchanged. Still open: whether "multimedia productions" covers a commercially sold game; no license or terms page beyond that paragraph exists on the site
 - Review: obtain written confirmation on whether the multimedia productions grant covers a commercially sold game.
 
 ## Evidence

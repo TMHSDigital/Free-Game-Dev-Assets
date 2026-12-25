@@ -24,12 +24,12 @@ Twenty matched UI and game-feedback sounds (click, hover, toggle, confirm, back,
 
 ## Notes
 
-- Licence: the 20 free sounds are CC BY 4.0; the Godot script and event maps are MIT. Credit the sounds as in `attribution_string`. The other 180 sounds in the paid kit are not covered by this entry.
-- Redistribution: CC BY 4.0 allows sharing the 20 files with credit and licence; do not add stricter terms.
+- License: the 20 free sounds are CC BY 4.0; the Godot script and event maps are MIT. Credit the sounds as in `attribution_string`. The other 180 sounds in the paid kit are not covered by this entry.
+- Redistribution: CC BY 4.0 allows sharing the 20 files with credit and license; do not add stricter terms.
 - Provenance: the publisher states the audio is deterministic procedural DSP, with no recorded samples and no AI audio models; the helper script and page text were written with AI assistance. For a human-recorded alternative see [kenney-interface-sounds](kenney-interface-sounds.md).
 - Engines: WAV works in any engine; Godot 4 users can install via the Asset Store listing or copy PulseLiteUI.gd as an autoload. Playable browser demo is on the itch free page.
 - Editor notice: enabling the Godot plugin prints a one-time line in the editor output that links the publisher's paid kit. It is editor-only and never runs in an exported game (`plugin.gd`, read 2026-10-21).
-- Source: the publisher submitted this entry and said so in the pull request. The licence facts were re-read by a maintainer at the itch page, the GitHub `LICENSE` and `LICENSE-SOUNDS` files on 2026-10-21.
+- Source: the publisher submitted this entry and said so in the pull request. The license facts were re-read by a maintainer at the itch page, the GitHub `LICENSE` and `LICENSE-SOUNDS` files on 2026-10-21.
 
 ## Evidence
 

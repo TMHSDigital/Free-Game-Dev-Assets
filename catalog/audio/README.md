@@ -4,7 +4,7 @@
 
 ### Choosing sound effects
 
-Most sound-effect sources here are free for games with no credit owed, so the licence
+Most sound-effect sources here are free for games with no credit owed, so the license
 column rarely decides it. Coverage, file quality and the restrictions beyond credit do.
 Checked at the sources on 2026-09-23:
 
@@ -19,18 +19,18 @@ Checked at the sources on 2026-09-23:
 | Footsteps, no credit | [gboxmikefozzy-footsteps](gboxmikefozzy-footsteps.md), [fesliyan-footsteps](fesliyan-footsteps.md) or [kenney-rpg-audio](kenney-rpg-audio.md) | None | Gbox is a small real recording; Fesliyan's music is under a separate paid policy |
 | A searchable pool, no credit | [pixabay-audio](pixabay-audio.md) or [mixkit-sfx](mixkit-sfx.md) | None | Pixabay bars redistributing its sounds as a pack; Mixkit bars redistributing them "on its own, as stock, in a tool or template". Inside a game is fine for both. Mixkit is a broad filler rather than a game-focused library |
 | A large library, and credit is fine | [zapsplat](zapsplat.md) | **Required on the free tier** | **Free tier is MP3 only**, with download limits; WAV needs Premium |
-| Anything at all | [freesound](freesound.md) | Per sound | Licences vary by upload, including non-commercial ones; filter to CC0 or CC-BY |
+| Anything at all | [freesound](freesound.md) | Per sound | Licenses vary by upload, including non-commercial ones; filter to CC0 or CC-BY |
 
 **Content ID reaches sound effects too, just indirectly.** Freesound's FAQ explains how:
 musicians drop "raw", unedited sounds from free libraries into songs and register the
 songs with YouTube Content ID, and from then on any video containing that same raw sound
-can be matched. ZapSplat's licence likewise says automated systems "may, on rare
+can be matched. ZapSplat's license likewise says automated systems "may, on rare
 occasions, generate mistaken or unjustified claims". Freesound describes this for its own
 library, but the mechanism works on any sound that many people download, CC0 included.
-The defence is the one sound designers use anyway: **process sounds before you ship
+The defense is the one sound designers use anyway: **process sounds before you ship
 them.** Freesound notes that pitching, stretching or running a sound through plugins makes
 a match less likely. As with music, this protects your players' videos as much as yours.
-Sonniss, Fesliyan and BigSoundBank say nothing on Content ID. Mixkit's licence forbids
+Sonniss, Fesliyan and BigSoundBank say nothing on Content ID. Mixkit's license forbids
 registering its sounds "on any rights management service", which is the step that causes
 these matches, but that binds downloaders who read it, not everyone.
 
@@ -80,20 +80,20 @@ you sell or redistribute the IR files as a standalone product.
 | --- | --- | --- | --- | --- |
 | [voxengo-impulses](voxengo-impulses.md) | Voxengo Free IRs | custom | yes | active |
 | [adventure-kid-irs](adventure-kid-irs.md) | Adventure Kid IRs (AKRT) | CC-BY-4.0 | yes | active |
-| [echothief](echothief.md) | EchoThief IRs | custom | no (games need a separate licence) | needs-review |
+| [echothief](echothief.md) | EchoThief IRs | custom | no (games need a separate license) | needs-review |
 | [convology-xt](convology-xt.md) | Convology XT Free Factory | custom | unknown | needs-review |
 
 ## Music
 
 ### Choosing game music
 
-Two questions decide it, and the licence column answers only the first.
+Two questions decide it, and the license column answers only the first.
 
 **Do you owe a credit?** Five of the eight active sources owe nothing.
 
 **Will videos of your game get claimed?** This is the one that bites later, and it bites
 your players rather than you. A track registered with YouTube's Content ID gets matched in
-any video that contains it. A licence that lets you ship the track does not stop that, and
+any video that contains it. A license that lets you ship the track does not stop that, and
 an in-game credits screen shown on camera is not something YouTube reads. If you want
 streamers and let's-players to post your game freely, choose music that is not fingerprinted.
 Checked at each source on 2026-09-23:
@@ -115,7 +115,7 @@ build a trailer around it.
 
 The three aggregators below (ccMixter, Free Music Archive, Musopen) license per track.
 Some of their tracks are non-commercial or no-derivatives, which rules them out for a
-game; read each track's licence. FreePD and Purple Planet are deprecated because the
+game; read each track's license. FreePD and Purple Planet are deprecated because the
 sites are gone.
 
 | ID | Name | License | Commercial | Status |

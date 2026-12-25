@@ -6,7 +6,7 @@
     <title>Free Game Dev Assets</title>
     <meta
       name="description"
-      content="Curated free game assets and tools, with every licence read at its source."
+      content="Curated free game assets and tools, with every license read at its source."
     />
     <!--HEAD_META-->
   </head>
@@ -20,10 +20,10 @@
         <button type="button" class="filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filter-panel" hidden>Filters</button>
         <div class="controls" id="filter-panel">
           <h2 class="side-head" id="categories-title">Categories</h2>
-          <div class="filter-row side-cats" id="category-filters" role="group" aria-labelledby="categories-title"><!--CATEGORY_CHIPS--></div>
+          <div class="filter-row side-cats" id="category-filters" role="group" aria-labeledby="categories-title"><!--CATEGORY_CHIPS--></div>
 
           <div class="filter-row meta-filters" id="meta-filters" role="group" aria-label="Filter by status and terms">
-            <h2 class="side-head">Licence terms</h2>
+            <h2 class="side-head">License terms</h2>
             <div class="filter-switches">
               <label class="check">
                 <input type="checkbox" id="filter-commercial" aria-describedby="commercial-note" />
@@ -36,7 +36,7 @@
             </div>
             <p class="filter-note" id="commercial-note" hidden>
               Commercial OK also keeps per-file review sources: aggregators where
-              some files allow commercial use and some do not. Check the licence
+              some files allow commercial use and some do not. Check the license
               of each file you take.
             </p>
 
@@ -51,7 +51,7 @@
                   <input type="checkbox" id="filter-review" checked />
                   Needs review <span class="facet-n" data-facet="review"></span>
                 </label>
-                <label class="check" title="Aggregators whose licence is set per file or listing">
+                <label class="check" title="Aggregators whose license is set per file or listing">
                   <input type="checkbox" id="filter-peritem" checked />
                   Per item <span class="facet-n" data-facet="perItem"></span>
                 </label>
@@ -61,8 +61,8 @@
                 </label>
               </div>
               <div class="filter-selects">
-                <label class="check sort-field" title="Licence family, from each entry's license field">
-                  <span>Licence</span>
+                <label class="check sort-field" title="License family, from each entry's license field">
+                  <span>License</span>
                   <select id="license-family">
                     <option value="any">Any</option>
                   </select>
@@ -91,8 +91,8 @@
                     <option value="any">Any (2D only when set)</option>
                   </select>
                 </label>
-                <label class="check sort-field" title="How recently someone re-read the licence at the source (each entry's verified date)">
-                  <span>Licence read</span>
+                <label class="check sort-field" title="How recently someone re-read the license at the source (each entry's verified date)">
+                  <span>License read</span>
                   <select id="fresh">
                     <option value="any">Any time</option>
                   </select>
@@ -111,15 +111,15 @@
           </div>
         </div>
 
-        <nav class="side-links" aria-labelledby="start-title">
+        <nav class="side-links" aria-labeledby="start-title">
           <h2 class="side-head" id="start-title">Start here</h2>
           <a href="#stacks">Starter stacks</a>
           <a href="#starters">Safe first picks</a>
           <a href="#alternatives-title">Replace a paid tool</a>
           <a href="#guides">Guides</a>
-          <a href="freshness/">Licence freshness</a>
+          <a href="freshness/">License freshness</a>
         </nav>
-        <nav class="side-links" aria-labelledby="agents-title">
+        <nav class="side-links" aria-labeledby="agents-title">
           <h2 class="side-head" id="agents-title">For agents and scripts</h2>
           <a href="guide/data/">Use the data</a>
           <a href="llms.txt">llms.txt</a>
@@ -129,10 +129,10 @@
       </aside>
 
       <main id="top">
-        <section class="section catalog" id="catalog" aria-labelledby="catalog-title">
+        <section class="section catalog" id="catalog" aria-labeledby="catalog-title">
           <div class="intro">
             <h1 id="catalog-title">Free game assets and tools you can ship with</h1>
-            <p class="intro-lead"><!--HERO_COUNT--> sources. We read every licence at the source and quote it, so you know what you can sell and who to credit before you download anything.</p>
+            <p class="intro-lead"><!--HERO_COUNT--> sources. We read every license at the source and quote it, so you know what you can sell and who to credit before you download anything.</p>
             <p class="freshness-line"><!--FRESHNESS_LINE--> <!--NEW_LINE--></p>
           </div>
 
@@ -147,7 +147,7 @@
               <span>Sort</span>
               <select id="sort">
                 <option value="name">Name, best match first</option>
-                <option value="license">Licence, least owed first</option>
+                <option value="license">License, least owed first</option>
                 <option value="verified">Recently verified</option>
                 <option value="added">Recently added</option>
               </select>
@@ -167,20 +167,20 @@
             <summary>What the labels mean</summary>
             <p class="catalog-blurb" id="catalog-blurb"><!--CATALOG_BLURB-->.</p>
             <dl>
-              <div><dt>active</dt><dd>Licence spot-checked at the source; the entry carries dated evidence.</dd></div>
+              <div><dt>active</dt><dd>License spot-checked at the source; the entry carries dated evidence.</dd></div>
               <div><dt>needs-review</dt><dd>Useful, but a real question is open. Verify before you ship.</dd></div>
-              <div><dt>per-item</dt><dd>An aggregator: the licence is set per file or listing. Read each item's licence before you use it.</dd></div>
+              <div><dt>per-item</dt><dd>An aggregator: the license is set per file or listing. Read each item's license before you use it.</dd></div>
               <div><dt>deprecated</dt><dd>Kept for history only. Hidden unless you turn it on.</dd></div>
               <div><dt>commercial OK</dt><dd>The source grants commercial use.</dd></div>
               <div><dt>per-file review</dt><dd>An aggregator. Some files qualify, some do not. Check each one.</dd></div>
               <div><dt>commercial ?</dt><dd>The source does not say plainly. Treat as unresolved.</dd></div>
-              <div><dt>verified date</dt><dd>When someone last read the licence at the source. Older than a year is worth re-checking yourself.</dd></div>
+              <div><dt>verified date</dt><dd>When someone last read the license at the source. Older than a year is worth re-checking yourself.</dd></div>
               <div><dt>camera view</dt><dd>Only 2D and UI entries record one; 3D sources are left out when a view is chosen.</dd></div>
             </dl>
             <p>Fuller guidance is in the <a href="#guides">guides</a>.</p>
           </details>
 
-          <section class="shortlist" id="shortlist" aria-labelledby="shortlist-title" tabindex="-1" hidden>
+          <section class="shortlist" id="shortlist" aria-labeledby="shortlist-title" tabindex="-1" hidden>
             <h2 id="shortlist-title">Your shortlist (<span id="shortlist-count">0</span>)</h2>
             <p class="filter-note">Kept in this browser only. The CREDITS file lists what these entries owe: credit lines, notices to keep, files to check one by one, and open questions.</p>
             <ul class="shortlist-items" id="shortlist-items"></ul>
@@ -188,7 +188,7 @@
             <p class="shortlist-actions">
               <button type="button" class="btn-ghost" data-shortlist-action="md">Download CREDITS.md</button>
               <button type="button" class="btn-ghost" data-shortlist-action="txt">Download CREDITS.txt</button>
-              <button type="button" class="btn-ghost" data-shortlist-action="opml" title="Import into a feed reader to hear when any of these licences changes">Follow licence changes (OPML)</button>
+              <button type="button" class="btn-ghost" data-shortlist-action="opml" title="Import into a feed reader to hear when any of these licenses changes">Follow license changes (OPML)</button>
               <button type="button" class="link-button" data-shortlist-action="clear">Clear shortlist</button>
             </p>
             <p class="filter-note" id="shortlist-storage" hidden>This browser is not saving site data, so the shortlist lasts only until you leave the page.</p>
@@ -207,34 +207,34 @@
           </p>
         </section>
 
-        <section class="section" id="stacks" aria-labelledby="stacks-title">
+        <section class="section" id="stacks" aria-labeledby="stacks-title">
           <div class="section-head">
             <h2 id="stacks-title">Starter stacks</h2>
             <p>Pick the kind of game you're making and get one source per need, plus what the whole set owes.</p>
           </div>
           <ul class="stack-list"><!--STACK_ROWS--></ul>
           <h3 class="guide-subhead" id="alternatives-title">Replacing a paid tool?</h3>
-          <ul class="guide-list" aria-labelledby="alternatives-title"><!--ALTERNATIVE_ROWS--></ul>
+          <ul class="guide-list" aria-labeledby="alternatives-title"><!--ALTERNATIVE_ROWS--></ul>
         </section>
 
-        <section class="section" id="starters" aria-labelledby="starters-title">
+        <section class="section" id="starters" aria-labeledby="starters-title">
           <div class="section-head">
             <h2 id="starters-title">Safe first picks</h2>
-            <p>Sources with clear, permissive licences. Good for a first build when you don't want to think about it yet.</p>
+            <p>Sources with clear, permissive licenses. Good for a first build when you don't want to think about it yet.</p>
           </div>
           <table class="starter-table" id="starter-table">
             <thead>
               <tr>
                 <th scope="col">Need</th>
                 <th scope="col">Source</th>
-                <th scope="col">Licence</th>
+                <th scope="col">License</th>
               </tr>
             </thead>
             <tbody><!--STARTER_ROWS--></tbody>
           </table>
         </section>
 
-        <section class="section" id="guides" aria-labelledby="guides-title">
+        <section class="section" id="guides" aria-labeledby="guides-title">
           <div class="section-head">
             <h2 id="guides-title">Guides</h2>
             <p>Worth ten minutes before you ship anything commercial.</p>

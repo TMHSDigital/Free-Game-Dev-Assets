@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Writes the monthly "re-verify batch" issue: the live entries whose licence
+ * Writes the monthly "re-verify batch" issue: the live entries whose license
  * was read longest ago, oldest first, as many as keep every entry inside the
  * 180-day fresh window (lib/reverify.mjs batchSizeNeeded).
  *   node site/reverify-batch.mjs [--report <file.md>] [--size <n>]

@@ -40,7 +40,7 @@ export function auditPageHtml({ site, stamp, total, hasCard }) {
         <h2>What the matched sources owe</h2>
         <div class="shortlist-owes" id="audit-owes"></div>
         <p class="shortlist-actions"><button type="button" class="btn-ghost" id="audit-download">Download CREDITS.md</button></p>
-        <p class="filter-note">A line the catalog does not know is not a verdict on it: read its licence yourself, or <a href="${esc(repo)}/issues/new?template=new-source.yml" rel="noopener noreferrer">suggest the source</a>.</p>
+        <p class="filter-note">A line the catalog does not know is not a verdict on it: read its license yourself, or <a href="${esc(repo)}/issues/new?template=new-source.yml" rel="noopener noreferrer">suggest the source</a>.</p>
       </section>
     </main>
     ${siteFooterHtml({ root: "../", stamp, total, current: "audit" })}

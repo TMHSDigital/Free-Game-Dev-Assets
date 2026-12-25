@@ -23,8 +23,8 @@ A complete free replacement for the original Doom game data: levels, textures, s
 
 ## Notes
 
-- BSD-style: keep the copyright notice and licence text with what you redistribute.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- BSD-style: keep the copyright notice and license text with what you redistribute.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

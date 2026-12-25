@@ -156,7 +156,7 @@ async function drawClips(page, url, tmp) {
         await hold(3000);
       }
       const list = frames.map((f) => `file '${f.file}'\nduration ${f.ms / 1000}`).join("\n");
-      // The concat demuxer needs the last file twice to honour its duration.
+      // The concat demuxer needs the last file twice to honor its duration.
       fs.writeFileSync(path.join(dir, "frames.txt"), `${list}\nfile '${frames.at(-1).file}'\n`);
       const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-i", "frames.txt", "-fps_mode", "vfr", "-c:v", "libwebp_anim", "-quality", "80", "-compression_level", "5", "-loop", "0", "out.webp"], { cwd: dir, encoding: "utf8", windowsHide: true });
       if (r.status !== 0) throw new Error(`ffmpeg failed: ${r.stderr || r.error?.message}`);

@@ -7,7 +7,7 @@
 import { isListed, VERIFIED_FRESH_DAYS } from "./shared.mjs";
 
 /**
- * Days since a licence check before the entry is due again: 30 days inside
+ * Days since a license check before the entry is due again: 30 days inside
  * the fresh window, so a batch reaches an entry before its cue turns from
  * fresh to aging.
  */
@@ -27,7 +27,7 @@ export const BATCH_GAP_DAYS = 31;
 
 /**
  * Batch `k` (0 = this one) is the last that can re-read an entry before
- * its licence check turns VERIFIED_FRESH_DAYS old; undated entries are due
+ * its license check turns VERIFIED_FRESH_DAYS old; undated entries are due
  * now. Negative (already late) counts as 0.
  */
 function deadlineBatch(age) {
@@ -83,15 +83,15 @@ const code = (s) => `\`${String(s).replaceAll("`", "%60")}\``;
 /** The issue body: how to do one, then a checklist with what to re-read. */
 export function batchIssueMarkdown({ batch, repo, date, total, dueDays = DUE_DAYS, openQuestions = [] }) {
   const lines = [
-    `Monthly re-verification batch, ${date}: the ${batch.length} entries whose licence was read longest ago, out of ${total} live entries: enough that none passes ${VERIFIED_FRESH_DAYS} days before the next batch. Each one is a small, self-contained check, and a good first contribution.`,
+    `Monthly re-verification batch, ${date}: the ${batch.length} entries whose license was read longest ago, out of ${total} live entries: enough that none passes ${VERIFIED_FRESH_DAYS} days before the next batch. Each one is a small, self-contained check, and a good first contribution.`,
     "",
     "**How to do one**",
     "1. Open the entry and its source page (the `url` in the frontmatter).",
-    "2. Find the licence or terms page and read what it says about commercial use, attribution and redistribution.",
+    "2. Find the license or terms page and read what it says about commercial use, attribution and redistribution.",
     "3. If it still supports the entry, update `verified` to today's date and add a dated quote under `## Evidence`, for example `- Terms page (YYYY-MM-DD): \"...\"`.",
     "4. If the terms are unclear, mixed per file, or have changed, set `status: needs-review` and note what you found under `## Notes`. If the source is gone, say so in a comment and we will deprecate it.",
     "",
-    `The rule is in [CONTRIBUTING.md](${repo}/blob/main/CONTRIBUTING.md): a wrong licence claim is worse than a missing entry, so never infer a licence from the site's reputation. One PR per entry or a few at a time is fine. \`npm run validate\` checks the file; CI runs it on your PR.`,
+    `The rule is in [CONTRIBUTING.md](${repo}/blob/main/CONTRIBUTING.md): a wrong license claim is worse than a missing entry, so never infer a license from the site's reputation. One PR per entry or a few at a time is fine. \`npm run validate\` checks the file; CI runs it on your PR.`,
     "",
     "**Entries** (oldest check first)",
     "",

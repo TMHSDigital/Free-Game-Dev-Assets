@@ -178,7 +178,7 @@ Sponsorship pays for the upkeep that keeps the license records honest: the month
 
 <h2 align="center"><a id="license"></a><a id="privacy"></a>License and privacy</h2>
 
-The catalog's data and documentation are in the public domain under [CC0 1.0](LICENSE), and [contributions](CONTRIBUTING.md#licence-of-contributions) are too. The assets we link to keep their own licenses.
+The catalog's data and documentation are in the public domain under [CC0 1.0](LICENSE), and [contributions](CONTRIBUTING.md#license-of-contributions) are too. The assets we link to keep their own licenses.
 
 The site counts page views, empty searches and filters used, without cookies or anything that identifies you. [What it counts, in full](docs/privacy.md).
 

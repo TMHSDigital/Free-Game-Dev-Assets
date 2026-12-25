@@ -29,12 +29,12 @@ Community mod-loading framework for Godot. Wiki: [wiki.godotmodding.com](https:/
 - Latest release checked 2026-09-23: v7.0.1 (2025-06-11), with the Godot 4 line developed on the `4.x-dev` branch and Godot 3 on `3.x-dev`
 - CC0 covers the loader code, not third-party mods you load
 - Shipping a mod kit or template that redistributes other people's assets is a different license question
-- A name-alike repository with a real licence file and no code is a provenance trap worth remembering: the licence you verify has to belong to the thing people actually download
+- A name-alike repository with a real license file and no code is a provenance trap worth remembering: the license you verify has to belong to the thing people actually download
 
 ## Evidence
 
 - Live GitHub `GodotModding/godot-mod-loader` LICENSE (2026-09-23): "Creative Commons Legal Code / CC0 1.0 Universal"
-- Live Godot Asset Library listings [1938](https://godotengine.org/asset-library/asset/1938) and [4107](https://godotengine.org/asset-library/asset/4107) (2026-09-23): titled "Godot Mod Loader", linking `github.com/GodotModding/godot-mod-loader`, licence shown CC0
+- Live Godot Asset Library listings [1938](https://godotengine.org/asset-library/asset/1938) and [4107](https://godotengine.org/asset-library/asset/4107) (2026-09-23): titled "Godot Mod Loader", linking `github.com/GodotModding/godot-mod-loader`, license shown CC0
 - Live GitHub `Godot-Modding/loader` (2026-09-23): top level is `.gitignore`, `LICENSE`, `README.md`, `docs` only; no addon code
 
 ## Related

@@ -24,7 +24,7 @@ Markerless motion capture from ordinary webcams: record a performance with one o
 ## Notes
 
 - The AGPL covers the software, including when it is run as a network service. Motion you capture with it is yours.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

@@ -1,6 +1,6 @@
 /**
  * Starter stacks: one markdown file per kind of game, one pick per need.
- * A stack names its picks; every licence fact on its page comes from the
+ * A stack names its picks; every license fact on its page comes from the
  * picked entries at build time, so a stack cannot disagree with an entry.
  */
 import fs from "node:fs";
@@ -16,8 +16,8 @@ const REQUIRED = ["id", "title", "task", "walked"];
 // - **Need:** [Entry name](path/to/entry.md). Why this pick.
 const PICK_RE = /^- \*\*([^*]+?):\*\* \[([^\]]+)\]\(([^)\s]+)\)\.\s+(\S.*)$/;
 // Names and shorthands matched in any case, as whole words. The exact ids
-// from the vocabulary are matched case-sensitively in namedLicence.
-const LICENCE_PHRASES = [
+// from the vocabulary are matched case-sensitively in namedLicense.
+const LICENSE_PHRASES = [
   "Creative Commons",
   "public domain",
   "public-domain",
@@ -28,11 +28,11 @@ const LICENCE_PHRASES = [
   "OFL",
   "GPL",
 ];
-// Vocabulary keys that are ordinary words, not licence names.
+// Vocabulary keys that are ordinary words, not license names.
 const PLAIN_WORD_IDS = new Set(["custom", "unknown", "varies"]);
 
-/** Licence ids and SPDX ids a why sentence must not name. */
-export function licenceTerms(vocab, spdxAllowed) {
+/** License ids and SPDX ids a why sentence must not name. */
+export function licenseTerms(vocab, spdxAllowed) {
   const ids = new Set();
   for (const [key, spec] of Object.entries(vocab.licenses || {})) {
     if (!PLAIN_WORD_IDS.has(key)) ids.add(key);
@@ -44,12 +44,12 @@ export function licenceTerms(vocab, spdxAllowed) {
 
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-/** The first licence term or phrase the text names, or null. Ids match whole words. */
-export function namedLicence(text, terms) {
+/** The first license term or phrase the text names, or null. Ids match whole words. */
+export function namedLicense(text, terms) {
   for (const t of terms) {
     if (new RegExp(`(^|[^\\w-])${escRe(t)}(?!\\w)`).test(text)) return t;
   }
-  for (const p of LICENCE_PHRASES) {
+  for (const p of LICENSE_PHRASES) {
     if (new RegExp(`(^|[^\\w-])${escRe(p)}(?![\\w])`, "i").test(text)) return p;
   }
   return null;
@@ -81,11 +81,11 @@ export function parseStack(text, { file, terms = [] }) {
   if (lines[0] !== "---") fail(0, "a stack starts with frontmatter (---)");
   const end = lines.indexOf("---", 1);
   if (end === -1) fail(0, "frontmatter is not closed with ---");
-  // Licence facts come only from the entries, so no prose in a stack may state one.
+  // License facts come only from the entries, so no prose in a stack may state one.
   // Link targets are paths, not prose: "../catalog/x-cc0.md" states nothing.
-  const noLicence = (i, text, what) => {
-    const named = namedLicence(text.replace(/\]\([^)]*\)/g, "]"), terms);
-    if (named) fail(i, `the ${what} names a licence ("${named}"); licence facts come from the entry`);
+  const noLicense = (i, text, what) => {
+    const named = namedLicense(text.replace(/\]\([^)]*\)/g, "]"), terms);
+    if (named) fail(i, `the ${what} names a license ("${named}"); license facts come from the entry`);
   };
   const meta = {};
   const metaLine = {};
@@ -100,8 +100,8 @@ export function parseStack(text, { file, terms = [] }) {
   }
   for (const key of REQUIRED) if (!meta[key]) fail(0, `frontmatter is missing ${key}`);
   if (!isRealDate(meta.walked)) fail(0, "walked is not YYYY-MM-DD (a real calendar date is required)");
-  noLicence(metaLine.title, meta.title, "title");
-  noLicence(metaLine.task, meta.task, "task");
+  noLicense(metaLine.title, meta.title, "title");
+  noLicense(metaLine.task, meta.task, "task");
 
   const lead = [];
   let leadLine = null;
@@ -128,21 +128,21 @@ export function parseStack(text, { file, terms = [] }) {
       if (/^#\s/.test(line)) continue; // the page shows the title as its h1
       if (line.trim() && leadLine === null) leadLine = i + 1;
       if (leadLine !== null) lead.push(line);
-      noLicence(i, line, "lead");
+      noLicense(i, line, "lead");
       continue;
     }
     if (!line.trim()) continue;
     if (current.name === "Gaps") {
       const g = line.match(/^- (\S.*)$/);
       if (!g) fail(i, "a Gaps line is a bullet (- text)");
-      noLicence(i, g[1], "gap");
+      noLicense(i, g[1], "gap");
       gaps.push({ text: g[1], line: i + 1 });
       continue;
     }
     const m = line.match(PICK_RE);
     if (!m) fail(i, "a pick line is: - **Need:** then a link to the entry, a full stop, and why this pick");
     const [, need, label, href, why] = m;
-    noLicence(i, why, "why sentence");
+    noLicense(i, why, "why sentence");
     current.picks.push({ need: need.trim(), label, href, why, line: i + 1 });
   }
   for (const s of sections) if (!s.picks.length) fail(s.line - 1, `section "${s.name}" has no picks`);

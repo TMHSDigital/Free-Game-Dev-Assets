@@ -25,11 +25,11 @@ Windows (.NET 4.0) freeware by Benjamin Hollis that runs PNGOUT, OptiPNG and Def
 ## Notes
 
 - Maintenance: the official page says PNGGauntlet "isn't being updated anymore" and still works, read on 2026-09-30. There is no public source repository.
-- The licence: on 2026-10-04 the `License.txt` inside the official 3.1.2 installer (`PNGGauntletSetup.msi`) was read. It permits "Redistribution and use in binary forms" with conditions that all concern redistribution: no modified or bundled redistribution without permission, no charging for it, keep the copyright notice and disclaimer, no endorsement use of the name. Use of the program carries no commercial restriction, and the licence claims nothing over the images you compress, so `commercial: true`
-- Credit: the copyright notice must travel with redistributed copies of PNGGauntlet itself. Nothing asks you to credit PNGGauntlet in a game whose PNGs it optimised, so `attribution_required: false`
-- The licence is only published inside the installer, not on a web page. If the download disappears, this entry should be re-checked
+- The license: on 2026-10-04 the `License.txt` inside the official 3.1.2 installer (`PNGGauntletSetup.msi`) was read. It permits "Redistribution and use in binary forms" with conditions that all concern redistribution: no modified or bundled redistribution without permission, no charging for it, keep the copyright notice and disclaimer, no endorsement use of the name. Use of the program carries no commercial restriction, and the license claims nothing over the images you compress, so `commercial: true`
+- Credit: the copyright notice must travel with redistributed copies of PNGGauntlet itself. Nothing asks you to credit PNGGauntlet in a game whose PNGs it optimized, so `attribution_required: false`
+- The license is only published inside the installer, not on a web page. If the download disappears, this entry should be re-checked
 - The bundled PNGOUT and DeflOpt are "used with permission" from their authors; OptiPNG is zlib/libpng. Those terms govern redistributing those binaries, not your images
-- The page itself points to Squoosh as an alternative. Prefer [squoosh](squoosh.md) or [pngyu](pngyu.md) if you need a licence you can link to
+- The page itself points to Squoosh as an alternative. Prefer [squoosh](squoosh.md) or [pngyu](pngyu.md) if you need a license you can link to
 
 ## Evidence
 

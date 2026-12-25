@@ -21,8 +21,8 @@ Volunteer-typeset sheet music of public-domain classical works, with MIDI files:
 
 ## Notes
 
-- Per item: read the licence on each piece's page (public domain, CC BY or CC BY-SA); the licence covers the typeset edition, and share-alike pieces carry their licence to adaptations.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Per item: read the license on each piece's page (public domain, CC BY or CC BY-SA); the license covers the typeset edition, and share-alike pieces carry their license to adaptations.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

@@ -25,7 +25,7 @@ An editor and runtimes for interactive vector animation, UI and small games, wit
 
 - Paid plans remove the splash screen and add team features.
 - Review: read Rive's terms of service for what the free tier allows in a sold game beyond the pricing page's summary.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

@@ -1,7 +1,7 @@
 /**
- * What a pull request changes in the licence facts of catalog entries, as a
+ * What a pull request changes in the license facts of catalog entries, as a
  * Markdown table for the CI step summary (site/pr-diff.mjs). A reviewer sees
- * every changed licence field, old and new, beside the newest Evidence line
+ * every changed license field, old and new, beside the newest Evidence line
  * that should back it, instead of reading raw frontmatter diffs. Pure.
  */
 import { evidenceSection, parseFrontmatter } from "./frontmatter.mjs";
@@ -40,14 +40,14 @@ export function diffRows(changes, { before, after }) {
     return {
       file,
       change: status === "A" ? "added" : status === "D" ? "removed" : "modified",
-      fields: licenceChanges(a.meta, b.meta),
+      fields: licenseChanges(a.meta, b.meta),
       evidence: newestEvidenceLine(b.body || a.body),
     };
   });
 }
 
-/** The frontmatter fields that carry a licence fact, in table order. */
-export const LICENCE_FIELDS = [
+/** The frontmatter fields that carry a license fact, in table order. */
+export const LICENSE_FIELDS = [
   "status",
   "license",
   "license_spdx",
@@ -64,10 +64,10 @@ const DATE_RE = /\b(\d{4}-\d{2}-\d{2})\b/g;
 
 const text = (v) => (v === undefined || v === null || v === "" ? null : Array.isArray(v) ? v.join(", ") : String(v));
 
-/** Changed licence fields between two frontmatter objects (either may be null: added or removed). */
-export function licenceChanges(before, after) {
+/** Changed license fields between two frontmatter objects (either may be null: added or removed). */
+export function licenseChanges(before, after) {
   const out = [];
-  for (const field of LICENCE_FIELDS) {
+  for (const field of LICENSE_FIELDS) {
     const a = before ? text(before[field]) : null;
     const b = after ? text(after[field]) : null;
     if (a !== b) out.push({ field, before: a, after: b });
@@ -102,11 +102,11 @@ function cell(v, max = 160) {
  * The step-summary Markdown for a list of `{ file, change: "added"|"removed"|"modified",
  * fields: [{ field, before, after }], evidence }`.
  */
-export function licenceDiffMarkdown(rows) {
+export function licenseDiffMarkdown(rows) {
   const changed = rows.filter((r) => r.fields.length);
-  const lines = ["## Licence fields changed in this pull request", ""];
+  const lines = ["## License fields changed in this pull request", ""];
   if (!changed.length) {
-    lines.push("No licence field changed in any catalog entry.", "");
+    lines.push("No license field changed in any catalog entry.", "");
     return lines.join("\n");
   }
   lines.push(

@@ -26,7 +26,7 @@ An editor for Doom-engine game data (WAD and PK3 archives): browse and edit grap
 
 - Recorded under the catalog convention (CONTRIBUTING, #95): the repository ships the GPL version 2 text without an "or later" election read for this entry.
 - The GPL covers the editor. Content you make is yours.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

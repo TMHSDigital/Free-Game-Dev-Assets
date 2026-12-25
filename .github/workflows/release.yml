@@ -112,7 +112,7 @@ jobs:
           fi
           {
             echo
-            echo "Attached: \`data.json\` (full catalog), \`data.schema.json\` (its JSON Schema), \`plugin-feed.json\` (slim feed for editor plugins), \`catalog.csv\`, \`feed.xml\` (new sources), \`reverified.xml\` (recent licence re-reads), \`llms.txt\`."
+            echo "Attached: \`data.json\` (full catalog), \`data.schema.json\` (its JSON Schema), \`plugin-feed.json\` (slim feed for editor plugins), \`catalog.csv\`, \`feed.xml\` (new sources), \`reverified.xml\` (recent license re-reads), \`llms.txt\`."
             echo "\`data.json\` carries \`\"version\": \"$CATALOG_VERSION\"\`; CITATION.cff on this tag cites the same version."
             echo "Field reference: https://github.com/${GITHUB_REPOSITORY}/blob/main/site/README.md"
           } >> release-notes.md

@@ -17,18 +17,18 @@ status: needs-review
 
 # Musopen
 
-Classical recordings and scores, most of them marked public domain, some not. Every recording carries its own licence icon, and on the one work page checked, one of six recordings was CC BY-NC-SA 3.0, which rules it out for a commercial game. Stays `needs-review` as a whole: this is an aggregator where the licence is decided per recording.
+Classical recordings and scores, most of them marked public domain, some not. Every recording carries its own license icon, and on the one work page checked, one of six recordings was CC BY-NC-SA 3.0, which rules it out for a commercial game. Stays `needs-review` as a whole: this is an aggregator where the license is decided per recording.
 
 ## Notes
 
-- **Check the licence icon on the exact recording you download.** On Chopin's Nocturnes, Op. 9, five recordings link the Public Domain Mark 1.0 and one (Op. 9 no. 3, Gleb Ivanov) links CC BY-NC-SA 3.0. The same piece can be safe from one performer and non-commercial from another
-- The Public Domain Mark is a label, not a licence: it records Musopen's view that the recording is free of copyright. The Terms of Use say Musopen "does not warrant that all content is in the public domain" and that users "are responsible for determining the copyright status"
+- **Check the license icon on the exact recording you download.** On Chopin's Nocturnes, Op. 9, five recordings link the Public Domain Mark 1.0 and one (Op. 9 no. 3, Gleb Ivanov) links CC BY-NC-SA 3.0. The same piece can be safe from one performer and non-commercial from another
+- The Public Domain Mark is a label, not a license: it records Musopen's view that the recording is free of copyright. The Terms of Use say Musopen "does not warrant that all content is in the public domain" and that users "are responsible for determining the copyright status"
 - The composition being public domain does not settle the recording. Interactive use needs the recording's own status
-- The site Terms of Use also contain a generic "personal, non-commercial transitory viewing" clause for "materials (information or software)" on the website. It sits alongside per-recording licence icons and reads as boilerplate for the site itself, but it is on the page; this catalog does not resolve that conflict for you
+- The site Terms of Use also contain a generic "personal, non-commercial transitory viewing" clause for "materials (information or software)" on the website. It sits alongside per-recording license icons and reads as boilerplate for the site itself, but it is on the page; this catalog does not resolve that conflict for you
 - For music with a single, plain grant, prefer [incompetech](incompetech.md) or [kenney-music-jingles](kenney-music-jingles.md)
-- Musopen's licence URLs (`/license/`, `/about/license/`) return 404; the Terms of Use page (`/tos/`) and the per-recording icons are where the statements live. The site is behind Cloudflare and loads only in a browser
-- Re-checked 2026-10-04 in a browser: `/music/` and `/tos/` unchanged. Still open: licence is per recording (Public Domain Mark or CC, including BY-NC-SA), so credit and commercial use cannot be settled site-wide, and the ToS "non-commercial transitory viewing" clause still sits beside the per-recording icons
-- Review: settle how the ToS non-commercial transitory viewing clause relates to the per-recording licence icons.
+- Musopen's license URLs (`/license/`, `/about/license/`) return 404; the Terms of Use page (`/tos/`) and the per-recording icons are where the statements live. The site is behind Cloudflare and loads only in a browser
+- Re-checked 2026-10-04 in a browser: `/music/` and `/tos/` unchanged. Still open: license is per recording (Public Domain Mark or CC, including BY-NC-SA), so credit and commercial use cannot be settled site-wide, and the ToS "non-commercial transitory viewing" clause still sits beside the per-recording icons
+- Review: settle how the ToS non-commercial transitory viewing clause relates to the per-recording license icons.
 
 ## Evidence
 

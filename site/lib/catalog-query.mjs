@@ -43,7 +43,7 @@ export function assetSummary(e, siteUrl = "") {
 
 /**
  * Listed entries matching the words and filters, best first:
- * { q, category, license (a licence value or family), commercial (true:
+ * { q, category, license (a license value or family), commercial (true:
  * commercial OK or per-file), noAttribution, engine, format, limit }.
  */
 export function searchAssets(data, { q = "", category, license, commercial, noAttribution, engine, format, limit = 20 } = {}) {
@@ -103,11 +103,11 @@ export function checkLicense(data, id, { commercial = true, engine } = {}) {
   if (selectedEngine && !worksInEngine(e, selectedEngine)) problems.push(e.engine_lock ? `licensed for ${e.engine_lock} only` : `made for another engine than ${selectedEngine}`);
   if (e.status === "deprecated") problems.push("deprecated in the catalog");
   if (e.status === "needs-review") problems.push(`needs review${e.review ? `: ${e.review}` : ""}`);
-  if (e.status === "per-item") problems.push(`licence set per item${e.perItem ? `: ${e.perItem}` : ""}`);
+  if (e.status === "per-item") problems.push(`license set per item${e.perItem ? `: ${e.perItem}` : ""}`);
   if (e.attribution_required === "unknown") problems.push("the credit requirement is not established");
   const owes = [];
   if (e.attribution_required === true) owes.push(e.attribution_string ? `credit: ${e.attribution_string}` : "a credit line (see the entry)");
-  if (e.attributionClass === "notice") owes.push("keep the licence and copyright notice with the files");
+  if (e.attributionClass === "notice") owes.push("keep the license and copyright notice with the files");
   return { ok: problems.length === 0, problems, owes, asset: assetWithEvidence(e, data.site?.siteUrl) };
 }
 

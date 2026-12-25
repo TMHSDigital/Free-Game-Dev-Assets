@@ -28,7 +28,7 @@ status: active
 ## Evidence
 
 - Live pack page (2026-08-24): License **Creative Commons CC0**. Files 70×.
-- Live pack page (2026-10-23): licence line reads "Creative Commons CC0"; the download note adds "The game assets you're about to download are available for free"
+- Live pack page (2026-10-23): license line reads "Creative Commons CC0"; the download note adds "The game assets you're about to download are available for free"
 
 ## Related
 

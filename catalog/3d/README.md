@@ -5,7 +5,7 @@
 Seven texture libraries are listed and all seven market themselves as free PBR.
 They are not equally free, and that is the first thing to sort by.
 
-| If you need | Take | Licence |
+| If you need | Take | License |
 | --- | --- | --- |
 | A default first stop | [ambientcg](ambientcg.md): 1500+ seamless materials, no strings | **CC0** |
 | The other safe default | [poly-haven](../environment/poly-haven.md): also HDRIs and models | **CC0** |
@@ -23,7 +23,7 @@ redistribute, stay in the CC0 block.
 
 Two more caveats recorded on the entries themselves: texturecan's site footer still
 says "All rights reserved" while its terms page is the actual grant, and texture-ninja
-keeps its licence string inside a JS bundle rather than in static HTML.
+keeps its license string inside a JS bundle rather than in static HTML.
 
 ## Choosing between Kenney, KayKit and Quaternius
 
@@ -36,8 +36,8 @@ and eight Quaternius models.
 | | Kenney | KayKit | Quaternius |
 | --- | --- | --- | --- |
 | **Triangle budget** | Lowest. Nature trees median 166, rocks 52 | Low. Dungeon pieces median 257 | Highest. Trees around 3,600; the base character 13,700 |
-| **Texturing** | Flat material colours (Nature) or one shared `colormap.png` (Modular Dungeon) | One gradient atlas across all 203 Dungeon models; one texture per character in Adventurers | Mostly one shared texture per model |
-| **Rigged characters** | None among the catalogued 3D kits: they are environments, props and vehicles | Yes. Five adventurers, **76 animations** each, about 6,500 triangles | Yes. Base character with 45 animations |
+| **Texturing** | Flat material colors (Nature) or one shared `colormap.png` (Modular Dungeon) | One gradient atlas across all 203 Dungeon models; one texture per character in Adventurers | Mostly one shared texture per model |
+| **Rigged characters** | None among the cataloged 3D kits: they are environments, props and vehicles | Yes. Five adventurers, **76 animations** each, about 6,500 triangles | Yes. Base character with 45 animations |
 | **Scale** | **Varies by kit.** Nature trees 1.3 m, Dungeon walls 4.2 m | Dungeon walls 4.0 m | Trees 7 to 10 m |
 | **Typical file** | Tiny: 7 KB median (Nature) | Small: 33 KB median (Dungeon) | Large: about 2 MB per model |
 | **Delivery** | Direct zip: GLB, FBX, OBJ, plus DAE and STL in some kits | Official GitHub repos laid out as **Godot addons** | quaternius.com routes to itch; a paid Source tier sits beside the free one |
@@ -45,8 +45,8 @@ and eight Quaternius models.
 **How to choose:**
 
 - **Blockout, prototypes, mobile or web**: Kenney. Nothing here is lighter, and the
-  flat-colour kits recolour with a material edit.
-- **A consistent stylised game with characters that already move**: KayKit. The shared
+  flat-color kits recolor with a material edit.
+- **A consistent stylized game with characters that already move**: KayKit. The shared
   atlas keeps environment draw calls and style coherent, and the adventurers ship with 76
   clips. If you build in Godot, the repos drop straight into `addons/`.
 - **Finished-looking scenes, especially nature**: Quaternius. Roughly twenty times the

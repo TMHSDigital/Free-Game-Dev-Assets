@@ -10,7 +10,7 @@ import { homeJsonLd } from "./exports.mjs";
 /** Sort rank for "license permissiveness": least owed first. */
 export const ATTRIBUTION_RANK = { none: 0, notice: 1, required: 2, any: 3 };
 
-/** The Licence-filter family a license value belongs to (license-vocabulary.json `families`). */
+/** The License-filter family a license value belongs to (license-vocabulary.json `families`). */
 export function licenseFamily(vocab, license) {
   for (const [key, fam] of Object.entries(vocab.families || {})) {
     if (Array.isArray(fam.licenses) && fam.licenses.includes(license)) return key;
@@ -72,7 +72,7 @@ const creditLabel = (v) => (v === false ? "no credit needed" : v === true ? "cre
 
 /**
  * The hero's real example (site/config.json heroExample): one entry's
- * licence, commercial use, credit, and its newest quote with the date it was
+ * license, commercial use, credit, and its newest quote with the date it was
  * read and the page it came from. Shows what every entry records, with real
  * data. Empty when the entry is missing or has no dated quote.
  */
@@ -86,7 +86,7 @@ export function heroExampleHtml(entry, evidence) {
           <p class="hero-example-name"><a href="entry/${esc(entry.id)}/">${esc(entry.name)}</a></p>
           <p class="hero-example-facts">${esc(entry.license)} · ${esc(commercialLabel(entry.commercial))} · ${esc(creditLabel(entry.attribution_required))}</p>
           <blockquote class="hero-example-quote" cite="${esc(source)}">“${esc(q.quote)}”</blockquote>
-          <p class="hero-example-meta">Quoted from <a href="${esc(source)}">${esc(shown)}</a>, read ${esc(q.date)} · <a href="guide/method/">How each licence is read</a></p>
+          <p class="hero-example-meta">Quoted from <a href="${esc(source)}">${esc(shown)}</a>, read ${esc(q.date)} · <a href="guide/method/">How each license is read</a></p>
         </figure>`;
 }
 

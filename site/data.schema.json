@@ -117,7 +117,7 @@
         "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
         "name": { "type": "string" },
         "url": { "type": "string" },
-        "license_url": { "type": "string", "description": "Where the quoted licence text lives; the entry url unless the Evidence quotes another page (#144)" },
+        "license_url": { "type": "string", "description": "Where the quoted license text lives; the entry url unless the Evidence quotes another page (#144)" },
         "category": { "type": "string" },
         "subcategories": { "$ref": "#/$defs/stringList" },
         "license": { "type": "string" },
@@ -130,7 +130,7 @@
         "delivery": { "$ref": "#/$defs/stringList", "description": "How the source reaches you (desktop-app, web-app, godot-addon...), present only when set (#97)" },
         "tags": { "$ref": "#/$defs/stringList" },
         "added": { "type": ["string", "null"], "description": "YYYY-MM-DD the entry joined the catalog" },
-        "verified": { "type": ["string", "null"], "description": "YYYY-MM-DD the licence was last read at the source" },
+        "verified": { "type": ["string", "null"], "description": "YYYY-MM-DD the license was last read at the source" },
         "status": { "enum": ["active", "needs-review", "per-item", "deprecated"] },
         "path": { "type": "string" },
         "page": { "type": "string" },
@@ -141,7 +141,7 @@
           "items": { "$ref": "#/$defs/evidenceItem" }
         },
         "review": { "type": "string", "description": "needs-review entries: the open question (the Notes' - Review: line)" },
-        "perItem": { "type": "string", "description": "per-item entries: how to read each item's licence (the Notes' - Per item: line)" },
+        "perItem": { "type": "string", "description": "per-item entries: how to read each item's license (the Notes' - Per item: line)" },
         "thumb": {
           "type": ["object", "null"],
           "required": ["path", "width", "height"],

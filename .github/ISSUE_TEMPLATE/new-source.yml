@@ -48,10 +48,10 @@ body:
   - type: textarea
     id: evidence
     attributes:
-      label: Licence quote and date
-      description: Copy the sentence from the live licence page that grants the use, and the date you read it. This becomes the entry's Evidence line.
+      label: License quote and date
+      description: Copy the sentence from the live license page that grants the use, and the date you read it. This becomes the entry's Evidence line.
       placeholder: |
-        Live licence page (2026-10-23): "All assets are released under CC0 1.0 and may be used in commercial projects."
+        Live license page (2026-10-23): "All assets are released under CC0 1.0 and may be used in commercial projects."
     validations:
       required: true
   - type: dropdown

@@ -8,19 +8,19 @@ Added from #100: Wikimedia Commons, Openverse, The Met Open Access, Rijksmuseum,
 
 | Source | Decision | Reason |
 | --- | --- | --- |
-| BBC Sound Effects (RemArc) | Rejected | The licensing page offers the effects for "personal/educational projects"; commercial use needs a paid licence, so it is not free for a commercial game. |
-| Book of Shaders | Rejected | A learning text, not an asset; the site states only "Copyright (c) Patricio Gonzalez Vivo", no reuse licence for its content. |
+| BBC Sound Effects (RemArc) | Rejected | The licensing page offers the effects for "personal/educational projects"; commercial use needs a paid license, so it is not free for a commercial game. |
+| Book of Shaders | Rejected | A learning text, not an asset; the site states only "Copyright (c) Patricio Gonzalez Vivo", no reuse license for its content. |
 | Videvo, Mazwai | Rejected | Both now redirect to Freepik's video section (checked 2026-11-18); there is no separate free source left to list. |
 | Crocotile 3D | Rejected | Sold as a paid tool; no free edition found. |
 | Asset Forge | Rejected | Sold as a paid tool; no free edition found. |
 | Spriter | Rejected | The live site (2026-11-18) offers Spriter Pro only with a paid Spriter 2 pre-order; no free edition is stated. |
-| TexturePacker | Rejected | The download page describes paid licences only; no free licence terms were found. Free Texture Packer is already catalogued. |
-| ShoeBox | Rejected | Freeware built on Adobe AIR with no licence text on its page; Free Texture Packer and the catalogued atlas tools cover the same need. |
+| TexturePacker | Rejected | The download page describes paid licenses only; no free license terms were found. Free Texture Packer is already cataloged. |
+| ShoeBox | Rejected | Freeware built on Adobe AIR with no license text on its page; Free Texture Packer and the cataloged atlas tools cover the same need. |
 | Europeana | Deferred | The rights page sits behind a bot-verification check (2026-11-18); read it in a browser by hand. Each item carries its own rights statement, so it would be a `per-item` entry. |
-| MuseScore Studio | Deferred | The licence file was not at the expected path on this pass; the program header says "free software" under the GPL, version not yet recorded. |
+| MuseScore Studio | Deferred | The license file was not at the expected path on this pass; the program header says "free software" under the GPL, version not yet recorded. |
 | Vital | Deferred | The free Basic tier is a proprietary plugin behind an account; its EULA was not read. Surge XT covers the open-source synth need meanwhile. |
-| SpriteStack | Deferred | No licence or terms text found on spritestack.io (2026-11-18). |
-| Adobe Substance 3D free assets | Deferred | The assets sit behind an Adobe account; their licence terms were not read. |
+| SpriteStack | Deferred | No license or terms text found on spritestack.io (2026-11-18). |
+| Adobe Substance 3D free assets | Deferred | The assets sit behind an Adobe account; their license terms were not read. |
 | Open Pixel Project | Deferred | The site did not respond on 2026-11-18. |
-| Synty free packs | Deferred | Synty's One Time Purchase Licence allows commercial games, but a free-pack collection page was not confirmed on this pass. |
+| Synty free packs | Deferred | Synty's One Time Purchase License allows commercial games, but a free-pack collection page was not confirmed on this pass. |
 | Videezy, Pond5 public-domain collection, Life of Vids | Deferred | Bot verification (Videezy, Pond5) or no response (Life of Vids) on 2026-11-18. |

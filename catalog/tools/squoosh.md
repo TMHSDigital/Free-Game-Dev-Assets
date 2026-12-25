@@ -24,7 +24,7 @@ Google Chrome Labs image compression web app. Drop in an image, pick a codec and
 
 - Apache-2.0 covers the web app. Images you compress are your own. The app does not upload them
 - The app uses Google Analytics for visit data and before/after sizes, per its README
-- Individual codecs in `codecs/` carry their own upstream licences, which only matter if you redistribute a self-hosted build
+- Individual codecs in `codecs/` carry their own upstream licenses, which only matter if you redistribute a self-hosted build
 - Last commit to the default `dev` branch was 2024-08-19. Not inactive yet, but development has slowed
 
 ## Evidence

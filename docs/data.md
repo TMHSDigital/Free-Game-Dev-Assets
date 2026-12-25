@@ -1,8 +1,8 @@
 # Use the data
 
-The catalog is published as machine-readable files on every deploy. The metadata is CC0: copy it, bundle it or build on it without asking. The assets it links to keep their own licences.
+The catalog is published as machine-readable files on every deploy. The metadata is CC0: copy it, bundle it or build on it without asking. The assets it links to keep their own licenses.
 
-> The licence facts are the catalog's reading of each source on the entry's `verified` date, not legal advice and not a guarantee that the terms are still the same. Re-check the source before you ship on one.
+> The license facts are the catalog's reading of each source on the entry's `verified` date, not legal advice and not a guarantee that the terms are still the same. Re-check the source before you ship on one.
 
 ## Files
 
@@ -10,14 +10,14 @@ The same data is also on Hugging Face as [TMHS/free-game-dev-assets](https://hug
 
 | File | What it is |
 | --- | --- |
-| [`data.json`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/data.json) | The whole catalog: every entry with its licence fields, plus categories, guides, stacks and counts |
+| [`data.json`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/data.json) | The whole catalog: every entry with its license fields, plus categories, guides, stacks and counts |
 | [`data.schema.json`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/data.schema.json) | JSON Schema (draft 2020-12) for `data.json`. The build fails if `data.json` does not match it |
 | [`plugin-feed.json`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/plugin-feed.json) | A slim catalog for editor plugins, with engine fit already worked out. See [Plugin feed](#plugin-feed) |
 | [`plugin-feed.schema.json`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/plugin-feed.schema.json) | JSON Schema for `plugin-feed.json`. The build fails if the feed does not match it |
 | `entry/<id>/index.json` | One entry's record, the same as its item in `data.json`, beside its page, such as [`entry/kenney/index.json`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/entry/kenney/index.json). Each entry page links its own (`<link rel="alternate" type="application/json">`) |
 | [`catalog.csv`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/catalog.csv) | One row per entry, for spreadsheets. Lists are joined with `; ` |
 | [`feed.xml`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/feed.xml) | Atom feed of newly added sources |
-| [`reverified.xml`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/reverified.xml) | Atom feed of entries whose licence was most recently re-read |
+| [`reverified.xml`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/reverified.xml) | Atom feed of entries whose license was most recently re-read |
 | `category/<id>/feed.xml` | Atom feed of new sources in one category, such as [`category/audio/feed.xml`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/audio/feed.xml); each category page links its own |
 | [`llms.txt`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/llms.txt) | A plain-text summary for language-model tools |
 
@@ -32,10 +32,10 @@ Each entry in `data.json` has these fields. `catalog.csv` has the ones marked CS
 | `id` | yes | Short kebab-case id, unique across the catalog |
 | `name` | yes | Display name |
 | `url` | yes | The source's own page |
-| `license_url` | yes (last column) | Where the quoted licence text lives: a terms page, LICENSE file or FAQ, or `url` when the licence is on the source's own page (#144) |
+| `license_url` | yes (last column) | Where the quoted license text lives: a terms page, LICENSE file or FAQ, or `url` when the license is on the source's own page (#144) |
 | `category` | yes | One of the ten category folders, such as `3d`, `audio` or `tools` |
 | `subcategories` | yes | Finer grouping within the category |
-| `license` | yes | The licence as the catalog reads it. A value from [the vocabulary](../site/license-vocabulary.json), explained in [licenses.md](licenses.md) |
+| `license` | yes | The license as the catalog reads it. A value from [the vocabulary](../site/license-vocabulary.json), explained in [licenses.md](licenses.md) |
 | `license_spdx` | yes | SPDX identifier, where one fits |
 | `commercial` | yes | `true`, `false`, `varies` (per file) or `unknown` |
 | `attribution_required` | yes | `true`, `false` or `unknown` |
@@ -44,12 +44,12 @@ Each entry in `data.json` has these fields. `catalog.csv` has the ones marked CS
 | `formats`, `tags` | yes | File formats (possibly empty) and search tags |
 | `delivery` | | How the source reaches you: `desktop-app`, `web-app`, `godot-addon`, `unreal-plugin` and the rest of the closed list in `site/format-vocabulary.json` |
 | `added` | yes | Date the entry joined the catalog |
-| `verified` | yes | Date the licence was last read at the source. A read date, not a validity date |
-| `status` | yes | `active`, `needs-review` (an open question, read the Notes), `per-item` (an aggregator whose licence is set per file; `perItem` says how to read it) or `deprecated` |
+| `verified` | yes | Date the license was last read at the source. A read date, not a validity date |
+| `status` | yes | `active`, `needs-review` (an open question, read the Notes), `per-item` (an aggregator whose license is set per file; `perItem` says how to read it) or `deprecated` |
 | `page` | yes | The entry's page on the site |
 | `evidence` | | The dated quotes behind the license reading, in the order the entry lists them: `{ date, source, quote, url? }`, where `date` is the day the source was read, the source's own words are in quotation marks inside `quote`, and `url` is there when `source` links a page. A line not written that way is `{ text }`. Left out of `plugin-feed.json` |
 | `review` | | On a needs-review entry, the open question its Review line names |
-| `perItem` | | On a per-item entry, how to read each item's licence (its Per item Notes line) |
+| `perItem` | | On a per-item entry, how to read each item's license (its Per item Notes line) |
 | `summary` | | The first paragraph of the entry |
 | `path` | | The entry's file in this repository |
 | `thumb` | | `{ path, width, height, credit? }` of the preview image, or `null` |
@@ -68,8 +68,8 @@ Field names are stable, and [`data.schema.json`](https://tmhsdigital.github.io/F
 - **`format`** is a whole number that goes up only on a breaking change: a field removed, renamed or retyped. New fields can appear in any build, so ignore keys you do not know. A plugin that sees a higher `format` than it supports should keep its cached copy and ask the user to update.
 - **`version`** is the same `vYYYY.MM.DD` string as `data.json`.
 - **Optional fields** (`license_spdx`, `publisher`, `credit_line`, `verified`) are always present, as `null` when unset.
-- **`works_in`** lists the engines (`godot`, `unity`, `unreal`) an entry can be used in, based on its licence (`engine_lock`) and formats. **`made_for`** lists the engines it is built for (tagged, native format or locked to it); the site sorts these first when you pick an engine.
-- **`credit_line`** is the recorded credit line, with `{…}` fields the user fills in. With `attribution_required` and `attributionClass` (where `notice` means carry the licence text with the files), it is enough to write the same CREDITS file the site's shortlist exports.
+- **`works_in`** lists the engines (`godot`, `unity`, `unreal`) an entry can be used in, based on its license (`engine_lock`) and formats. **`made_for`** lists the engines it is built for (tagged, native format or locked to it); the site sorts these first when you pick an engine.
+- **`credit_line`** is the recorded credit line, with `{…}` fields the user fills in. With `attribution_required` and `attributionClass` (where `notice` means carry the license text with the files), it is enough to write the same CREDITS file the site's shortlist exports.
 
 ## Examples
 
@@ -127,12 +127,12 @@ For an engine filter, use `godot`, `unity` or `unreal`. The CLI and server also 
 
 The repository has a [`CITATION.cff`](../CITATION.cff), and GitHub's "Cite this repository" button renders it. In text:
 
-> TMHSDigital. *Free Game Dev Assets: a dated, sourced catalog of free game assets and tools with licence metadata* (version vYYYY.MM.DD) [Data set]. https://github.com/TMHSDigital/Free-Game-Dev-Assets
+> TMHSDigital. *Free Game Dev Assets: a dated, sourced catalog of free game assets and tools with license metadata* (version vYYYY.MM.DD) [Data set]. https://github.com/TMHSDigital/Free-Game-Dev-Assets
 
 ```bibtex
 @misc{free_game_dev_assets,
   author       = {TMHSDigital},
-  title        = {Free Game Dev Assets: a dated, sourced catalog of free game assets and tools with licence metadata},
+  title        = {Free Game Dev Assets: a dated, sourced catalog of free game assets and tools with license metadata},
   howpublished = {\url{https://github.com/TMHSDigital/Free-Game-Dev-Assets}},
   note         = {Dataset, version vYYYY.MM.DD},
   license      = {CC0-1.0}

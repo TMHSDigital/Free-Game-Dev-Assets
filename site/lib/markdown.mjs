@@ -21,7 +21,7 @@ export const LINK_RE = /\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g;
 
 /**
  * A bare URL as the renderer reads it. It stops at `*` (bold around it), a
- * slot (a code span right after it) and curly quotes (quoted licence text
+ * slot (a code span right after it) and curly quotes (quoted license text
  * wraps a URL in them, #274, #285). The link check reads Evidence with the
  * same rule (#340).
  */
@@ -271,7 +271,7 @@ export function reviewQuestion(body) {
   return q.charAt(0).toUpperCase() + q.slice(1);
 }
 
-/** How to read each item's licence on a per-item aggregator: its `- Per item: ...` Notes line (#99, V40). */
+/** How to read each item's license on a per-item aggregator: its `- Per item: ...` Notes line (#99, V40). */
 export function perItemNote(body) {
   const m = String(body).match(/^- Per item:\s*(.+)$/m);
   if (!m) return null;

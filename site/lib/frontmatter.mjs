@@ -63,7 +63,7 @@ function stripComment(raw) {
 
 /**
  * True when an unquoted bare scalar lost a ` #word` to the comment rule. A
- * hash with no space after it is a hashtag or a colour, not a comment
+ * hash with no space after it is a hashtag or a color, not a comment
  * (`# text`); say so, since the silent truncation is what hurts.
  */
 function cutAtHash(raw, value) {

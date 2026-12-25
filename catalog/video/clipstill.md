@@ -19,7 +19,7 @@ status: needs-review
 
 # Clipstill
 
-Free looping cinemagraphs, made by Clipstill as derivative works of CC0 source video, which suit menu and title-screen backgrounds. Free downloads come under Clipstill's Standard License with a required credit. Games appear on the licence page only as "incidental use", so a game where the cinemagraph is a main feature is not clearly covered.
+Free looping cinemagraphs, made by Clipstill as derivative works of CC0 source video, which suit menu and title-screen backgrounds. Free downloads come under Clipstill's Standard License with a required credit. Games appear on the license page only as "incidental use", so a game where the cinemagraph is a main feature is not clearly covered.
 
 ## Notes
 

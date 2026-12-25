@@ -19,11 +19,11 @@ status: active
 
 # Beachfront B-Roll
 
-A long-running site of free HD stock video clips, nature, cities, weather, animals and abstract motion, under a Creative Commons Attribution licence.
+A long-running site of free HD stock video clips, nature, cities, weather, animals and abstract motion, under a Creative Commons Attribution license.
 
 ## Notes
 
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

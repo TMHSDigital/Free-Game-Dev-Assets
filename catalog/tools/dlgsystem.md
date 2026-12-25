@@ -28,7 +28,7 @@ Dialogue plugin for Unreal Engine with its own graph editor: each dialogue is an
 - Older engine versions live on their own branches, which the README says "are kept but not updated anymore"
 - Free install is a git clone (or ZIP) of the repository into `YourProject/Plugins/DlgSystem`, which needs a C++ project to compile the plugin; the Marketplace/Fab listing is paid and exists to supply prebuilt binaries, and the README says it moved from free to "a small fee" because of the cost of maintaining binaries per engine target
 - Graph-based, unlike SUDS which is script-based; closer in shape to Mountea Dialogue System, but MIT rather than MPL-2.0
-- MIT is compatible with the Unreal Engine EULA, which forbids combining engine code with copyleft licences such as GPL, LGPL and CC-BY-SA; keep the copyright notice in your third-party credits
+- MIT is compatible with the Unreal Engine EULA, which forbids combining engine code with copyleft licenses such as GPL, LGPL and CC-BY-SA; keep the copyright notice in your third-party credits
 - Maintenance: GitHub API (2026-10-13) reports the repository not archived, last push 2026-06-22
 
 ## Evidence

@@ -22,7 +22,7 @@ import { guidePageHtml } from "./lib/guide-page.mjs";
 import { renderGuide } from "./lib/guide-render.mjs";
 import { categoryPageHtml } from "./lib/category-page.mjs";
 import { alternativesFor, alternativesForCategory, alternativesPageHtml, checkAlternatives } from "./lib/alternatives-page.mjs";
-import { isAttributionLicence, previewCredit, thumbRelPath } from "./lib/thumbs.mjs";
+import { isAttributionLicense, previewCredit, thumbRelPath } from "./lib/thumbs.mjs";
 import { evidenceItems, summaryFromBody } from "./lib/frontmatter.mjs";
 import { readCatalog, idMatchesFile } from "./lib/entry-files.mjs";
 import { normalizeEntry, RENDER_REQUIRED } from "./lib/entry-fields.mjs";
@@ -38,7 +38,7 @@ import { checkPage, pageIds } from "./lib/page-checks.mjs";
 import { checkStacks } from "./checks.mjs";
 import { stackPageHtml } from "./lib/stack-page.mjs";
 import { freshnessLineHtml, freshnessPageHtml, freshnessStats, newEntriesLineHtml } from "./lib/freshness.mjs";
-import { licenceTerms, listStackFiles, owes, parseStack, pickPath } from "./lib/stacks.mjs";
+import { licenseTerms, listStackFiles, owes, parseStack, pickPath } from "./lib/stacks.mjs";
 import { createDistWriter } from "./lib/dist-writer.mjs";
 import { serviceWorkerJs, webManifest } from "./lib/offline.mjs";
 import { auditPageHtml } from "./lib/audit-page.mjs";
@@ -119,16 +119,16 @@ function loadEntries(vocab) {
       ...(evidenceItems(body).length ? { evidence: evidenceItems(body) } : {}),
       // What a needs-review entry still has to settle (#211).
       ...(reviewQuestion(body) ? { review: reviewQuestion(body) } : {}),
-      // How to read each item's licence on a per-item aggregator (#99).
+      // How to read each item's license on a per-item aggregator (#99).
       ...(perItemNote(body) ? { perItem: perItemNote(body) } : {}),
-      // The publisher's preview, when the licence gate let the script keep one.
+      // The publisher's preview, when the license gate let the script keep one.
       thumb: thumbs[String(meta.id)]
         ? {
             path: thumbRelPath(String(meta.id)),
             width: thumbs[String(meta.id)].width,
             height: thumbs[String(meta.id)].height,
             // CC-BY: the creator is named on the card too, not only on the entry page.
-            ...(isAttributionLicence(meta.license) ? { credit: previewCredit(meta) } : {}),
+            ...(isAttributionLicense(meta.license) ? { credit: previewCredit(meta) } : {}),
           }
         : null,
       licenseFamily: licenseFamily(vocab, String(meta.license)),
@@ -158,9 +158,9 @@ function lastCommitDates() {
   return new Map(Object.entries(dates || {}));
 }
 
-/** Entry id => its recorded licence changes (lib/changes.mjs, #186); empty without git. */
-function licenceChanges() {
-  const events = gitCached("fgda-licence-changes.json", "catalog", (git) =>
+/** Entry id => its recorded license changes (lib/changes.mjs, #186); empty without git. */
+function licenseChanges() {
+  const events = gitCached("fgda-license-changes.json", "catalog", (git) =>
     Object.fromEntries(changeEventsFromLog(git(["log", "--reverse", "-p", "-M", "--unified=0", "--format=%x00%H %cs", "--", "catalog"])))
   );
   return new Map(Object.entries(events || {}));
@@ -238,7 +238,7 @@ function linkResolvers(entries, config, entryBase = "../") {
 /** Reads stacks/*.md, checks them (V15) and resolves each pick to its entry. */
 function loadStacks(entries, vocab, spdxAllowed) {
   const { files, stray } = listStackFiles(ROOT);
-  const terms = licenceTerms(vocab, spdxAllowed);
+  const terms = licenseTerms(vocab, spdxAllowed);
   const byPath = new Map(entries.map((e) => [e.path, e]));
   const errors = [
     ...stray.map((rel) => `${rel}: stacks live directly in stacks/; the build does not read subfolders`),
@@ -515,7 +515,7 @@ function main() {
     stacks: stacks.map((s) => ({ id: s.meta.id, title: s.meta.title })),
     featured,
     stats,
-    // Choices for the Licence and Format filters (app.js).
+    // Choices for the License and Format filters (app.js).
     filters: {
       licenseFamilies: Object.fromEntries(
         Object.entries(vocab.families || {})
@@ -646,8 +646,8 @@ function main() {
   writeOut(path.join("audit", "index.html"), auditPageHtml({ site: config.site, stamp, total: stats.listed, hasCard }));
 
   const pages = writeEntryPages({ entries, bodies, config, stats, stamp, hasCard, now, usedIn });
-  // One licence-change feed per entry, beside its page (#186).
-  const changes = licenceChanges();
+  // One license-change feed per entry, beside its page (#186).
+  const changes = licenseChanges();
   for (const entry of entries) {
     // A badge publishers can link back with (#117).
     writeOut(path.join("badge", `${entry.id}.svg`), badgeSvg(entry));

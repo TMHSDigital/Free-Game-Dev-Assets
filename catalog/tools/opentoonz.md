@@ -25,7 +25,7 @@ Full production 2D animation suite, open-sourced by DWANGO from the Toonz softwa
 
 - The site says OpenToonz can be used free of charge for both commercial and non-commercial projects, and the source is New BSD
 - The site points to separate "rules of use" for the installer build, but the page links no such document; it was not read for this entry. The commercial statement above is on the project's own homepage
-- Third-party code in `thirdparty/` and the bundled MyPaint brushes carry their own licences, per the `LICENSE.txt` header
+- Third-party code in `thirdparty/` and the bundled MyPaint brushes carry their own licenses, per the `LICENSE.txt` header
 - Filed in `tools/` with the other general 2D art and animation editors
 
 ## Evidence

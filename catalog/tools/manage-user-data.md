@@ -25,7 +25,7 @@ Godot 4.3+ editor plugin for browsing and deleting a project's `user://` folder 
 ## Notes
 
 - Self-submission: listed by the publisher, Lost Rabbit Digital
-- Review: a maintainer re-read of the licence, as required for a self-submission
+- Review: a maintainer re-read of the license, as required for a self-submission
 - Editor-only: it acts on the `user://` folder of the project open in the editor and adds nothing to an exported game
 - Deletion is permanent; the README says it "cannot be undone"
 - Clean on Play is off by default

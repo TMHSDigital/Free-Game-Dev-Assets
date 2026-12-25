@@ -13,7 +13,7 @@ import { caseMismatch } from "./lib/links.mjs";
 import { markdownLinks } from "./lib/markdown.mjs";
 import { ENGINE_LOCK_NOTES, isRealDate, MAINTENANCE_NOTES, PERSPECTIVES, STATUS_NOTES } from "./lib/shared.mjs";
 import { headingSlug } from "./lib/guide-render.mjs";
-import { isAttributionLicence, isPrivateHost, PREVIEW_LICENSES, previewEligibility, recordMismatch, safeImageUrl } from "./lib/thumbs.mjs";
+import { isAttributionLicense, isPrivateHost, PREVIEW_LICENSES, previewEligibility, recordMismatch, safeImageUrl } from "./lib/thumbs.mjs";
 import { parseStack, pickPath, StackError } from "./lib/stacks.mjs";
 import { slugOf } from "./lib/search.mjs";
 
@@ -221,16 +221,16 @@ export function checkReviewQuestion(rel, meta, body) {
 
 /* ----------------------------------------------------------------- V40 */
 /**
- * A per-item entry is an aggregator whose licence is settled as "set per
+ * A per-item entry is an aggregator whose license is settled as "set per
  * file or listing" (#99): its `license` is `varies`, and one `- Per item:`
- * line in Notes says how to read each item's licence on that site. The line
+ * line in Notes says how to read each item's license on that site. The line
  * belongs to per-item entries only.
  */
 export function checkPerItem(rel, meta, body) {
   const has = /^- Per item:\s*\S/m.test(String(body));
   const perItem = String(meta.status) === "per-item";
   const errors = [];
-  if (perItem && !has) errors.push(`${rel} status per-item needs a "- Per item: <how to read each item's licence>" line in Notes (V40)`);
+  if (perItem && !has) errors.push(`${rel} status per-item needs a "- Per item: <how to read each item's license>" line in Notes (V40)`);
   if (perItem && String(meta.license) !== "varies") errors.push(`${rel} status per-item needs license: varies, got ${meta.license} (V40)`);
   if (!perItem && has) errors.push(`${rel} has a "- Per item:" line but status is ${meta.status}; it belongs to per-item entries (V40)`);
   return errors;
@@ -252,7 +252,7 @@ export function singletonTagReport(metas, limit = 0.2) {
 
 /* ----------------------------------------------------------------- V42 */
 /**
- * `license_url` (#144) is where the quoted licence text lives when that is
+ * `license_url` (#144) is where the quoted license text lives when that is
  * not the entry's own `url`: a terms page, a LICENSE file, a FAQ. It must be
  * a URL the Evidence actually quotes, so "where it says it" always points at
  * the page a dated quote came from.
@@ -262,7 +262,7 @@ export function checkLicenseUrl(rel, meta, body) {
   const u = String(meta.license_url);
   if (!/^https?:\/\/\S+$/.test(u)) return [`${rel} license_url "${u}" must be an http(s) URL (V42)`];
   if (u === String(meta.url)) return [`${rel} license_url repeats url; leave it out, it defaults to url (V42)`];
-  if (!String(evidenceSection(body) || "").includes(u)) return [`${rel} license_url "${u}" is not quoted in Evidence; link it on the Evidence line that quotes the licence (V42)`];
+  if (!String(evidenceSection(body) || "").includes(u)) return [`${rel} license_url "${u}" is not quoted in Evidence; link it on the Evidence line that quotes the license (V42)`];
   return [];
 }
 
@@ -287,7 +287,7 @@ export function checkSubcategoryList(rel, meta, categoryConfig = {}) {
 /**
  * `publisher` names a rights holder, never a host, and entries sharing a root
  * domain must not disagree about who that is. An entry that leaves `publisher`
- * unset is fine: sibling organisations on one domain are real (the Blender
+ * unset is fine: sibling organizations on one domain are real (the Blender
  * application and Blender Studio's asset bundles both live on blender.org).
  */
 export function checkPublisherConsistency(entries) {
@@ -423,12 +423,12 @@ export function checkFeatured(featured, ids) {
 /* ----------------------------------------------------------------- V34 */
 /**
  * The preview allowlist and the credit rule in lib/thumbs.mjs must agree
- * with the licence vocabulary: every allowlisted licence exists there, and a
- * licence whose vocabulary class is `required` is one the preview caption
- * credits. Otherwise a new attribution licence could ship thumbnails with no
+ * with the license vocabulary: every allowlisted license exists there, and a
+ * license whose vocabulary class is `required` is one the preview caption
+ * credits. Otherwise a new attribution license could ship thumbnails with no
  * creator credit.
  */
-export function checkPreviewVocabulary(vocab, allow = PREVIEW_LICENSES, credits = isAttributionLicence) {
+export function checkPreviewVocabulary(vocab, allow = PREVIEW_LICENSES, credits = isAttributionLicense) {
   const errors = [];
   for (const license of allow) {
     const term = vocab.licenses?.[license];
@@ -439,7 +439,7 @@ export function checkPreviewVocabulary(vocab, allow = PREVIEW_LICENSES, credits 
     const required = term.attribution === "required";
     if (required !== Boolean(credits(license))) {
       errors.push(
-        `site/lib/thumbs.mjs: "${license}" has attribution "${term.attribution}" in the vocabulary but isAttributionLicence says ${credits(license)}; previews under it would ${required ? "lack the creator credit" : "carry a credit the licence does not ask for"}`
+        `site/lib/thumbs.mjs: "${license}" has attribution "${term.attribution}" in the vocabulary but isAttributionLicense says ${credits(license)}; previews under it would ${required ? "lack the creator credit" : "carry a credit the license does not ask for"}`
       );
     }
   }
@@ -448,7 +448,7 @@ export function checkPreviewVocabulary(vocab, allow = PREVIEW_LICENSES, credits 
 
 /* ----------------------------------------------------------------- V38 */
 /**
- * `attribution_required: false` on a licence that requires credit (CC-BY,
+ * `attribution_required: false` on a license that requires credit (CC-BY,
  * ODbL: `attribution: "required"` in the vocabulary) is only true when the
  * rights holder waived it, so Evidence must quote that waiver on a dated
  * line: one that talks about credit or attribution and says it is optional,
@@ -471,7 +471,7 @@ export function checkAttributionWaiver(rel, meta, body, vocab) {
 
 /* ----------------------------------------------------------------- V37 */
 /**
- * AI-generated content stays labelled. An entry whose body says some of its
+ * AI-generated content stays labeled. An entry whose body says some of its
  * content "is" or "are" AI-generated carries the `ai-generated` tag, and
  * docs/ai-assets.md links every tagged entry, since Steam's Content Survey
  * asks a developer to disclose AI content they ship. "No generative AI" and
@@ -502,8 +502,8 @@ export function checkAiGuide(guideText, taggedRels) {
 
 /* ----------------------------------------------------------------- V36 */
 /**
- * `limits`: a short line for a restriction the licence fields cannot carry,
- * such as content that only works in one engine without a licence lock, or a
+ * `limits`: a short line for a restriction the license fields cannot carry,
+ * such as content that only works in one engine without a license lock, or a
  * ban on redistributing source files. It is shown on the card, in the
  * entry's "At a glance" and in its search description, so it must be one
  * plain sentence that fits there. The Notes and Evidence carry the detail.
@@ -554,7 +554,7 @@ export function checkCreditPlaceholders(rel, meta) {
 /* ----------------------------------------------------------------- V33 */
 /**
  * Every frontmatter key an entry may use. An unknown key was ignored without
- * a word, so a typo in an optional field that carries a licence fact
+ * a word, so a typo in an optional field that carries a license fact
  * (`engine-lock: unreal`, `attribution_strng:`) dropped that fact and still
  * passed. A new field is added here in the same change that documents it.
  */
@@ -579,7 +579,7 @@ function editDistance(a, b) {
   return row[b.length];
 }
 
-/** The known key a misspelt one most likely meant, or null. */
+/** The known key a misspelled one most likely meant, or null. */
 export function closestKnownKey(key, known = KNOWN_KEYS) {
   const norm = String(key).toLowerCase().replace(/[\s-]+/g, "_");
   if (known.includes(norm)) return norm;
@@ -670,7 +670,7 @@ export function checkTaxonomyValues(rel, meta) {
  * `formats`, `subcategories` and `tags` are free-form, so the same value drifts into
  * several spellings (`png` beside `PNG`, `field-recording` beside
  * `field-recordings`) and search and grouping split on them. Two values that
- * differ only by case, punctuation or a trailing "s" are one value spelt
+ * differ only by case, punctuation or a trailing "s" are one value spelled
  * twice. Plural folding was checked against the whole catalog before it was
  * switched on: its only hits were five real singular/plural pairs.
  */
@@ -737,10 +737,10 @@ export function checkValueAliases(rel, meta, aliases) {
 
 /* ----------------------------------------------------------------- V21 */
 /**
- * A tag that repeats the entry's own `publisher` drifted like the licence
+ * A tag that repeats the entry's own `publisher` drifted like the license
  * tags did (`kenney` was missing on 14 Kenney entries), and search already
  * matches the publisher field, so the tag adds nothing but a way to be wrong.
- * The licence-restating tags are retired in site/value-aliases.json (V19).
+ * The license-restating tags are retired in site/value-aliases.json (V19).
  */
 
 export function checkTagsRestatePublisher(rel, meta) {
@@ -787,7 +787,7 @@ export function checkMaintenance(rel, meta) {
 
 /* ----------------------------------------------------------------- V23 */
 /**
- * Optional engine fields. `engine_lock: unreal` records a licence that only
+ * Optional engine fields. `engine_lock: unreal` records a license that only
  * permits use in products built with that engine (Epic's "UE-Only Content").
  * `ue_versions` is the Unreal Engine range the source itself states:
  * `5.4`, `5.4-5.8` or `5.4+`.
@@ -854,7 +854,7 @@ export function checkFormatVocabulary(rel, meta, formatVocab) {
 
 /* ----------------------------------------------------------------- V14 */
 /**
- * `active` tells a reader the licence, the commercial stance and the credit
+ * `active` tells a reader the license, the commercial stance and the credit
  * requirement are all settled. An `unknown` in any of them means an open
  * question, which is what `needs-review` is for. Evidence presence for active
  * entries is checked in validate.mjs.
@@ -925,14 +925,14 @@ export function checkCategoryReadmeRows(categoryName, readmeText, entries) {
   const lines = readmeText.split(/\r?\n/);
 
   // This function checks the catalog listing table. Comparison tables that
-  // link entries are checked by checkComparisonLicences below when they have
-  // a Licence column. The listing is found by its header rather than by row shape,
+  // link entries are checked by checkComparisonLicenses below when they have
+  // a License column. The listing is found by its header rather than by row shape,
   // because a comparison table can legitimately lead with the entry link too.
   //
   // A README can hold several listing tables (tools has one per section), so
   // collect the rows of every table that starts with an "| ID |" header. Reading
   // only the first one silently skipped every later section, which is how a
-  // licence change in the Godot table went unnoticed.
+  // license change in the Godot table went unnoticed.
   // Each row keeps its table's header, so the Commercial and Status cells are
   // found by column name: tools has no Commercial column (#342).
   const table = [];
@@ -1000,15 +1000,15 @@ export function checkCategoryReadmeRows(categoryName, readmeText, entries) {
 }
 
 /**
- * V11, comparison tables: a non-listing table with a "Licence" (or
- * "License") column states a licence for the entries linked to its left,
+ * V11, comparison tables: a non-listing table with a "License" (or
+ * "License") column states a license for the entries linked to its left,
  * such as "Choosing a PBR texture source" in 3d. The cell, bold removed, must
  * start with each linked entry's `license`, followed by its end, a space,
  * comma, "(" or "*". Notes after it ("MIT, keep the notice", "CC0 exports")
  * are fine. `entriesByRel` maps "catalog/<cat>/<id>.md" to frontmatter, so a
  * link into another category resolves too.
  */
-export function checkComparisonLicences(categoryName, readmeText, entriesByRel) {
+export function checkComparisonLicenses(categoryName, readmeText, entriesByRel) {
   const errors = [];
   const lines = readmeText.split(/\r?\n/);
   const rowCells = (line) => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
@@ -1190,9 +1190,9 @@ export function checkPreviewField(rel, meta) {
 }
 
 /**
- * The committed thumbnails, their manifest and the licence gate must agree:
+ * The committed thumbnails, their manifest and the license gate must agree:
  * a file needs a record, a record needs a file and a catalog entry, and the
- * entry must still be allowed to show a preview. A licence that changed to
+ * entry must still be allowed to show a preview. A license that changed to
  * custom after the image was fetched fails here until the script removes it;
  * `rec` is otherwise not compared with the entry.
  */
@@ -1216,9 +1216,9 @@ export function checkThumbManifest(manifest, entriesById, files) {
       errors.push(`site/thumbs.json has "${id}" but no catalog entry has that id`);
       continue;
     }
-    // The gate is what matters. A licence that moved between two allowed
+    // The gate is what matters. A license that moved between two allowed
     // values (CC-BY to CC-BY-4.0) is not an error: the credit line reads the
-    // entry's live licence, and the next script run refreshes the record.
+    // entry's live license, and the next script run refreshes the record.
     const gate = previewEligibility(entry);
     if (!gate.ok) errors.push(`thumbnail for "${id}" must be removed: ${gate.reason} (run node site/thumbs.mjs)`);
     else {
@@ -1233,7 +1233,7 @@ export function checkThumbManifest(manifest, entriesById, files) {
 }
 
 /**
- * V30: text files are LF-only. `.gitattributes` normalises what git stores,
+ * V30: text files are LF-only. `.gitattributes` normalizes what git stores,
  * but a file saved with CRLF on a machine without the attribute would reach
  * CI through a fork, so the policy is checked rather than assumed.
  */
@@ -1408,18 +1408,18 @@ export function checkNonCommercialEvidence(rel, meta, body) {
 }
 
 /**
- * V32: docs/licenses.md explains every licence value the vocabulary allows,
+ * V32: docs/licenses.md explains every license value the vocabulary allows,
  * so a value added to site/license-vocabulary.json cannot ship without a
  * row or paragraph telling readers what it means.
  */
-export function checkLicenceGuide(vocab, guideText) {
+export function checkLicenseGuide(vocab, guideText) {
   const text = String(guideText);
   const keys = Object.keys((vocab && vocab.licenses) || {});
   const missing = keys.filter((k) => {
     const esc = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     return !new RegExp(`(?<![\\w-])${esc}(?![\\w-])`).test(text);
   });
-  return missing.map((k) => `docs/licenses.md does not mention the licence value "${k}" (add a row or a sentence for it)`);
+  return missing.map((k) => `docs/licenses.md does not mention the license value "${k}" (add a row or a sentence for it)`);
 }
 
 /* ------------------------------------------------------- entry registry */

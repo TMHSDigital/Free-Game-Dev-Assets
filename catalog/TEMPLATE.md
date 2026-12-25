@@ -11,18 +11,18 @@ commercial: true
 attribution_required: false
 formats: [glTF, FBX, PNG]
 # subcategories come from the category's list in site/config.json (V41); formats from site/format-vocabulary.json (V20)
-# tags describe the content; never the licence or the publisher (V19, V21)
+# tags describe the content; never the license or the publisher (V19, V21)
 tags: [low-poly, modular]
 # added: the day the entry joined the catalog (npm run new-entry fills it in; never changes)
 added: 2026-07-19
-# verified: the day you read the licence at the source
+# verified: the day you read the license at the source
 verified: 2026-07-19
-# status: set active once the licence is read and quoted in ## Evidence;
-#   per-item for an aggregator whose licence is set per file (needs license: varies and a "- Per item:" Notes line, V40)
+# status: set active once the license is read and quoted in ## Evidence;
+#   per-item for an aggregator whose license is set per file (needs license: varies and a "- Per item:" Notes line, V40)
 status: needs-review
 # Optional (omit if N/A):
 # publisher: Kenney   # rights holder when that publisher has more than one entry; not a generic host
-# license_url: https://example.com/license   # the page Evidence quotes the licence from, when it is not url (V42)
+# license_url: https://example.com/license   # the page Evidence quotes the license from, when it is not url (V42)
 # delivery: [desktop-app]   # how it reaches you: the closed list in site/format-vocabulary.json "delivery"
 # preview: none   # or an https:// image URL a maintainer has checked; see CONTRIBUTING.md "Preview images"
 # attribution_string: "Credit line"   # required when attribution_required is true
@@ -31,7 +31,7 @@ status: needs-review
 # camera_perspective: top_down   # isometric_3_4 | side_scroller | 2d_flat. 2D and UI entries only; 3D and characters leave it out
 # hardware_tags: [steam_deck, switch_2]
 # maintenance: archived   # or inactive (no push in 3 years); from the source repository, with a dated Notes line
-# engine_lock: unreal   # only when the licence restricts use to Unreal Engine products (Epic's "UE-Only Content")
+# engine_lock: unreal   # only when the license restricts use to Unreal Engine products (Epic's "UE-Only Content")
 # ue_versions: "5.4-5.8"   # Unreal versions as the source states them: "5.4", "5.4-5.8" or "5.4+"
 # limits: "Source files may not be redistributed"   # one plain line, at most 120 characters, no closing full stop (V36)
 ---

@@ -24,8 +24,8 @@ The flat emoji set Twitter released in 2014, now maintained by its original desi
 ## Notes
 
 - The graphics are CC BY 4.0 (LICENSE-GRAPHICS); the code is MIT (LICENSE).
-- Review: confirm the credit wording the project asks for, since the credit line here follows the copyright holders named in the code licence.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Review: confirm the credit wording the project asks for, since the credit line here follows the copyright holders named in the code license.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

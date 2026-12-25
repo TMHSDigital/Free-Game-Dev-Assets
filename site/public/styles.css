@@ -40,8 +40,8 @@
 
 /* Dark is the default; light is the reader's choice (theme.js sets
    data-theme="light" on <html> and remembers it). The chrome is neutral
-   grey. Colour is kept for meaning: --ok (no strings), --warn (a condition
-   to meet) and --danger (restricted) mark licence status and nothing else. */
+   gray. Color is kept for meaning: --ok (no strings), --warn (a condition
+   to meet) and --danger (restricted) mark license status and nothing else. */
 :root {
   --bg: #151619;
   --ink: #e8e6e1;
@@ -441,7 +441,7 @@ code {
   color: var(--muted);
 }
 
-/* Centred to close the page the way the hero opens it. The rule is inset
+/* Centered to close the page the way the hero opens it. The rule is inset
    by the padding so it ends at the content edge. */
 .footer {
   --pad-x: clamp(1rem, 3vw, 1.5rem);
@@ -575,7 +575,7 @@ input:focus-visible,
   }
 
   /* "Open source" and "Entry and evidence" sit inside the card-wide title
-     link, so a near miss opened the entry page. Padding cancelled by an
+     link, so a near miss opened the entry page. Padding canceled by an
      equal negative margin grows each to about 44px without moving a thing. */
   .entry-links a,
   .entry-links button {
@@ -987,9 +987,9 @@ input:focus-visible,
   font-weight: 600;
 }
 
-/* Live count on each filter chip. Solid colours only: fading the text with
+/* Live count on each filter chip. Solid colors only: fading the text with
    opacity took it below 4.5:1 in both themes. The count is set in the mono
-   face at the chip's own colour (muted: 5.3:1 light, 7.5:1 dark). */
+   face at the chip's own color (muted: 5.3:1 light, 7.5:1 dark). */
 .chip-count {
   margin-left: 0.15rem;
   font-family: var(--font);
@@ -1366,7 +1366,7 @@ input:focus-visible,
   color: var(--ink);
 }
 
-.pick .pick-licence {
+.pick .pick-license {
   margin-top: 0.15rem;
   font-family: var(--font);
   font-size: 0.78rem;
@@ -1400,7 +1400,7 @@ input:focus-visible,
 }
 
 /* ------------------------------------------------------------------ *
- * Licence freshness: the homepage line and /freshness/.
+ * License freshness: the homepage line and /freshness/.
  * ------------------------------------------------------------------ */
 .freshness-line {
   max-width: 42rem;
@@ -1534,7 +1534,7 @@ input:focus-visible,
   overflow-wrap: anywhere;
 }
 
-.shortlist-licence {
+.shortlist-license {
   font-family: var(--font);
   font-size: 0.72rem;
   color: var(--muted);
@@ -1565,7 +1565,7 @@ input:focus-visible,
 }
 
 /* Archived or long-inactive source (the `maintenance` field), and an
-   engine-locked licence (the `engine_lock` field). */
+   engine-locked license (the `engine_lock` field). */
 .maintenance-flag,
 .engine-flag {
   margin-left: 0.4rem;
@@ -1588,7 +1588,7 @@ input:focus-visible,
   cursor: pointer;
 }
 
-/* Print: an entry page is a licence record (licence, stance, credit line,
+/* Print: an entry page is a license record (license, stance, credit line,
    dated evidence). Black on white, source URLs spelled out, chrome gone. */
 @media print {
   :root {
@@ -1707,8 +1707,8 @@ input:focus-visible,
   box-shadow: inset 0 0 0 2px var(--accent);
 }
 
-/* The commercial-use colour used to be a 4px bar down the card's edge. It is
-   a dot before the status flags now: the same signal, no coloured border. */
+/* The commercial-use color used to be a 4px bar down the card's edge. It is
+   a dot before the status flags now: the same signal, no colored border. */
 .entry-edge {
   display: none;
 }
@@ -1940,7 +1940,7 @@ input:focus-visible,
   }
 }
 
-/* A note is a note: no coloured side tab. */
+/* A note is a note: no colored side tab. */
 .filter-note {
   border: 1px solid var(--line);
   border-left: 1px solid var(--line);
@@ -1981,7 +1981,7 @@ body.card-focus .to-top {
   object-fit: contain;
 }
 
-/* The licence verdict and the source link, repeated under the title on a
+/* The license verdict and the source link, repeated under the title on a
    phone, where the facts panel starts below the fold. */
 .entry-verdict {
   display: none;
@@ -2932,7 +2932,7 @@ body.card-focus .to-top {
 
 /* Entry pages: on wide screens the facts and the actions sit in a column
    beside the description and the evidence, so "Go to source" and the
-   licence stay in view while reading. Narrower, they follow the lead. */
+   license stay in view while reading. Narrower, they follow the lead. */
 .entry-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

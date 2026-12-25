@@ -25,7 +25,7 @@ Runtimes for DragonBones 2D skeletal animation, for playing DragonBones exports 
 
 - This entry covers the runtimes in the DragonBonesJS repository. The DragonBones Pro editor is a separate download with its own terms.
 - Review: read the DragonBones Pro editor's terms, which this entry does not cover yet.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

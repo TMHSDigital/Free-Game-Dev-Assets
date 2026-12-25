@@ -18,7 +18,7 @@ status: active
 
 # Kenney Board Game Pack
 
-CC0 board-game kit: playing cards and backs, poker chips, dice, and pieces in seven colours, with a dozen matching sounds. From 2014, and not pixel art: it ships SVG sources alongside the PNGs.
+CC0 board-game kit: playing cards and backs, poker chips, dice, and pieces in seven colors, with a dozen matching sounds. From 2014, and not pixel art: it ships SVG sources alongside the PNGs.
 
 ## Notes
 

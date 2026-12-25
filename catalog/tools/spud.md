@@ -29,7 +29,7 @@ Save game and level persistence plugin for Unreal Engine 5. Actors opt in throug
 - A separate SPUD Examples repository shows usage; the main repository carries the documentation
 - Engine support: the README says "Unreal Engine 5" without naming minor versions, and the `.uplugin` has no `EngineVersion` key, so no `ue_versions` is recorded
 - Companion to SUDS and SUQS by the same author, both of which can store their state through SPUD
-- MIT is compatible with the Unreal Engine EULA, which forbids combining engine code with copyleft licences such as GPL, LGPL and CC-BY-SA; keep the copyright notice in your third-party credits
+- MIT is compatible with the Unreal Engine EULA, which forbids combining engine code with copyleft licenses such as GPL, LGPL and CC-BY-SA; keep the copyright notice in your third-party credits
 - Maintenance: GitHub API (2026-10-13) reports the repository not archived, last push 2026-08-24
 
 ## Evidence

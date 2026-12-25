@@ -19,13 +19,13 @@ owes from the picked entries. Each stack has a page at `stack/<id>/` on the site
 
 - Frontmatter: `id` (the filename without `.md`), `title`, `task` (one sentence), and
   `walked`, the date you assembled the stack against the catalog. Walking a stack
-  re-verifies no licence and changes no entry.
+  re-verifies no license and changes no entry.
 - A lead paragraph, then `##` sections in this order, each optional: Art, Audio, Fonts,
   Tools, Gaps.
 - In Art, Audio, Fonts and Tools, every bullet is one pick: the need in bold with a
   colon, a link to the entry's file, a full stop, then why this pick. Copy the shape
   from any stack above.
-- The why sentence states facts the entry records. It must not name a licence: licence
+- The why sentence states facts the entry records. It must not name a license: license
   facts come from the entry, so a re-verified entry updates every stack that uses it.
 - A pick must be a listed entry. A deprecated pick fails `node site/validate.mjs`;
   repick or move the need to Gaps.

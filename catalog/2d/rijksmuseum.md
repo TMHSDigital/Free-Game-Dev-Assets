@@ -23,7 +23,7 @@ High-resolution images of the Rijksmuseum's collection, Dutch Golden Age paintin
 ## Notes
 
 - Per item: read the copyright notice on each object; Public Domain and CC0 objects are free to use, while some photographs of objects still in copyright are not.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

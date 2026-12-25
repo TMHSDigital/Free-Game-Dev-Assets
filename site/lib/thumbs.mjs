@@ -8,11 +8,11 @@
  */
 
 /**
- * Licences that allow a resized copy of the publisher's preview to be
+ * Licenses that allow a resized copy of the publisher's preview to be
  * redistributed. An explicit allowlist, not a prefix match. Every value must
  * be in site/license-vocabulary.json, and the validator (V34) checks that
- * isAttributionLicence agrees with the vocabulary's `attribution` class for
- * each, so a new licence cannot ship previews without the creator credit.
+ * isAttributionLicense agrees with the vocabulary's `attribution` class for
+ * each, so a new license cannot ship previews without the creator credit.
  */
 export const PREVIEW_LICENSES = new Set([
   "CC0",
@@ -43,14 +43,14 @@ export const SKIP_HOSTS = new Set(["github.com", "www.github.com", "fonts.google
 
 /**
  * Categories where the page's og:image is the project's logo, splash screen
- * or social card rather than the asset. The program's or font's licence does
+ * or social card rather than the asset. The program's or font's license does
  * not cover that artwork, so these entries only get a thumbnail from a
  * maintainer-checked `preview:` URL.
  */
 export const LOGO_CATEGORIES = new Set(["tools", "fonts"]);
 
-/** Licences whose terms require naming the creator wherever the work is shown. */
-export function isAttributionLicence(license) {
+/** Licenses whose terms require naming the creator wherever the work is shown. */
+export function isAttributionLicense(license) {
   return /^CC-BY/.test(String(license));
 }
 
@@ -98,24 +98,24 @@ function hostOf(url) {
 
 /**
  * Whether an entry may carry a thumbnail. `preview: none` opts out; a
- * `preview:` URL overrides only the host rule, never status or licence.
+ * `preview:` URL overrides only the host rule, never status or license.
  */
 export function previewEligibility(entry) {
   const preview = entry.preview === undefined || entry.preview === null ? "" : String(entry.preview);
   if (preview === "none") return { ok: false, reason: "preview: none" };
   if (entry.status !== "active") return { ok: false, reason: `status is ${entry.status}` };
   if (!PREVIEW_LICENSES.has(String(entry.license))) {
-    return { ok: false, reason: `licence ${entry.license} is not in the preview allowlist` };
+    return { ok: false, reason: `license ${entry.license} is not in the preview allowlist` };
   }
   const pinned = /^https:\/\//.test(preview);
   if (LOGO_CATEGORIES.has(String(entry.category)) && !pinned) {
     return {
       ok: false,
-      reason: `category ${entry.category}: the page image is a logo, splash or social card that the ${entry.license} licence does not cover; pin a checked image with preview:`,
+      reason: `category ${entry.category}: the page image is a logo, splash or social card that the ${entry.license} license does not cover; pin a checked image with preview:`,
     };
   }
-  if (isAttributionLicence(entry.license) && !entry.attribution_string && !entry.publisher) {
-    return { ok: false, reason: `licence ${entry.license} needs a creator to credit; set attribution_string or publisher` };
+  if (isAttributionLicense(entry.license) && !entry.attribution_string && !entry.publisher) {
+    return { ok: false, reason: `license ${entry.license} needs a creator to credit; set attribution_string or publisher` };
   }
   const host = hostOf(entry.url);
   if (SKIP_HOSTS.has(host) && !pinned) return { ok: false, reason: `host ${host} is skipped` };
@@ -208,7 +208,7 @@ export function recordMismatch(record, { url, preview }) {
 }
 
 /**
- * Whether a stored record is missing, forced, under a different licence,
+ * Whether a stored record is missing, forced, under a different license,
  * older than maxAgeDays, or no longer describes the entry: its `url` moved,
  * a `preview:` pin was added, removed or changed. Pass `url` and
  * `preview` to get the last three checks.
@@ -279,13 +279,13 @@ export function publisherKey(entry) {
 }
 
 /**
- * The credit line shown under a preview image. For attribution licences the
+ * The credit line shown under a preview image. For attribution licenses the
  * recorded credit line comes first, then the publisher: CC-BY requires the
  * creator to be named wherever the work is shown.
  */
 export function previewCredit(entry) {
   const licence = String(entry.license);
-  if (isAttributionLicence(licence)) {
+  if (isAttributionLicense(licence)) {
     const creator = entry.attribution_string ? String(entry.attribution_string) : entry.publisher ? String(entry.publisher) : "";
     if (creator) return `${creator.replace(/[.\s]+$/, "")}. Preview image shown under ${licence}`;
   }

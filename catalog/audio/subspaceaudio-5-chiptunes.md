@@ -26,7 +26,7 @@ Five looping chiptune tracks by Juhani Junkala (SubspaceAudio), CC0: Title Scree
 - **Measured from the download, 2026-09-23:** five WAV files, 47 MB zipped, plus an `INFO.txt` restating CC0 in the author's words
 - The tracks are sampled from a larger paid pack (400 Indie Game Music Loops on itch.io). Only these five are CC0; the paid pack has its own terms
 - Widely reused: the page's comments list many jam, itch and store games that use it. That is a mark of quality and also a Content ID consideration; see the note in [the audio README](README.md)
-- OpenGameArt is the host; the CC0 statement is both the submission's licence field and the author's own `INFO.txt`, which is stronger than most OGA provenance (see [`docs/provenance.md`](../../docs/provenance.md))
+- OpenGameArt is the host; the CC0 statement is both the submission's license field and the author's own `INFO.txt`, which is stronger than most OGA provenance (see [`docs/provenance.md`](../../docs/provenance.md))
 
 ## Evidence
 

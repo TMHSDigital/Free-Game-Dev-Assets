@@ -19,7 +19,7 @@ status: active
 
 # LPC Revised Character Basics
 
-Modernised LPC character bases on OpenGameArt: bodies, heads, hair and clothing with idle, walk, run and jump cycles, plus palette guides for recolouring. Offered under a choice of **CC-BY-SA 3.0, GPL 3.0 or OGA-BY 3.0**, and every item in the bundled credits is OGA-BY, so the non-share-alike option is available for all of it. Commercial use is allowed; credit is required.
+Modernized LPC character bases on OpenGameArt: bodies, heads, hair and clothing with idle, walk, run and jump cycles, plus palette guides for recoloring. Offered under a choice of **CC-BY-SA 3.0, GPL 3.0 or OGA-BY 3.0**, and every item in the bundled credits is OGA-BY, so the non-share-alike option is available for all of it. Commercial use is allowed; credit is required.
 
 ## Notes
 
@@ -27,7 +27,7 @@ Modernised LPC character bases on OpenGameArt: bodies, heads, hair and clothing 
 - **Credit per item.** The page names seven authors; the `Credits.txt` files say which author made each head, garment and hairstyle. Credit the ones you ship
 - View: the author's [LPC repository](https://github.com/ElizaWy/LPC), which the submission names as the home of the whole LPC Revised collection, describes it (read 2026-09-26) as "a 32-pixel style, with a three-quarters (top-down) perspective"
 - The download is large: about 80 MB and 14,700 files, most of them palette and layer variants
-- `license: varies` because the page offers three licences and the catalog vocabulary has no OGA-BY value. `commercial: true` because all three permit commercial use
+- `license: varies` because the page offers three licenses and the catalog vocabulary has no OGA-BY value. `commercial: true` because all three permit commercial use
 - Pair with [universal-lpc-generator](universal-lpc-generator.md); see [`docs/high-risk.md`](../../docs/high-risk.md) for the share-alike trap on other LPC material
 
 ## Evidence

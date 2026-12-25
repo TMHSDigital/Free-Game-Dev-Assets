@@ -18,13 +18,13 @@ status: per-item
 
 # Openverse
 
-A search engine for openly licensed images and audio, run by WordPress, that indexes CC-licensed and public-domain works hosted on other sites. It finds candidates quickly; the licence that counts is the one on the hosting site.
+A search engine for openly licensed images and audio, run by WordPress, that indexes CC-licensed and public-domain works hosted on other sites. It finds candidates quickly; the license that counts is the one on the hosting site.
 
 ## Notes
 
-- Openverse does not host the files or check their licences; every result links to the site that does.
-- Per item: open each result's source page and confirm the licence there before use, then credit as that licence asks.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Openverse does not host the files or check their licenses; every result links to the site that does.
+- Per item: open each result's source page and confirm the license there before use, then credit as that license asks.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

@@ -5,7 +5,7 @@
  *
  *   GITHUB_TOKEN=... node site/outreach-prs.mjs [--dry-run]
  *
- * The tracked pull requests are the open issues labelled `outreach` whose
+ * The tracked pull requests are the open issues labeled `outreach` whose
  * title ends with the reference, e.g. "Outreach: magictools
  * (ellisonleao/magictools#538)". Run daily by .github/workflows/outreach-prs.yml.
  * It never writes to the other repositories.

@@ -28,7 +28,7 @@ Paid / escrow resources stay under the seller's terms. Free forum posts are per-
 
 GPL on Blender or Sollumz covers the program. It does not copyleft a mesh you modeled, and it does not relicense GTA V files you import. Importing a Rockstar drawable into Blender does not make it CC0.
 
-CodeWalker is not catalogued here: the GitHub repo has no LICENSE file, and it reads GTA V archives. Sollumz mentions it as a companion; that is not a rights grant.
+CodeWalker is not cataloged here: the GitHub repo has no LICENSE file, and it reads GTA V archives. Sollumz mentions it as a companion; that is not a rights grant.
 
 ## Related
 

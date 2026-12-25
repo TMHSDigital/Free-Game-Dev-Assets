@@ -30,7 +30,7 @@ Atom feeds:
 [`feed.xml`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/feed.xml), the 40 newest
 entries by `added` (the day each joined the catalog), and
 [`reverified.xml`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/reverified.xml), the
-40 most recently verified entries by `verified` (the day the licence was last read at the
+40 most recently verified entries by `verified` (the day the license was last read at the
 source). Two feeds, so a re-verification sweep of old entries cannot bury the new ones.
 
 ## Public JSON
@@ -43,7 +43,7 @@ and tools that want the metadata without scraping the page. The page itself load
 - Top-level keys: `generatedAt`, `version` (the calendar tag of the day, `vYYYY.MM.DD`),
   `site`, `categories`, `guides`, `stacks` (id and title), `featured`, `stats` (counts: `total`, `active`,
   `needsReview`, `deprecated`, `listed` (total less deprecated: the "N sources" figure), `commercialOk`, `commercialVaries`, `perItem`, `categories`), `filters`
-  (`licenseFamilies`, the labels for the Licence filter, and `formatGroups`, the groups behind
+  (`licenseFamilies`, the labels for the License filter, and `formatGroups`, the groups behind
   the Format filter) and `entries`.
   The reader-facing guide to the exports is [`docs/data.md`](../docs/data.md).
 - Each entry carries its frontmatter fields (`id`, `name`, `url`, `category`,
@@ -55,12 +55,12 @@ and tools that want the metadata without scraping the page. The page itself load
   and `hardware_tags`), plus `review` (the open question on a needs-review entry, where set), `perItem` (on a per-item entry, its note on what to check per item), `path` (the entry's
   file in this repo), `page` (the entry's page, relative to the site root), `summary` (the first paragraph of its body), `thumb`
   (`{ path, width, height, credit? }` of the entry's preview image relative to the site root, with `credit` on CC-BY images, or `null`), `licenseFamily` (the
-  coarse licence group the site filters on), and two derived sort fields, `attributionClass`
+  coarse license group the site filters on), and two derived sort fields, `attributionClass`
   and `licenseRank`.
 - Its shape is [`site/data.schema.json`](data.schema.json) (JSON Schema, published as `data.schema.json`); the build checks the payload against it with `lib/schema-check.mjs` and fails on any mismatch, so a renamed or retyped field must change the schema in the same commit.
 - `plugin-feed.json` is a slim copy for editor plugins (`lib/plugin-feed.mjs`, #277), held to `site/plugin-feed.schema.json` the same way; its `format` number goes up only on a breaking change (see `docs/data.md`).
 - It is regenerated from `catalog/` on every push to `main`. Field names are stable;
-  new optional fields may appear. The licence facts are only as current as each entry's
+  new optional fields may appear. The license facts are only as current as each entry's
   `verified` date: re-check the source before you ship on one.
 
 ## Entry pages
@@ -100,23 +100,23 @@ each entry page's breadcrumb links to its category page.
 `npm run thumbs` (`site/thumbs.mjs`) fetches each eligible entry's `og:image` from its
 `url`, resizes it to 640 px WebP with ffmpeg (or ImageMagick) and writes
 `site/public/thumbs/<id>.webp` plus a record in `site/thumbs.json` (source, image URL,
-fetch date, content hash, size, licence at fetch). Eligible means `status: active` and a
-licence in the allowlist in `site/lib/thumbs.mjs`; `custom`, `varies`, `unknown`,
+fetch date, content hash, size, license at fetch). Eligible means `status: active` and a
+license in the allowlist in `site/lib/thumbs.mjs`; `custom`, `varies`, `unknown`,
 GitHub and Google Fonts pages never qualify; `tools` and `fonts` entries qualify only with
-a pinned `preview:` (their page image is a logo or social card the program licence does not
+a pinned `preview:` (their page image is a logo or social card the program license does not
 cover); a CC-BY entry needs `attribution_string` or `publisher` so the caption can name the
 creator; and an image whose bytes three or more entries share is treated as a logo and dropped
 (the ids are kept under `shared` in `site/thumbs.json` so they are not fetched again until
 the record would be refreshed anyway). `preview: none` opts an entry out;
 `preview: <https url>` pins an image a maintainer has checked. The run is incremental
-(a record under 180 days old with the same licence is kept), removes records the gate no
+(a record under 180 days old with the same license is kept), removes records the gate no
 longer allows, and lists failures without failing. `validate.mjs` fails when the files,
 the manifest and the gate disagree (`checkThumbManifest`). `build.mjs` attaches `thumb`
 to each entry; entries without one get a typographic tile.
 
 `.github/workflows/thumbs.yml` runs the script on the first of each month (and on
 demand), pushes changes to a `thumbs/<month>` branch and opens or updates one issue
-labelled `enhancement` with the compare link and the report; the maintainer opens the pull
+labeled `enhancement` with the compare link and the report; the maintainer opens the pull
 request from the link so CI runs on it.
 
 ## Fonts
@@ -130,13 +130,15 @@ still references Google Fonts.
 
 `build.mjs` writes `stack/<id>/index.html` for each file in `stacks/` (the format is in
 `stacks/README.md`). The page's "What this stack owes" panel is computed from the picked
-entries: credit lines to ship, licence notices to keep with the files, picks that need no
+entries: credit lines to ship, license notices to keep with the files, picks that need no
 credit, aggregators to check file by
-file, and open questions. A stack never states a licence itself. V15 in `checks.mjs`
+file, and open questions. A stack never states a license itself. V15 in `checks.mjs`
 fails a stack whose pick is missing, deprecated or malformed, or whose why sentence
-names a licence; `validate.mjs` and `build.mjs` both run it.
+names a license; `validate.mjs` and `build.mjs` both run it.
 
-## Licence freshness
+<a id="licence-freshness"></a>
+
+## License freshness
 
 `build.mjs` writes a one-line summary under the homepage hero and `freshness/index.html`
 from each entry's `verified` date, using `site/lib/freshness.mjs`. The buckets are the
@@ -162,11 +164,11 @@ a search opens the homepage with `?q={searchTerms}`.
 
 `.github/workflows/links.yml` runs `site/check-links.mjs` every Monday at 07:41 UTC (and
 on demand from the Actions tab). It fetches each non-deprecated entry's `url` and opens,
-or updates, one issue labelled `correction` titled "Link check: N sources need a look",
+or updates, one issue labeled `correction` titled "Link check: N sources need a look",
 listing dead links, sources that moved to another domain or GitHub repository, and
 entries verified more than a year ago. Sites that refuse the checker (401, 403, 429) are
 listed for a manual look but never open the issue on their own. It edits nothing: a
-moved source needs its licence re-read before its entry changes. Run it locally with
+moved source needs its license re-read before its entry changes. Run it locally with
 `npm run links`.
 
 ## Releases
@@ -184,12 +186,12 @@ on `main` before cutting the release, so the tagged commit cites itself.
 ## Re-verify batch
 
 `.github/workflows/reverify.yml` runs `site/reverify-batch.mjs` on the first of each month
-(and on demand). It picks the live entries whose licence was read longest ago, as many as it takes that no
+(and on demand). It picks the live entries whose license was read longest ago, as many as it takes that no
 live entry passes 180 days before the next batch (about a fifth of the catalog a month;
 `batchSizeNeeded` in `site/lib/reverify.mjs`); with `--size <n>` it takes up to n of those
-read more than 150 days ago instead, and opens or updates one issue labelled `help wanted` and `good first issue`
-titled "Re-verify batch YYYY-MM: N entries due a licence re-read", with a checklist that
-names each entry's file, source URL and recorded licence. The selection rule is in
+read more than 150 days ago instead, and opens or updates one issue labeled `help wanted` and `good first issue`
+titled "Re-verify batch YYYY-MM: N entries due a license re-read", with a checklist that
+names each entry's file, source URL and recorded license. The selection rule is in
 `site/lib/reverify.mjs` and tested. A month is skipped only when the catalog has no live
 entry to pick, which in practice does not happen. Preview it
 with `node site/reverify-batch.mjs` (`npm run reverify`).
@@ -237,7 +239,7 @@ Script options:
 | Command | Options |
 | --- | --- |
 | `node site/build.mjs` | `--clean` empties `site/dist` first (otherwise only changed files are written) |
-| `node site/check-links.mjs` | `--report <file.md>` writes the report to a file; `--stale-days <n>` (365) flags entries verified longer ago. Set `GITHUB_TOKEN`: without it the archived-repository checks hit GitHub's anonymous API limit and report "Could not check". It also fetches the licence pages quoted in each entry's Evidence and reports one that no longer loads. Entries on hosts in `site/config.json` → `linkCheck.manualHosts` (hosts that refuse scripts every week) are listed as checked by hand with their verified date, not as refused. |
+| `node site/check-links.mjs` | `--report <file.md>` writes the report to a file; `--stale-days <n>` (365) flags entries verified longer ago. Set `GITHUB_TOKEN`: without it the archived-repository checks hit GitHub's anonymous API limit and report "Could not check". It also fetches the license pages quoted in each entry's Evidence and reports one that no longer loads. Entries on hosts in `site/config.json` → `linkCheck.manualHosts` (hosts that refuse scripts every week) are listed as checked by hand with their verified date, not as refused. |
 | `node site/reverify-batch.mjs` | `--report <file.md>`; `--size <n>` overrides the computed batch size |
 | `node site/thumbs.mjs` | `--only <id,id>` limits the run to those entries; `--force` refetches records that are not due; `--limit <n>` caps fetches per run; `--dry-run` writes nothing; `--report <file.md>` |
 | `node site/serve.mjs` | `--port <n>`, or the `PORT` environment variable (3000) |

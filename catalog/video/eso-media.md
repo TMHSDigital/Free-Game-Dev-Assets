@@ -25,7 +25,7 @@ The European Southern Observatory's astronomy videos and images: telescope foota
 ## Notes
 
 - Each item's page gives the exact credit to show; some name a photographer beside ESO.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

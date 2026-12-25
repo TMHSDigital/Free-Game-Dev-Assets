@@ -24,7 +24,7 @@ A 3D character animation tool built around physics assistance: auto-posing, ball
 ## Notes
 
 - Review: read the Free plan's limits on commercial use and export, which the plans page summary does not state plainly.
-- Source: added for #100 (catalog coverage gaps); the licence was read at the source on 2026-11-18.
+- Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 
 ## Evidence
 

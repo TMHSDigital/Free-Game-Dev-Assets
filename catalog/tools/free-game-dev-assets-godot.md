@@ -19,11 +19,11 @@ status: active
 
 # Free Game Dev Assets for Godot
 
-Editor plugin that puts this catalog in a Godot 4 dock: search and filter the entries by category, licence family, commercial use, credit and whether they work in Godot, with the licence written on every row. Selecting an entry shows its licence, credit and the date it was read, opens its source or its catalog page, and copies the recorded credit line. A project keeps a list of the entries it uses and exports a `CREDITS.md` with the same sections and lines as this site's shortlist export. GDScript only, Godot 4.3 or later.
+Editor plugin that puts this catalog in a Godot 4 dock: search and filter the entries by category, license family, commercial use, credit and whether they work in Godot, with the license written on every row. Selecting an entry shows its license, credit and the date it was read, opens its source or its catalog page, and copies the recorded credit line. A project keeps a list of the entries it uses and exports a `CREDITS.md` with the same sections and lines as this site's shortlist export. GDScript only, Godot 4.3 or later.
 
 ## Notes
 
-- Made by this catalog's maintainers, so read this entry with that in mind; the licence below is quoted from the plugin's own repository like any other entry
+- Made by this catalog's maintainers, so read this entry with that in mind; the license below is quoted from the plugin's own repository like any other entry
 - Reads the catalog's [`plugin-feed.json`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/plugin-feed.json), at most once a day or on Refresh, and works offline from a saved copy; it never downloads or imports assets
 - The only files it writes into a project are `free_game_dev_assets.json` (the asset list, meant to be committed) and `CREDITS.md`, and only when you add an entry or export; it replaces only the block between its own markers, so hand-written credits in the file are kept
 - An entry the catalog stops listing stays in the exported `CREDITS.md` under "No longer listed" with the details the plugin last saw, rather than being dropped

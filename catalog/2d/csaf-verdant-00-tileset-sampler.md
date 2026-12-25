@@ -19,7 +19,7 @@ limits: "The art may not be resold or redistributed as an asset pack"
 
 # CSAF Verdant 00 Tileset Sampler
 
-A free sampler of the Verdant pixel art tileset series from the studio Core Systems Asset Factory (CSAF): 878 tiles at 16x16, one complete 47 mask autotile set and its ground tiles from each of 16 paid packs, from flagstone dungeons and castle walls to deep ocean coral, desert oases and an orbital station. The page lists 752 autotile tiles and 126 fill tiles across 31 materials, a 64x40 catalogue map as PNG, JSON and a Tiled .tmx, 126 4x4 proof renders, and a tiles.json giving each tile's role, material, passability and the paid pack it comes from. Importers for RPG Maker MZ, Tiled and Godot ship in the download. The page says every tile is drawn by a procedural generator whose code was written with AI assistance, with no diffusion model in the tile pipeline.
+A free sampler of the Verdant pixel art tileset series from the studio Core Systems Asset Factory (CSAF): 878 tiles at 16x16, one complete 47 mask autotile set and its ground tiles from each of 16 paid packs, from flagstone dungeons and castle walls to deep ocean coral, desert oases and an orbital station. The page lists 752 autotile tiles and 126 fill tiles across 31 materials, a 64x40 catalog map as PNG, JSON and a Tiled .tmx, 126 4x4 proof renders, and a tiles.json giving each tile's role, material, passability and the paid pack it comes from. Importers for RPG Maker MZ, Tiled and Godot ship in the download. The page says every tile is drawn by a procedural generator whose code was written with AI assistance, with no diffusion model in the tile pipeline.
 
 ## Notes
 

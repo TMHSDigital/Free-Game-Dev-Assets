@@ -21,7 +21,7 @@ Converting visitors into contributors is not a goal of this project.
 ## What success looks like
 
 - Someone arriving from a search engine or an AI assistant lands on the entry they
-  asked about and sees its licence, commercial stance and credit requirement at once.
+  asked about and sees its license, commercial stance and credit requirement at once.
 - Every entry has a stable, indexable, shareable URL carrying the full entry.
 - The site shows everything the markdown file does, so GitHub is no longer the only
   place to read an entry's catches and evidence.
@@ -49,7 +49,7 @@ Top to bottom:
    with `?cat=<category>`), then the entry name.
 2. `h1` with the entry name; the summary paragraph.
 3. "At a glance" facts:
-   - Licence, with `license_spdx` when set
+   - License, with `license_spdx` when set
    - Commercial use, using the site's existing labels (commercial OK, non-commercial,
      per-file review, commercial ?)
    - Credit required; when `attribution_string` is set, the string with a Copy button
@@ -144,9 +144,9 @@ Site-wide:
 
 - `sitemap.xml` lists the homepage and every non-deprecated entry page, with `lastmod`
   from `verified`. The `#entry-` URLs are removed.
-- `llms.txt`: what the catalog is, its rules (links and metadata only, licences
+- `llms.txt`: what the catalog is, its rules (links and metadata only, licenses
   checked at source, what `needs-review` means), then one line per non-deprecated
-  entry: name, licence, commercial, credit required, page URL.
+  entry: name, license, commercial, credit required, page URL.
 - `llms-full.txt`: the same header, then each entry's summary and Notes as plain text.
 - Both are generated from the same data as the pages, on every build.
 

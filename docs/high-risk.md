@@ -1,6 +1,6 @@
 # Free sources that aren't safe to ship
 
-These sources are free to download, or look free, but their terms make them unsafe in a commercial game: non-commercial or research-only licences, copyleft that can reach your own code or meshes, engine locks, or no readable licence at all. Some rows are a trap inside a source the catalog does list (GPL posts on Godot Shaders, share-alike LPC sheets); read the row before you take from it. Where a safer alternative exists, the row names it.
+These sources are free to download, or look free, but their terms make them unsafe in a commercial game: non-commercial or research-only licenses, copyleft that can reach your own code or meshes, engine locks, or no readable license at all. Some rows are a trap inside a source the catalog does list (GPL posts on Godot Shaders, share-alike LPC sheets); read the row before you take from it. Where a safer alternative exists, the row names it.
 
 | Source | Why |
 | --- | --- |

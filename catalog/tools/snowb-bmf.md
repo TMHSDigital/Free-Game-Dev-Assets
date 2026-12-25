@@ -22,7 +22,7 @@ Browser-based bitmap font generator (SnowBamboo BMF). Load a TTF/OTF/WOFF, style
 
 ## Notes
 
-- MIT covers the web app's code. The glyph atlas you export is a rendering of the font you loaded, so the font's own licence decides whether you may ship it (OFL is fine, many commercial desktop fonts are not). The tool grants nothing on the font
+- MIT covers the web app's code. The glyph atlas you export is a rendering of the font you loaded, so the font's own license decides whether you may ship it (OFL is fine, many commercial desktop fonts are not). The tool grants nothing on the font
 - Output works with engines that read BMFont (Godot, Unity TextMesh Pro, Phaser, PixiJS, Cocos)
 - Third-party components are listed in `THIRD_PARTY_LICENSES.md` in the repo
 - Repository last pushed 2026-06-30

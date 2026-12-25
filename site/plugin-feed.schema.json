@@ -11,7 +11,7 @@
     "generatedAt": { "type": "string" },
     "siteUrl": { "type": "string", "pattern": "^https://" },
     "categories": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Category id to label" },
-    "licenseFamilies": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Licence family id to label" },
+    "licenseFamilies": { "type": "object", "additionalProperties": { "type": "string" }, "description": "License family id to label" },
     "engines": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Engine id (as used in works_in / made_for) to label" },
     "entries": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
   },
@@ -33,7 +33,7 @@
         "license": { "type": "string" },
         "license_spdx": { "type": ["string", "null"] },
         "licenseFamily": { "type": "string" },
-        "attributionClass": { "type": "string", "description": "\"notice\": keep the licence text with the files; not a credits-screen line" },
+        "attributionClass": { "type": "string", "description": "\"notice\": keep the license text with the files; not a credits-screen line" },
         "commercial": { "enum": [true, false, "varies", "unknown"] },
         "attribution_required": { "enum": [true, false, "unknown"] },
         "credit_line": { "type": ["string", "null"], "description": "Recorded credit line; {…} fields are filled in by the user" },
@@ -42,7 +42,7 @@
         "tags": { "type": "array", "items": { "type": "string" } },
         "publisher": { "type": ["string", "null"] },
         "status": { "enum": ["active", "needs-review", "per-item"] },
-        "verified": { "type": ["string", "null"], "description": "YYYY-MM-DD the licence was last read at the source" },
+        "verified": { "type": ["string", "null"], "description": "YYYY-MM-DD the license was last read at the source" },
         "summary": { "type": "string" },
         "works_in": { "type": "array", "items": { "enum": ["godot", "unity", "unreal"] } },
         "made_for": { "type": "array", "items": { "enum": ["godot", "unity", "unreal"] } }

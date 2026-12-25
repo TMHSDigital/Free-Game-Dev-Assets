@@ -4,13 +4,13 @@ One folder. `subcategories` tells the two jobs apart: `generator` for tools that
 
 ## Choosing a rigged character source
 
-Sort by licence first: it decides whether you owe a credit line, and in this category it
+Sort by license first: it decides whether you owe a credit line, and in this category it
 varies more than anywhere else. Then by whether the rig is ready for an engine at all.
 Figures marked *measured* came from opening the files on 2026-09-23.
 
-| If you need | Take | Licence | What you get |
+| If you need | Take | License | What you get |
 | --- | --- | --- | --- |
-| A stylised party with motion already on it | [kaykit-adventurers](kaykit-adventurers.md) | **CC0** | *Measured:* 5 characters, **76 animations**, about 6,500 triangles, 41-joint rig shared with [kaykit-skeletons](kaykit-skeletons.md), hand-slot bones for weapons, **no finger bones** |
+| A stylized party with motion already on it | [kaykit-adventurers](kaykit-adventurers.md) | **CC0** | *Measured:* 5 characters, **76 animations**, about 6,500 triangles, 41-joint rig shared with [kaykit-skeletons](kaykit-skeletons.md), hand-slot bones for weapons, **no finger bones** |
 | Mix-and-match humanoids and outfits | [quaternius-universal-base-characters](quaternius-universal-base-characters.md) with [outfits](quaternius-modular-character-outfits-fantasy.md) | **CC0** | Six bases built for engine retargeting. *Measured on a separate Quaternius base character:* 53-joint Rigify rig with full fingers, 45 animations, about 13,700 triangles |
 | Realistic humans, crowds, VR, faces | [microsoft-rocketbox](microsoft-rocketbox.md) | MIT, keep the notice | 115 avatars, four LODs each, 417 animations, and the only facial blendshapes here (FACS and ARKit). FBX with Unity-first tooling |
 | A placeholder while art is unfinished | [gdquest-3d-mannequin](gdquest-3d-mannequin.md) | CC-BY-4.0, **credit required** | *Measured:* 45-joint rig with Unreal-mannequin-style bone names, 10 animations, a Godot third-person controller alongside |
@@ -30,7 +30,7 @@ rigs have no finger bones.
 
 **The attribution trap in this folder:** the Blender Studio rigs and the GDQuest mannequin
 are the CC-BY-4.0 entries. Everything else in the table owes no credit line, except
-Rocketbox, whose MIT licence requires the copyright notice to ship with your build.
+Rocketbox, whose MIT license requires the copyright notice to ship with your build.
 
 | ID | Name | License | Commercial | Status |
 | --- | --- | --- | --- | --- |

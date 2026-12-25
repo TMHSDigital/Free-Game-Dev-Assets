@@ -42,7 +42,7 @@ export function manualHostReason(url, manualHosts = {}) {
 
 /**
  * The http(s) URLs quoted in an entry's `## Evidence` section, once each and
- * in order, without trailing punctuation: the licence pages the entry rests
+ * in order, without trailing punctuation: the license pages the entry rests
  * on, which the weekly check fetches too (#89).
  */
 export function evidenceUrls(evidence) {
