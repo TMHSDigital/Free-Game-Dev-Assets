@@ -27,7 +27,7 @@ Scene Inventory CSV (version 0.1.0) is a free Blender 4.2 LTS add-on. Via File >
 - License: the add-on's code is GPL-3.0-or-later, as the README and the Blender Extensions page state; the LICENSE file holds the GPL version 3 text. The CSV and Markdown files it writes describe your own scene.
 - Limits: Modifiers are NOT applied and Geometry Nodes are NOT evaluated; it inventories source datablocks, does not measure the exported/evaluated model, and does not check platform limits.
 - Disclosure: Created with AI assistance under human direction; automated tests run headless on Blender 4.2.3 LTS plus a human GUI check.
-- Review: a maintainer sign-off on the licence, as required for a self-submission.
+- Review: a maintainer sign-off on the license, as required for a self-submission.
 
 ## Evidence
 
