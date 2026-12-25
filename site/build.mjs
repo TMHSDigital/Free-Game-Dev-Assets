@@ -115,7 +115,7 @@ function loadEntries(vocab) {
       ...fields,
       page: `entry/${String(meta.id)}/`,
       summary: summaryFromBody(body),
-      // The dated quotes behind the licence reading (#355).
+      // The dated quotes behind the license reading (#355).
       ...(evidenceItems(body).length ? { evidence: evidenceItems(body) } : {}),
       // What a needs-review entry still has to settle (#211).
       ...(reviewQuestion(body) ? { review: reviewQuestion(body) } : {}),

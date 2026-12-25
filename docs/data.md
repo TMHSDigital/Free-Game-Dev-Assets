@@ -47,7 +47,7 @@ Each entry in `data.json` has these fields. `catalog.csv` has the ones marked CS
 | `verified` | yes | Date the licence was last read at the source. A read date, not a validity date |
 | `status` | yes | `active`, `needs-review` (an open question, read the Notes), `per-item` (an aggregator whose licence is set per file; `perItem` says how to read it) or `deprecated` |
 | `page` | yes | The entry's page on the site |
-| `evidence` | | The dated quotes behind the licence reading, in the order the entry lists them: `{ date, source, quote, url? }`, where `date` is the day the source was read, the source's own words are in quotation marks inside `quote`, and `url` is there when `source` links a page. A line not written that way is `{ text }`. Left out of `plugin-feed.json` |
+| `evidence` | | The dated quotes behind the license reading, in the order the entry lists them: `{ date, source, quote, url? }`, where `date` is the day the source was read, the source's own words are in quotation marks inside `quote`, and `url` is there when `source` links a page. A line not written that way is `{ text }`. Left out of `plugin-feed.json` |
 | `review` | | On a needs-review entry, the open question its Review line names |
 | `perItem` | | On a per-item entry, how to read each item's licence (its Per item Notes line) |
 | `summary` | | The first paragraph of the entry |

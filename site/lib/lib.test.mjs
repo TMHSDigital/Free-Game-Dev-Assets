@@ -791,13 +791,13 @@ eq("notes section: none", notesSection("Intro\n\n## Evidence\n\n- e"), null);
 /* Evidence bullets as data (#355). */
 const evItems = evidenceItems([
   "# T", "", "- not evidence (2026-01-01): x", "", "## Evidence", "",
-  '- Live [licence page](https://a.test/terms) (2026-08-24): "Free for **commercial** use"',
+  '- Live [license page](https://a.test/terms) (2026-08-24): "Free for **commercial** use"',
   "- Same page (2026-08-25), FAQ: \u201cNo credit needed\u201d: see https://a.test/faq",
   "- GitHub license metadata: `MIT`",
   "- Terms (last updated 2026-10-24, read 2026-11-17): \"OK\"",
   "", "## Related", "", "- [b](b.md)",
 ].join("\n"));
-eq("evidence: a dated bullet with a linked source", JSON.stringify(evItems[0]), JSON.stringify({ date: "2026-08-24", source: "Live licence page", quote: '"Free for commercial use"', url: "https://a.test/terms" }));
+eq("evidence: a dated bullet with a linked source", JSON.stringify(evItems[0]), JSON.stringify({ date: "2026-08-24", source: "Live license page", quote: '"Free for commercial use"', url: "https://a.test/terms" }));
 eq("evidence: the part named after the date joins the source", JSON.stringify(evItems[1]), JSON.stringify({ date: "2026-08-25", source: "Same page, FAQ", quote: "\u201cNo credit needed\u201d: see https://a.test/faq" }));
 eq("evidence: an undated bullet is kept as text", JSON.stringify(evItems[2]), JSON.stringify({ text: "GitHub license metadata: MIT" }));
 eq("evidence: a date written another way is kept as text", JSON.stringify(evItems[3]), JSON.stringify({ text: 'Terms (last updated 2026-10-24, read 2026-11-17): "OK"' }));
@@ -1773,7 +1773,7 @@ await section("data.json schema (schema-check.mjs + site/data.schema.json)", asy
   eq("schema: a thumb object passes", errs(payload({ entries: [{ ...entry, thumb: { path: "thumbs/a.webp", width: 640, height: 360, credit: "c" } }] })), "");
   const evidence = [{ date: "2026-01-02", source: "Live page", quote: '"CC0"', url: "https://a.example/" }, { text: "MIT badge" }];
   eq("schema: evidence items pass", errs(payload({ entries: [{ ...entry, evidence }] })), "");
-  has("schema: a misspelt evidence key fails", errs(payload({ entries: [{ ...entry, evidence: [{ text: "x", when: "2026-01-02" }] }] })), 'unexpected key "when"');
+  has("schema: a misspelled evidence key fails", errs(payload({ entries: [{ ...entry, evidence: [{ text: "x", when: "2026-01-02" }] }] })), 'unexpected key "when"');
   has("schema: a renamed field fails", errs(payload({ entries: [{ ...entry, licence: "CC0", license: undefined }] })), 'unexpected key "licence"');
   has("schema: a missing required field fails", errs(payload({ entries: [(({ summary, ...rest }) => rest)(entry)] })), 'missing required "summary"');
   has("schema: a retyped field fails", errs(payload({ entries: [{ ...entry, licenseRank: "0" }] })), "$.entries[0].licenseRank: expected integer, got string");

@@ -67,7 +67,7 @@ export function searchAssets(data, { q = "", category, license, commercial, noAt
   return hits.slice(0, Math.max(1, Number(limit) || 20)).map((h) => assetSummary(h.e, data.site?.siteUrl));
 }
 
-/** The summary of one entry with its newest dated Evidence item, the quote the licence reading rests on (#355). */
+/** The summary of one entry with its newest dated Evidence item, the quote the license reading rests on (#355). */
 function assetWithEvidence(e, siteUrl) {
   const newest = (e.evidence || []).reduce((best, item) => (item.date && (!best || item.date > best.date) ? item : best), null);
   return { ...assetSummary(e, siteUrl), ...(newest ? { latest_evidence: newest } : {}) };
