@@ -23,7 +23,7 @@ import { renderGuide } from "./lib/guide-render.mjs";
 import { categoryPageHtml } from "./lib/category-page.mjs";
 import { alternativesFor, alternativesForCategory, alternativesPageHtml, checkAlternatives } from "./lib/alternatives-page.mjs";
 import { isAttributionLicence, previewCredit, thumbRelPath } from "./lib/thumbs.mjs";
-import { summaryFromBody } from "./lib/frontmatter.mjs";
+import { evidenceItems, summaryFromBody } from "./lib/frontmatter.mjs";
 import { readCatalog, idMatchesFile } from "./lib/entry-files.mjs";
 import { normalizeEntry, RENDER_REQUIRED } from "./lib/entry-fields.mjs";
 import { cliArgs } from "./lib/cli.mjs";
@@ -115,6 +115,8 @@ function loadEntries(vocab) {
       ...fields,
       page: `entry/${String(meta.id)}/`,
       summary: summaryFromBody(body),
+      // The dated quotes behind the license reading (#355).
+      ...(evidenceItems(body).length ? { evidence: evidenceItems(body) } : {}),
       // What a needs-review entry still has to settle (#211).
       ...(reviewQuestion(body) ? { review: reviewQuestion(body) } : {}),
       // How to read each item's licence on a per-item aggregator (#99).
@@ -567,7 +569,8 @@ function main() {
   copyOut(path.join(__dirname, "data.schema.json"), "data.schema.json");
   writeOut("plugin-feed.json", pluginJson);
   copyOut(path.join(__dirname, "plugin-feed.schema.json"), "plugin-feed.schema.json");
-  writeOut("data.js", `window.__CATALOG__ = ${JSON.stringify(payload)};\n`);
+  // The page shows no Evidence, so its copy leaves the quotes out (#355).
+  writeOut("data.js", `window.__CATALOG__ = ${JSON.stringify(payload, (key, value) => (key === "evidence" ? undefined : value))};\n`);
   // Entry bodies for full-text search, fetched on the first search, not on
   // page load (#92). Listed entries only, as search shows.
   writeOut("search-bodies.json", JSON.stringify(Object.fromEntries(entries.filter(isListed).map((e) => [e.id, bodySearchText(bodies.get(e.id) || "")]))));

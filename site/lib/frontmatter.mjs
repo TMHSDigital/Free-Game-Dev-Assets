@@ -204,6 +204,26 @@ export function plainText(markdown) {
     .trim();
 }
 
+/** `- <where it was read> (YYYY-MM-DD): <what it says>`, with an optional `, <which part>` after the date. */
+const DATED_EVIDENCE = /^(.+?)\s*\((\d{4}-\d{2}-\d{2})\)(,[^:"“]*)?:\s*(.+)$/;
+
+/**
+ * The bullets of an entry's Evidence section as data (#355), in file order:
+ * `{ date, source, quote, url? }`, where `url` is the page the source part
+ * links to. A bullet written another way is kept whole as `{ text }`.
+ */
+export function evidenceItems(body) {
+  const lines = (evidenceSection(body) || "").split("\n").filter((line) => line.startsWith("- "));
+  return lines.map((line) => {
+    const text = line.slice(2).trim();
+    const m = text.match(DATED_EVIDENCE);
+    if (!m) return { text: plainText(text) };
+    const [, where, date, part = "", quote] = m;
+    const url = where.match(/\]\((https?:\/\/[^\s)]+)\)/)?.[1];
+    return { date, source: plainText(where + part), quote: plainText(quote), ...(url ? { url } : {}) };
+  });
+}
+
 /** The first paragraph of an entry body as plain text, at most 220 characters. */
 export function summaryFromBody(body) {
   const first =

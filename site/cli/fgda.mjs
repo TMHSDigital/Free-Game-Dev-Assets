@@ -64,7 +64,8 @@ export async function main(argv = process.argv.slice(2), out = (s) => process.st
       out(`No entry "${rest[0]}".`);
       return 1;
     }
-    print(a, line(a));
+    const ev = a.latest_evidence;
+    print(a, `${line(a)}${ev ? `\n  ${ev.source} (${ev.date}): ${ev.quote}` : ""}`);
     return 0;
   }
   if (cmd === "check") {

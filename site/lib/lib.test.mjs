@@ -705,7 +705,7 @@ has("recent window wording counts the build day", fp, "Checked on 2026-09-25 or 
 has("empty recent window wording counts the build day", freshnessPageHtml({ stats: freshnessStats([fe("a", "Alpha", 90)], fNow), site, stamp: "2026-09-25", total: 1, hasCard: false }), "None checked on 2026-09-25 or in the 30 days before it.");
 
 /* frontmatter -------------------------------------------------------------- */
-import { evidenceSection, notesSection, parseFrontmatter, plainText, summaryFromBody } from "./frontmatter.mjs";
+import { evidenceItems, evidenceSection, notesSection, parseFrontmatter, plainText, summaryFromBody } from "./frontmatter.mjs";
 import { latestAllowedDate } from "./shared.mjs";
 const fm = (lines, body = "Body.\n") => parseFrontmatter(`---\n${lines.join("\n")}\n---\n${body}`);
 eq("frontmatter: unterminated double quote is an error", fm(['name: "Foo']).errors.some((e) => e === 'line 2: "name" opens a double quote that is never closed'), true);
@@ -789,6 +789,21 @@ eq("frontmatter keeps a commented list item", JSON.stringify(fm(["id: a", "tags:
 eq("evidence stops at the next heading, whatever its letter", evidenceSection("## Evidence\n\n- e (2026-01-01)\n\n## Extras\n\n- x"), "## Evidence\n\n- e (2026-01-01)\n");
 eq("notes section stops at Evidence (#289)", notesSection("Intro\n\n## Notes\n\n- [LICENSE](https://x.test/LICENSE)\n\n## Evidence\n\n- e"), "## Notes\n\n- [LICENSE](https://x.test/LICENSE)\n");
 eq("notes section: none", notesSection("Intro\n\n## Evidence\n\n- e"), null);
+/* Evidence bullets as data (#355). */
+const evItems = evidenceItems([
+  "# T", "", "- not evidence (2026-01-01): x", "", "## Evidence", "",
+  '- Live [license page](https://a.test/terms) (2026-08-24): "Free for **commercial** use"',
+  "- Same page (2026-08-25), FAQ: \u201cNo credit needed\u201d: see https://a.test/faq",
+  "- GitHub license metadata: `MIT`",
+  "- Terms (last updated 2026-10-24, read 2026-11-17): \"OK\"",
+  "", "## Related", "", "- [b](b.md)",
+].join("\n"));
+eq("evidence: a dated bullet with a linked source", JSON.stringify(evItems[0]), JSON.stringify({ date: "2026-08-24", source: "Live license page", quote: '"Free for commercial use"', url: "https://a.test/terms" }));
+eq("evidence: the part named after the date joins the source", JSON.stringify(evItems[1]), JSON.stringify({ date: "2026-08-25", source: "Same page, FAQ", quote: "\u201cNo credit needed\u201d: see https://a.test/faq" }));
+eq("evidence: an undated bullet is kept as text", JSON.stringify(evItems[2]), JSON.stringify({ text: "GitHub license metadata: MIT" }));
+eq("evidence: a date written another way is kept as text", JSON.stringify(evItems[3]), JSON.stringify({ text: 'Terms (last updated 2026-10-24, read 2026-11-17): "OK"' }));
+eq("evidence: only the Evidence section is read", evItems.length, 4);
+eq("evidence: no section is no items", evidenceItems("# T\n\nText.").length, 0);
 eq("summary keeps underscores", summaryFromBody("Split by Rig_Medium and **KHR_draco**.\n\n## Notes"), "Split by Rig_Medium and KHR_draco.");
 eq("summary keeps C# and link text", summaryFromBody("# T\n\nA [C#](x.md) library, `code`, *em*."), "A C# library, code, em.");
 eq("plain text undoes escapes", plainText("A \\*literal\\* & <b>"), "A *literal* & <b>");
@@ -1757,6 +1772,9 @@ await section("data.json schema (schema-check.mjs + site/data.schema.json)", asy
   const errs = (p) => schemaErrors(schema, p).join(" | ");
   eq("schema: a well-formed payload passes", errs(payload()), "");
   eq("schema: a thumb object passes", errs(payload({ entries: [{ ...entry, thumb: { path: "thumbs/a.webp", width: 640, height: 360, credit: "c" } }] })), "");
+  const evidence = [{ date: "2026-01-02", source: "Live page", quote: '"CC0"', url: "https://a.example/" }, { text: "MIT badge" }];
+  eq("schema: evidence items pass", errs(payload({ entries: [{ ...entry, evidence }] })), "");
+  has("schema: a misspelled evidence key fails", errs(payload({ entries: [{ ...entry, evidence: [{ text: "x", when: "2026-01-02" }] }] })), 'unexpected key "when"');
   has("schema: a renamed field fails", errs(payload({ entries: [{ ...entry, licence: "CC0", license: undefined }] })), 'unexpected key "licence"');
   has("schema: a missing required field fails", errs(payload({ entries: [(({ summary, ...rest }) => rest)(entry)] })), 'missing required "summary"');
   has("schema: a retyped field fails", errs(payload({ entries: [{ ...entry, licenseRank: "0" }] })), "$.entries[0].licenseRank: expected integer, got string");
@@ -3084,6 +3102,11 @@ await section("catalog queries, CLI and MCP (#115)", async () => {
   }
   eq("query: page is absolute", getAsset(data, "a").page, "https://x.test/s/entry/a/");
   eq("query: unknown id", getAsset(data, "zz"), null);
+  const quoted = { ...data, entries: [{ ...data.entries[0], evidence: [{ date: "2026-08-01", source: "Page", quote: "old" }, { date: "2026-10-01", source: "Page", quote: "new" }, { text: "undated" }] }] };
+  eq("query: get returns the newest dated quote (#355)", getAsset(quoted, "a").latest_evidence.quote, "new");
+  eq("check: carries the newest dated quote (#355)", checkLicense(quoted, "a").asset.latest_evidence.date, "2026-10-01");
+  eq("query: search results leave the quote out", "latest_evidence" in searchAssets(quoted, { q: "pixel" })[0], false);
+  eq("query: no evidence, no field", "latest_evidence" in getAsset(data, "a"), false);
   const nc = checkLicense(data, "c");
   eq("check: non-commercial and needs-review are problems", `${nc.ok}|${nc.problems.length}`, "false|2");
   has("check: the open question is given", nc.problems.join(), "Confirm the NC scope.");
