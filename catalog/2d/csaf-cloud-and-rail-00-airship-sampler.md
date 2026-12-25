@@ -11,7 +11,7 @@ attribution_required: false
 formats: [PNG, JSON]
 tags: [pixel, vehicles, airship, rpg-maker, godot, ai-generated]
 added: 2026-12-23
-verified: 2026-12-23
+verified: 2026-12-25
 status: needs-review
 limits: "The sprites may not be resold, redistributed or sublicensed, or used to train a machine learning model"
 ---
@@ -23,6 +23,7 @@ A free sampler of the Cloud and Rail pixel art vehicle series from the studio Co
 ## Notes
 
 - Self submission: listed by the publisher
+- Size: 4 vehicles, each in four directions, 84 frames in total
 - Made with AI: the page states it in its own words (quoted in Evidence), and the itch.io AI disclosure on the page reads as AI assisted
 - Engines: the page says the Godot 4 SpriteFrames loaded and built all 60 frames, and that in a blank RPG Maker MZ project the engine's own character sprite cut 48 of 48 frames from the sheets
 - Price: name your own price, offered on the page as a free download
@@ -36,3 +37,4 @@ A free sampler of the Cloud and Rail pixel art vehicle series from the studio Co
 - Same page (2026-12-23): for "projects, personal or commercial, including games and other products that you sell"; "no attribution is required".
 - Same page (2026-12-23): not allowed to "resell, redistribute, sublicense or give away the sprites themselves" or train a machine learning model on them.
 - Same page (2026-12-23): "The sprites are generated with an AI pixel-art model (PixelLab) on a paid plan whose terms permit commercial use of the output"
+- Same page (2026-12-25): "100 PNG frames and sheets (84 frames) in one 224 colour palette"
