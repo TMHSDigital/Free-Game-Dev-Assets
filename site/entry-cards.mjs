@@ -11,75 +11,18 @@
  * built-in WebSocket speaks the protocol. The cards are build output only,
  * never committed; ci.yml renders them before the Pages upload.
  */
-import { spawn, spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromeCandidates, ENTRY_CARD_NAME, entryCardHtml, OG_CARD_HEIGHT, OG_CARD_WIDTH, pngSize } from "./lib/og-card.mjs";
+import { cdp, devtoolsUrl, findChrome, removeProfile } from "./lib/devtools.mjs";
+import { ENTRY_CARD_NAME, entryCardHtml, OG_CARD_HEIGHT, OG_CARD_WIDTH, pngSize } from "./lib/og-card.mjs";
 import { createSiteServer } from "./serve.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(__dirname, "dist");
 const STAGE = "_entry-cards";
-
-function findChrome() {
-  for (const bin of chromeCandidates(process.platform, process.env)) {
-    if (path.isAbsolute(bin) && !fs.existsSync(bin)) continue;
-    if (process.platform === "win32") return bin;
-    const r = spawnSync(bin, ["--version"], { encoding: "utf8", timeout: 20000 });
-    if (r.status === 0) return bin;
-  }
-  return null;
-}
-
-/** Resolves the browser's DevTools WebSocket URL once Chrome writes DevToolsActivePort. */
-async function devtoolsUrl(profileDir, child) {
-  const file = path.join(profileDir, "DevToolsActivePort");
-  for (let i = 0; i < 300; i++) {
-    if (child.exitCode !== null) throw new Error(`Chrome exited early (${child.exitCode})`);
-    if (fs.existsSync(file)) {
-      const [port, wsPath] = fs.readFileSync(file, "utf8").split("\n");
-      if (port && wsPath) return `ws://127.0.0.1:${port.trim()}${wsPath.trim()}`;
-    }
-    await new Promise((r) => setTimeout(r, 100));
-  }
-  throw new Error("Chrome did not open a DevTools port in 30 s");
-}
-
-/** A minimal DevTools protocol client: send(method, params, sessionId) and once(event, sessionId). */
-function cdp(ws) {
-  let nextId = 1;
-  const pending = new Map();
-  const waiters = [];
-  ws.addEventListener("message", (ev) => {
-    const msg = JSON.parse(ev.data);
-    if (msg.id && pending.has(msg.id)) {
-      const { resolve, reject } = pending.get(msg.id);
-      pending.delete(msg.id);
-      if (msg.error) reject(new Error(`${msg.error.message} (${msg.error.code})`));
-      else resolve(msg.result);
-      return;
-    }
-    for (let i = waiters.length - 1; i >= 0; i--) {
-      const w = waiters[i];
-      if (w.method === msg.method && w.sessionId === msg.sessionId) {
-        waiters.splice(i, 1);
-        w.resolve(msg.params);
-      }
-    }
-  });
-  return {
-    send(method, params = {}, sessionId) {
-      const id = nextId++;
-      ws.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }));
-      return new Promise((resolve, reject) => pending.set(id, { resolve, reject }));
-    },
-    once(method, sessionId) {
-      return new Promise((resolve) => waiters.push({ method, sessionId, resolve }));
-    },
-  };
-}
 
 async function main() {
   const dataPath = path.join(DIST, "data.json");
@@ -145,7 +88,7 @@ async function main() {
     child.kill();
     server.close();
     fs.rmSync(stageDir, { recursive: true, force: true });
-    fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    await removeProfile(profileDir);
   }
   console.log(`Rendered ${written} entry cards (${OG_CARD_WIDTH}x${OG_CARD_HEIGHT}) into site/dist/entry/<id>/${ENTRY_CARD_NAME}`);
 }

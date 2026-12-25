@@ -37,7 +37,7 @@ The website rebuilds from frontmatter on deploy. Node 22 or newer is all you nee
 2. Verify the license on the live source page the day you submit, and fill every frontmatter field from it (rules below). Prefer primary URLs over mirror/aggregator pages.
 3. Write the body: a one-paragraph summary, `## Notes`, `## Evidence` with a dated line quoting the source, such as `- Live page (2026-09-25): "Free for commercial use"`, and optionally `## Related` linking sibling entries. Every Evidence section needs at least one date, and `verified` may not be newer than the newest one. The template (and so the scaffold) starts at `status: needs-review`; set `active` once the licence, the commercial stance and the credit requirement are all settled.
 4. Add a row to the matching category `README.md`. This is required: the validator fails an entry that is not listed there, and the row's licence cell must match your frontmatter.
-5. Run `node site/sync-counts.mjs` (`npm run counts`) whenever you add, remove or deprecate an entry: the counts include listed entries only, so `status: deprecated` changes them too. It updates every place the repo restates the entry count: both category count tables, the README badge and "Browse N sources" line, and `expectedEntryCount` in [`site/config.json`](site/config.json).
+5. Run `node site/sync-counts.mjs` (`npm run counts`) whenever you add, remove or deprecate an entry: the counts include listed entries only, so `status: deprecated` changes them too. It updates every place the repo restates the entry count: both category count tables, the README badge and "Browse N sources" link, and `expectedEntryCount` in [`site/config.json`](site/config.json). Nothing else in the top-level `README.md` needs a change for a new entry: its pictures state no count that has to match, and maintainers refresh the contributor pictures with `npm run contributors`.
 6. Run `npm test && npm run validate` before you push; that is quick. CI then runs `npm run check` (the steps are listed under [What CI runs](#what-ci-runs)), and all of it must pass. Run `npm run check` yourself if you changed the site or want to preview your entry's page. The build renders your entry's page and fails if the body uses markdown the site does not support (tables, code fences, blockquotes, images, raw HTML, `###` headings, numbered lists) or links to a file that does not exist.
 7. Save files with LF line endings. `.editorconfig` and `.gitattributes` take care of it in most editors; the validator rejects a file that still contains a CR.
 8. Optional: add the `id` to `site/config.json` → `featured` to pin it under Safe first picks on the homepage.
@@ -165,9 +165,10 @@ npm run serve    # preview at http://127.0.0.1:3000 (node site/serve.mjs, no dow
 │   ├── data.md                 the JSON, CSV and feed exports
 │   ├── entry-format.md         what an entry's statuses and fields mean
 │   ├── for-publishers.md       what is recorded about a publisher, and how to correct it
+│   ├── privacy.md              what the site counts, and what it never collects
 │   ├── internal/               design specs and plans behind the site (history, not guides)
 │   ├── review-ledger.md        every review pass and what it changed
-│   └── images/readme/          publisher stills used in this README, and the social card (og-card.png)
+│   └── images/readme/          the README's banner and search clip, publisher stills, and the social card (og-card.png)
 ├── stacks/                     starter stacks: one pick per need for a kind of game
 ├── site/
 │   ├── validate.mjs            catalog integrity checks
@@ -178,6 +179,8 @@ npm run serve    # preview at http://127.0.0.1:3000 (node site/serve.mjs, no dow
 │   ├── pr-diff.mjs             a pull request's licence-field changes, for the run summary
 │   ├── new-entry.mjs           starts an entry from the template
 │   ├── sync-counts.mjs         rewrites every restated entry count
+│   ├── readme-art.mjs          draws the README's banner and search clip
+│   ├── contributors.mjs        rewrites the README's contributor pictures
 │   ├── serve.mjs               local preview server for site/dist
 │   ├── license-vocabulary.json the licence values the catalog accepts
 │   ├── format-vocabulary.json  the format values the catalog accepts, and filter groups

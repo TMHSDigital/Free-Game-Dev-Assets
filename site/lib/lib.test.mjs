@@ -1330,7 +1330,7 @@ await section("block at line 1078", async () => {
 });
 
 /* sync-counts and new-entry text rewrites (scaffold.mjs, #67) -------------- */
-import { newEntryProblem, newEntryText, syncCatalogReadme, syncConfig, syncReadme } from "./scaffold.mjs";
+import { newEntryProblem, newEntryText, syncCatalogReadme, syncConfig, syncContributors, syncReadme } from "./scaffold.mjs";
 
 const rmText = "| **2D** | 5 | Sprites | [`catalog/2d/`](catalog/2d/) |\n| **3D** | 7 | Models | [`catalog/3d/`](catalog/3d/) |\n[Browse 12 sources](x) badge/sources-12-blue searches all 12 entries";
 const rmSynced = syncReadme(rmText, { "2d": 6, "3d": 7 }, 13);
@@ -1339,6 +1339,9 @@ has("readme 3d row untouched", rmSynced, "| **3D** | 7 |");
 has("readme browse line", rmSynced, "Browse 13 sources");
 has("readme badge", rmSynced, "badge/sources-13-blue");
 has("readme search line", rmSynced, "searches all 13 entries");
+const rmPeople = syncContributors("a\n<!-- contributors:start (note) -->\nold\n<!-- contributors:end -->\nb", ["one", "two-2"]);
+has("contributors are linked", rmPeople, '<a href="https://github.com/two-2"><img src="https://github.com/two-2.png?size=80"');
+eq("contributors replace only their block", rmPeople.startsWith("a\n<!-- contributors:start (note) -->\n<p") && rmPeople.endsWith("</p>\n<!-- contributors:end -->\nb") && !rmPeople.includes("old"), true);
 eq("catalog rmText row", syncCatalogReadme("| 2D | 5 | [`2d/`](2d/) | x |", { "2d": 9 }), "| 2D | 9 | [`2d/`](2d/) | x |");
 eq("category row does not match a prefix category", syncCatalogReadme("| 3D | 5 | [`3d/`](3d/) |", { d: 1 }), "| 3D | 5 | [`3d/`](3d/) |");
 eq("config count", syncConfig('{ "expectedEntryCount": 391 }', 392), '{ "expectedEntryCount": 392 }');

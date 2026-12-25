@@ -1099,7 +1099,8 @@ export function markdownAnchors(text) {
   for (const line of String(text).split(/\r?\n/)) {
     if (/^\s*```/.test(line)) fenced = !fenced;
     if (fenced) continue;
-    const h = line.match(/^#{1,6}\s+(.*?)\s*#*\s*$/);
+    // The README centers its headings with <h2 align="center">; GitHub gives those anchors too.
+    const h = line.match(/^#{1,6}\s+(.*?)\s*#*\s*$/) || line.match(/^<h[1-6]\b[^>]*>(.*?)<\/h[1-6]>\s*$/i);
     if (!h) continue;
     // The guide renderer's slug, so an anchor the validator accepts also exists on the site.
     const base = headingSlug(h[1]);
@@ -1308,7 +1309,23 @@ export function checkEntryCount(count, expected) {
 }
 
 /**
- * Relative links in one Markdown file: each must reach a file (in the same
+ * The targets of raw HTML tags in a Markdown file, code left out: href, src
+ * and each image in a srcset. The README's hero and pictures are HTML.
+ */
+export function htmlLinks(text) {
+  const prose = String(text).replace(/^\s*(```|~~~)[\s\S]*?^\s*\1.*$/gm, "").replace(/`[^`\n]*`/g, "");
+  const out = [];
+  for (const [tag] of prose.matchAll(/<[a-z][^>]*>/gi)) {
+    for (const [, name, value] of tag.matchAll(/\s(href|src|srcset)="([^"]*)"/gi)) {
+      const urls = name.toLowerCase() === "srcset" ? value.split(/,\s+/).map((s) => s.trim().split(/\s+/)[0]) : [value];
+      for (const url of urls) out.push({ href: url.replace(/&amp;/g, "&") });
+    }
+  }
+  return out;
+}
+
+/**
+ * Relative links in one Markdown file, in Markdown or raw HTML: each must reach a file (in the same
  * case as on disk; CI is case-sensitive), and a #fragment into a Markdown
  * file must name one of its headings. The filesystem is injected:
  * `target(abs)` gives `{ exists, real, isFile }`, `anchorsOf(abs)` the
@@ -1320,7 +1337,7 @@ export function checkMarkdownLinks(file, text, { root, realRoot, target, anchors
   const dir = path.dirname(file);
   // The renderer's own reading of links (#254): balanced parens, titles and
   // <href> are read the same way in both places.
-  for (const { href } of markdownLinks(text)) {
+  for (const { href } of [...markdownLinks(text), ...htmlLinks(text)]) {
     if (!href) continue;
     if (external.test(href)) continue;
     const scheme = href.match(anyScheme);

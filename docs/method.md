@@ -18,6 +18,21 @@ An entry never guesses. If the source does not say plainly, the field says `unkn
 - A monthly re-verify batch lists the entries whose licence was read longest ago, so the oldest readings are re-read first. The [freshness page](https://tmhsdigital.github.io/Free-Game-Dev-Assets/freshness/) shows how old each reading is.
 - Every review pass, and every correction it made, is written up in the [changelog](review-ledger.md).
 
+## What the validator checks
+
+`node site/validate.mjs` runs on every push and fails the build rather than publish a broken
+catalog. Among other things, it checks that:
+
+- a `verified` date is never newer than the newest date in the entry's own Evidence, so nobody can
+  bump a date without a fresh quote to back it
+- every `license` value comes from the documented vocabulary, and its SPDX identifier agrees with it
+- an attribution licence marked "no attribution" states the publisher's waiver
+- category indexes, counts and the README badge match the catalog
+- no third-party asset files are committed; the only publisher images are resized previews in
+  `site/public/thumbs/` and `docs/images/readme/`, and each thumbnail must pass the preview licence gate
+
+The checks are tested against known-bad fixtures in [`site/checks.test.mjs`](../site/checks.test.mjs).
+
 ## What it is not
 
 The catalog is a reading of each licence, not legal advice, and it links to sources rather than hosting any files. Licences change: re-check the live page before you ship, and if a reading is wrong, the [correction form](https://github.com/TMHSDigital/Free-Game-Dev-Assets/issues/new/choose) is the fastest way to fix it for everyone.

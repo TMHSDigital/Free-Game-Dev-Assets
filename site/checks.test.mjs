@@ -741,6 +741,7 @@ eq("V18 numbers a repeated heading", anchors.has("notes") && anchors.has("notes-
 eq("V18 skips fenced code", anchors.has("not-a-heading"), false);
 eq("V18 drops punctuation and link syntax", anchors.has("fonts--ofl-link"), true);
 eq("V18 reads explicit ids", anchors.has("custom"), true);
+eq("V18 slugs a centered HTML heading", markdownAnchors('<h2 align="center"><a id="old"></a>Use the data</h2>').has("use-the-data"), true);
 
 /* V13: -es and -ies plurals -------------------------------------------- */
 const rec = (rel, subcategories) => ({ rel, meta: { subcategories } });
@@ -1057,6 +1058,11 @@ await section("validate's file-level checks, moved here to be tested (#224)", as
   accepts("links: a title is not part of the href", links('[a](docs/x.md "The title")'));
   rejects("links: wrong case", links("[a](DOCS/x.md)"), "case differs on disk");
   accepts("links: external links are not checked", links("[a](https://example.com/nope)"));
+  accepts("links: HTML href, src and srcset", links('<a href="docs/x.md"><picture><source srcset="docs/x.md 1x, docs/x.md 2x"><img src="docs/x.md"></picture></a>'));
+  rejects("links: a missing HTML image", links('<img alt="x" src="missing.webp">'), "broken link: missing.webp");
+  rejects("links: a missing srcset image", links('<source media="(max-width: 600px)" srcset="docs/x.md 1x, missing.webp 2x">'), "broken link: missing.webp");
+  rejects("links: a missing HTML anchor", links('<a href="README.md#no-such">x</a>'), "broken anchor: README.md#no-such");
+  accepts("links: HTML inside code is not a link", links('`<img src="missing.webp">`\n\n```html\n<a href="missing.md">x</a>\n```\n'));
   rejects("links: other schemes are refused", links("[a](javascript:alert(1))"), 'unsupported scheme "javascript:"');
 
   eq("form options: no category dropdown", categoryFormOptions("body:\n  - type: input\n    id: name\n").join(), "");

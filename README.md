@@ -1,239 +1,185 @@
-# Free Game Dev Assets
+<h1 align="center"><a href="https://tmhsdigital.github.io/Free-Game-Dev-Assets/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/images/readme/banner-dark-phone.webp"><source media="(max-width: 600px)" srcset="docs/images/readme/banner-light-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/banner-dark.webp"><img src="docs/images/readme/banner-light.webp" width="100%" alt="Free Game Dev Assets. A sheet of six free asset packs, the largest outlined and quoted: “free to use in personal, educational and commercial projects”, Kenney Tiny Town, read 2026-09-22."></picture></a></h1>
 
-Free assets and tools for games you plan to sell. Every licence is read at its source, quoted, and dated, so you know what you can ship with and who to credit before you download anything.
+<p align="center"><strong>Free assets and tools for games you plan to sell, with every license read at its source, quoted and dated.</strong></p>
 
-**[Browse 479 sources](https://tmhsdigital.github.io/Free-Game-Dev-Assets/)** · [Starter stacks](#starter-stacks) · [Guides](#pick-by-the-job) · [For agents and scripts](#for-agents-and-scripts) · [Contribute](#contributing)
+<p align="center"><a href="https://tmhsdigital.github.io/Free-Game-Dev-Assets/"><strong>Browse 479 sources</strong></a> &nbsp;|&nbsp; <a href="#whats-inside">Categories</a> &nbsp;|&nbsp; <a href="#use-the-data">Use the data</a> &nbsp;|&nbsp; <a href="#add-a-source">Add a source</a></p>
 
-[![Sources](https://img.shields.io/badge/sources-479-informational)](https://tmhsdigital.github.io/Free-Game-Dev-Assets/)
-[![Pages](https://img.shields.io/github/actions/workflow/status/TMHSDigital/Free-Game-Dev-Assets/pages.yml?label=site)](https://github.com/TMHSDigital/Free-Game-Dev-Assets/actions/workflows/pages.yml)
-[![License: CC0-1.0](https://img.shields.io/badge/data-CC0--1.0-lightgrey.svg)](LICENSE)
+<p align="center">
+  <a href="https://tmhsdigital.github.io/Free-Game-Dev-Assets/"><img alt="Number of sources" src="https://img.shields.io/badge/sources-479-17713f?style=flat-square&amp;labelColor=2c2e33"></a>
+  <a href="https://github.com/TMHSDigital/Free-Game-Dev-Assets/actions/workflows/pages.yml"><img alt="Checks and site build" src="https://img.shields.io/github/actions/workflow/status/TMHSDigital/Free-Game-Dev-Assets/pages.yml?branch=main&amp;style=flat-square&amp;label=checks%20and%20site&amp;labelColor=2c2e33"></a>
+  <a href="https://github.com/TMHSDigital/Free-Game-Dev-Assets/releases/latest"><img alt="Latest data release" src="https://img.shields.io/github/v/release/TMHSDigital/Free-Game-Dev-Assets?style=flat-square&amp;label=data%20release&amp;labelColor=2c2e33&amp;color=5c5f66"></a>
+  <a href="LICENSE"><img alt="Catalog data: CC0 1.0" src="https://img.shields.io/badge/catalog%20data-CC0--1.0-5c5f66?style=flat-square&amp;labelColor=2c2e33"></a>
+</p>
 
-<a href="https://tmhsdigital.github.io/Free-Game-Dev-Assets/"><img src="docs/images/readme/og-card.png" alt="The Free Game Dev Assets site: a search box in the header, categories and licence filters in a sidebar, and the catalog's results beside them" width="760" /></a>
+<p align="center"><a href="https://tmhsdigital.github.io/Free-Game-Dev-Assets/?q=dungeon"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/readme/og-card.png"><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/images/readme/search-dark-phone.webp"><source media="(max-width: 600px)" srcset="docs/images/readme/search-light-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/search-dark.webp"><img src="docs/images/readme/search-light.webp" width="860" alt="The site's search: “dungeon” is typed, the list narrows to matching packs, and the No attribution filter keeps the ones that need no credit. Each result shows its license and the date it was read."></picture></a></p>
 
-Big lists like [magictools](https://github.com/ellisonleao/magictools) and
-[awesome-gamedev](https://github.com/Calinou/awesome-gamedev) tell you something is free. This one
-tells you what the licence actually says, where it says it, and when someone last read it, so you
-don't have to re-check forty tabs the week before release. (Thanks to magictools: many tool entries
-started from its list.)
+<p align="center"><sub>Searching the site for “dungeon”, then keeping only what needs no credit. Recorded December 25, 2026.</sub></p>
 
-The catalog links to sources and never rehosts them.
+Plenty of lists tell you something is free. This one tells you what the license says, where it says it, and when someone last read it, so you don't have to re-check forty tabs the week before release. It links to each source and never hosts the files.
+
+<h2 align="center"><a id="browse-the-catalog"></a>What's inside</h2>
+
+<p align="center">Each category opens on the site. The "files" links show the same entries here on GitHub.</p>
+
+<div align="center">
+
+| Category | Sources | What you'll find |
+| :--- | ---: | :--- |
+| [**3D**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/3d/) | 81 | Models, scans, PBR textures and materials ([files](catalog/3d/)) |
+| [**2D**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/2d/) | 77 | Sprites, tilesets, UI and HUD, icons, palettes ([files](catalog/2d/)) |
+| [**Audio**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/audio/) | 43 | Sound effects, music, foley, impulse responses ([files](catalog/audio/)) |
+| [**Characters**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/characters/) | 31 | Rigged packs, generators, modular humanoids ([files](catalog/characters/)) |
+| [**Animation**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/animation/) | 18 | Motion capture and character clips ([files](catalog/animation/)) |
+| [**Environment**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/environment/) | 20 | HDRIs, terrain, geodata ([files](catalog/environment/)) |
+| [**Shaders & VFX**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/shaders-vfx/) | 19 | Shaders, particles and effects ([files](catalog/shaders-vfx/)) |
+| [**Fonts**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/fonts/) | 25 | Typefaces you can ship in a game, including CJK ([files](catalog/fonts/)) |
+| [**Video**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/video/) | 20 | Stock footage and archival clips ([files](catalog/video/)) |
+| [**Tools**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/tools/) | 145 | Editors, pipeline tools, text to speech, Godot and Unreal add-ons ([files](catalog/tools/)) |
+
+</div>
+
+<h3 align="center"><a id="starter-stacks"></a><a id="pick-by-the-job"></a><a id="a-few-of-the-sources"></a>Not sure where to start?</h3>
+
+- **Pick your kind of game.** A [starter stack](stacks/README.md) names one source per need and adds up what the whole set owes: [2D platformer](https://tmhsdigital.github.io/Free-Game-Dev-Assets/stack/2d-pixel-platformer/), [2D top-down](https://tmhsdigital.github.io/Free-Game-Dev-Assets/stack/2d-top-down-pixel/), [3D arena in Godot](https://tmhsdigital.github.io/Free-Game-Dev-Assets/stack/3d-low-poly-arena-godot/), [third-person in Unreal](https://tmhsdigital.github.io/Free-Game-Dev-Assets/stack/3d-third-person-unreal/), [destruction](https://tmhsdigital.github.io/Free-Game-Dev-Assets/stack/first-person-destruction/), [mobile puzzle](https://tmhsdigital.github.io/Free-Game-Dev-Assets/stack/mobile-puzzle/), or a [game jam](https://tmhsdigital.github.io/Free-Game-Dev-Assets/stack/jam-2d-no-credit/).
+- **Pick between lookalikes.** [Side-by-side guides](catalog/README.md#pick-by-the-job) compare tilesets, icon sets, rigged characters, game music and more.
+- **Just want something safe?** The [safe first picks](https://tmhsdigital.github.io/Free-Game-Dev-Assets/#starters) are the sources we're surest of.
+- **Before you ship,** read [what each license allows and owes](docs/licenses.md) and the [sources to avoid](docs/high-risk.md).
+
+<h2 align="center"><a id="how-it-stays-accurate"></a>How licenses are checked</h2>
+
+1. **Read and quote.** Someone opens the page where the license is stated, copies the words that matter into the entry, and writes down the date.
+2. **Check.** Every push and pull request runs a validator. It refuses a "read on" date with no quote behind it, a license name it doesn't know, and counts that don't match the catalog.
+3. **Read again.** A weekly job looks for dead links. Each month the oldest readings come up for another look, about a fifth of the catalog at a time.
+
+When a source doesn't say something plainly, the entry says `unknown` instead of guessing.
+
+<h3 align="center"><a id="reading-an-entry"></a>What the labels mean</h3>
+
+<div align="center">
+
+| Label | Meaning |
+| :--- | :--- |
+| `active` | The license was read at the source and quoted, with a date |
+| `needs-review` | Useful, but a question is still open. The entry says which |
+| `per-item` | Every file on that site has its own license. The entry says how to read it |
+| `deprecated` | Kept for history, and hidden on the site unless you turn it on |
+
+</div>
+
+<p align="center">More on <a href="docs/entry-format.md">reading an entry</a>, <a href="docs/method.md">the method</a>, <a href="docs/review-ledger.md">every correction so far</a>, and <a href="https://tmhsdigital.github.io/Free-Game-Dev-Assets/freshness/">when each license was last read</a>.</p>
 
 > [!NOTE]
-> This is our reading of each licence, not legal advice. Licences change: check the source's own
-> terms before you ship.
+> This is our reading of each license, not legal advice. Licenses change, so check the source's own terms before you ship.
 
-## A few of the sources
+<h2 align="center"><a id="for-agents-and-scripts"></a>Use the data</h2>
 
-The publishers most projects start from.
+The whole catalog is open data under CC0, rebuilt on every deploy. Copy it, bundle it, build on it.
 
-<table>
-  <tr>
-    <td align="center" valign="top" width="25%">
-      <a href="catalog/3d/kenney.md"><img src="docs/images/readme/kenney-3d.png" alt="Kenney modular low-poly city" width="220" /></a><br />
-      <b><a href="catalog/3d/kenney.md">Kenney</a></b><br />
-      <sub>CC0 · modular 3D</sub>
-    </td>
-    <td align="center" valign="top" width="25%">
-      <a href="catalog/3d/quaternius.md"><img src="docs/images/readme/quaternius-downtown.jpg" alt="Quaternius Downtown City MegaKit" width="220" /></a><br />
-      <b><a href="catalog/3d/quaternius.md">Quaternius</a></b><br />
-      <sub>CC0 · rigged kits</sub>
-    </td>
-    <td align="center" valign="top" width="25%">
-      <a href="catalog/3d/kaykit.md"><img src="docs/images/readme/kaykit-characters.png" alt="KayKit adventurer and robot characters" width="220" /></a><br />
-      <b><a href="catalog/3d/kaykit.md">KayKit</a></b><br />
-      <sub>CC0 · atlas characters</sub>
-    </td>
-    <td align="center" valign="top" width="25%">
-      <a href="catalog/environment/poly-haven.md"><img src="docs/images/readme/polyhaven-hdri.png" alt="Poly Haven HDRI with lighting spheres" width="220" /></a><br />
-      <b><a href="catalog/environment/poly-haven.md">Poly Haven</a></b><br />
-      <sub>CC0 · HDRI and PBR</sub>
-    </td>
-  </tr>
-</table>
+<div align="center">
 
-<sub>Publisher promotional stills (CC0 or SIL OFL), shown here as documentation only. The packs themselves stay on the source sites.</sub>
-
-## Starter stacks
-
-Pick the kind of game you're making and get one source per need, plus a summary of what the
-whole set owes. Each stack is a page on the site.
-
-| Make a… | What you get |
+| File | What it's for |
 | :--- | :--- |
-| [**2D pixel platformer**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/stack/2d-pixel-platformer/) | A side-scrolling pixel-art platformer you intend to sell |
-| [**2D top-down pixel game**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/stack/2d-top-down-pixel/) | An adventure or RPG with menus, controller prompts and a terminal-style font |
-| [**3D low-poly arena in Godot**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/stack/3d-low-poly-arena-godot/) | Rigged, animated characters and impact sounds, built in Godot 4 |
-| [**3D third-person in Unreal Engine 5**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/stack/3d-third-person-unreal/) | Motion-matched animation, dialogue, quests and save games, built in UE5 |
-| [**First-person destruction**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/stack/first-person-destruction/) | Debris materials, industrial props and ambience for a game about breaking things |
-| [**Mobile puzzle**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/stack/mobile-puzzle/) | A casual match-3 or board-style game for phones |
+| [`data.json`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/data.json) | Every entry and field |
+| [`catalog.csv`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/catalog.csv) | One row per entry, for spreadsheets |
+| [`plugin-feed.json`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/plugin-feed.json) | A slim [feed for editor plugins](docs/data.md#plugin-feed), with engine fit worked out |
+| [`feed.xml`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/feed.xml) | Atom feed of new sources |
+| [`reverified.xml`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/reverified.xml) | Atom feed of licenses read again |
+| [`llms.txt`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/llms.txt) | A short map of the site for language models |
 
-Want something that works today without thinking about it? The site's
-[safe first picks](https://tmhsdigital.github.io/Free-Game-Dev-Assets/#starters) are the
-highest-confidence sources, with the licence shown so you can see which ones still want a credit.
+</div>
 
-## Pick by the job
+Search from a terminal with Node 22 or newer, nothing to install:
 
-Most sources in a category share a licence, so the licence rarely tells you which one to use.
-These guides compare sources that look interchangeable and aren't. Several are measured from the
-files themselves, not the store pages.
+```sh
+npx github:TMHSDigital/Free-Game-Dev-Assets search "dungeon tiles" --no-attribution
+```
 
-| You're choosing | Guide |
-| :--- | :--- |
-| A pixel tileset, by grid size and projection | [2D: Choosing a pixel tileset](catalog/2d/README.md#choosing-a-pixel-tileset) |
-| An icon set, and which two carry obligations | [2D: Choosing an icon set](catalog/2d/README.md#choosing-an-icon-set) |
-| Kenney, KayKit or Quaternius | [3D: measured comparison of scale, triangles and rigs](catalog/3d/README.md#choosing-between-kenney-kaykit-and-quaternius) |
-| A PBR texture library you can redistribute | [3D: Choosing a PBR texture source](catalog/3d/README.md#choosing-a-pbr-texture-source) |
-| A rigged character, and whether its animations will transfer | [Characters: Choosing a rigged character source](catalog/characters/README.md#choosing-a-rigged-character-source) |
-| A pixel font, including CJK | [Fonts: Choosing a pixel font](catalog/fonts/README.md#choosing-a-pixel-font) |
-| Game music, and whether videos of your game will get claimed | [Audio: Choosing game music](catalog/audio/README.md#choosing-game-music) |
-| Sound effects, and what "no credit" still leaves you owing | [Audio: Choosing sound effects](catalog/audio/README.md#choosing-sound-effects) |
-| A Godot 4 add-on that still builds against your engine | [Tools: Godot 4 add-ons](catalog/tools/README.md#godot-4-add-ons) |
-| Between two tools that do the same job | [Tools: near-duplicates](catalog/tools/README.md#choosing-between-near-duplicates) |
+[`docs/data.md`](docs/data.md) covers every field, the command line, `jq` and pandas examples, and how to cite the catalog. To pin a version, use a [release](https://github.com/TMHSDigital/Free-Game-Dev-Assets/releases).
 
-Before you mix packs into a commercial build, read [`docs/licenses.md`](docs/licenses.md): what
-each licence allows and owes, with a short version at the top. There are also guides on
-[fonts](docs/fonts.md), [geodata](docs/geodata.md), [video licences in games](docs/game-vs-video-licensing.md),
-[provenance](docs/provenance.md), [sources to avoid](docs/high-risk.md),
-[shipping on stores](docs/shipping.md), [AI-generated assets](docs/ai-assets.md),
-[FiveM](docs/fivem.md) and the [review rubric](docs/trust-score.md).
+<details>
+<summary>Connect an AI assistant (MCP server)</summary>
+<br>
 
-## Browse the catalog
+The server has four tools: `search_assets`, `get_asset`, `check_license` and `list_stacks`. Add this to your client's configuration:
 
-The [site](https://tmhsdigital.github.io/Free-Game-Dev-Assets/) searches all 479 entries and
-filters them by category, licence, format, engine, commercial use, credit, review status, 2D
-camera view and how recently the licence was read. Keep the ones you're weighing on a shortlist and
-download a `CREDITS.md` for them. Every filtered view and every entry has its own URL, so you can
-send someone exactly what you're looking at. Press `?` on the site for the keyboard shortcuts.
+```json
+{ "mcpServers": { "free-game-dev-assets": { "command": "npx", "args": ["-y", "github:TMHSDigital/Free-Game-Dev-Assets", "mcp"] } } }
+```
 
-| Category | Entries | Focus | Index |
-| :--- | ---: | :--- | :--- |
-| **3D** | 81 | Models, scans, PBR textures and materials | [`catalog/3d/`](catalog/3d/) |
-| **Tools** | 145 | Editors, pipeline, TTS, Godot add-ons | [`catalog/tools/`](catalog/tools/) |
-| **2D** | 77 | Sprites, tilesets, UI and HUD, icons, palettes | [`catalog/2d/`](catalog/2d/) |
-| **Audio** | 43 | SFX, music, foley, impulse responses | [`catalog/audio/`](catalog/audio/) |
-| **Characters** | 31 | Rigged packs, generators, modular humanoids | [`catalog/characters/`](catalog/characters/) |
-| **Fonts** | 25 | OFL and commercial-ok typefaces, CJK | [`catalog/fonts/`](catalog/fonts/) |
-| **Environment** | 20 | HDRI, terrain DEMs, geodata | [`catalog/environment/`](catalog/environment/) |
-| **Shaders & VFX** | 19 | Shaders, particle and FX resources | [`catalog/shaders-vfx/`](catalog/shaders-vfx/) |
-| **Animation** | 18 | Motion capture and character clips | [`catalog/animation/`](catalog/animation/) |
-| **Video** | 20 | Stock footage, archival clips | [`catalog/video/`](catalog/video/) |
+</details>
 
-### Reading an entry
+<h3 align="center"><a id="engines"></a>In your engine</h3>
 
-Each source is one Markdown file: frontmatter for the facts, notes on what it's good for and what
-the catch is, and a dated **Evidence** section quoting the licence page.
+- **Godot:** the [Free Game Dev Assets plugin](https://github.com/TMHSDigital/free-game-dev-assets-godot) (MIT, Godot 4.3 or later) puts the catalog in an editor dock and writes a `CREDITS.md` for what your project uses. We make it too, and [its entry](catalog/tools/free-game-dev-assets-godot.md) follows the same rules as any other. For other add-ons, see the [Godot 4 shortlist](docs/godot-budget-stack.md) and the [maintenance table](catalog/tools/README.md#godot-4-add-ons).
+- **Unreal Engine:** read the [Unreal licensing guide](docs/unreal.md) first. Epic's license forbids combining the engine with GPL, LGPL or CC-BY-SA material, and some content is marked **UE only**.
 
-- `active`: the licence was read and quoted
-- `needs-review`: a question is still open, and the entry says which
-- `per-item`: an aggregator whose licence is set per file
-- `deprecated`: kept for history
+<h2 align="center"><a id="contributing"></a>Add a source</h2>
 
-When a source doesn't say plainly, the entry says `unknown` and `needs-review` rather than guess.
-Every field is explained in [`docs/entry-format.md`](docs/entry-format.md), and
-[`docs/method.md`](docs/method.md) covers how each licence is read and what an entry promises.
+No code needed: [suggest a source](https://github.com/TMHSDigital/Free-Game-Dev-Assets/issues/new?template=new-source.yml) or [correct an entry](https://github.com/TMHSDigital/Free-Game-Dev-Assets/issues/new?template=correction.yml) with a form. To write the entry yourself:
 
-## For agents and scripts
+1. Run `npm run new-entry -- <category> <id>`. It fills in the template and dates it.
+2. Read the license at the source and quote it, with the date, under Evidence.
+3. Add a row to the category's `README.md`, then run `npm run counts`. It updates every count, including the ones on this page.
+4. Run `npm test && npm run validate`, then open a pull request.
 
-The whole catalog is open data (CC0), rebuilt on every deploy:
+[CONTRIBUTING.md](CONTRIBUTING.md) has the full checklist and what belongs here. If you publish something we list, [this page is for you](docs/for-publishers.md): it says what we record and how to correct it or remove its preview. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-- [`data.json`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/data.json): every entry and field
-- [`catalog.csv`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/catalog.csv): one row per entry, with its credit line
-- [`llms.txt`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/llms.txt): a short map of the site for language models
-- Atom feeds of [new sources](https://tmhsdigital.github.io/Free-Game-Dev-Assets/feed.xml) and [re-verified licences](https://tmhsdigital.github.io/Free-Game-Dev-Assets/reverified.xml)
-- A CLI: `npx github:TMHSDigital/Free-Game-Dev-Assets search "pixel font" --license cc0`
-- An MCP server with `search_assets`, `get_asset`, `check_license` and `list_stacks`, no clone needed:
+<h2 align="center">Thanks</h2>
 
-  ```json
-  { "mcpServers": { "free-game-dev-assets": { "command": "npx", "args": ["-y", "github:TMHSDigital/Free-Game-Dev-Assets", "mcp"] } } }
-  ```
+<p align="center">To everyone who added a source, fixed a license or improved the site:</p>
 
-Pin a version from [Releases](https://github.com/TMHSDigital/Free-Game-Dev-Assets/releases).
-[`docs/data.md`](docs/data.md) has the field reference, `jq` and pandas examples, and how to cite
-the catalog (`CITATION.cff`).
+<!-- contributors:start (written by npm run contributors) -->
+<p align="center">
+<a href="https://github.com/jaydenhertz"><img src="https://github.com/jaydenhertz.png?size=80" width="40" height="40" alt="jaydenhertz" title="jaydenhertz"></a>
+<a href="https://github.com/Imhamza86"><img src="https://github.com/Imhamza86.png?size=80" width="40" height="40" alt="Imhamza86" title="Imhamza86"></a>
+<a href="https://github.com/caicai-code-maker"><img src="https://github.com/caicai-code-maker.png?size=80" width="40" height="40" alt="caicai-code-maker" title="caicai-code-maker"></a>
+<a href="https://github.com/onefreeman1337"><img src="https://github.com/onefreeman1337.png?size=80" width="40" height="40" alt="onefreeman1337" title="onefreeman1337"></a>
+<a href="https://github.com/mattzornow"><img src="https://github.com/mattzornow.png?size=80" width="40" height="40" alt="mattzornow" title="mattzornow"></a>
+<a href="https://github.com/bap0eight"><img src="https://github.com/bap0eight.png?size=80" width="40" height="40" alt="bap0eight" title="bap0eight"></a>
+<a href="https://github.com/BigShadex"><img src="https://github.com/BigShadex.png?size=80" width="40" height="40" alt="BigShadex" title="BigShadex"></a>
+<a href="https://github.com/blazze-dev"><img src="https://github.com/blazze-dev.png?size=80" width="40" height="40" alt="blazze-dev" title="blazze-dev"></a>
+<a href="https://github.com/flipcyde101"><img src="https://github.com/flipcyde101.png?size=80" width="40" height="40" alt="flipcyde101" title="flipcyde101"></a>
+<a href="https://github.com/Gatyh"><img src="https://github.com/Gatyh.png?size=80" width="40" height="40" alt="Gatyh" title="Gatyh"></a>
+<a href="https://github.com/chenxiaokeng666-prog"><img src="https://github.com/chenxiaokeng666-prog.png?size=80" width="40" height="40" alt="chenxiaokeng666-prog" title="chenxiaokeng666-prog"></a>
+<a href="https://github.com/jay23606"><img src="https://github.com/jay23606.png?size=80" width="40" height="40" alt="jay23606" title="jay23606"></a>
+<a href="https://github.com/Nelmad"><img src="https://github.com/Nelmad.png?size=80" width="40" height="40" alt="Nelmad" title="Nelmad"></a>
+<a href="https://github.com/royalr"><img src="https://github.com/royalr.png?size=80" width="40" height="40" alt="royalr" title="royalr"></a>
+<a href="https://github.com/s1reyash"><img src="https://github.com/s1reyash.png?size=80" width="40" height="40" alt="s1reyash" title="s1reyash"></a>
+<a href="https://github.com/Sonike"><img src="https://github.com/Sonike.png?size=80" width="40" height="40" alt="Sonike" title="Sonike"></a>
+<a href="https://github.com/TaroSchenker"><img src="https://github.com/TaroSchenker.png?size=80" width="40" height="40" alt="TaroSchenker" title="TaroSchenker"></a>
+<a href="https://github.com/dongan-beta"><img src="https://github.com/dongan-beta.png?size=80" width="40" height="40" alt="dongan-beta" title="dongan-beta"></a>
+<a href="https://github.com/vikram17dp"><img src="https://github.com/vikram17dp.png?size=80" width="40" height="40" alt="vikram17dp" title="vikram17dp"></a>
+<a href="https://github.com/arpitgoswami"><img src="https://github.com/arpitgoswami.png?size=80" width="40" height="40" alt="arpitgoswami" title="arpitgoswami"></a>
+<a href="https://github.com/carrabre"><img src="https://github.com/carrabre.png?size=80" width="40" height="40" alt="carrabre" title="carrabre"></a>
+<a href="https://github.com/crtforge"><img src="https://github.com/crtforge.png?size=80" width="40" height="40" alt="crtforge" title="crtforge"></a>
+<a href="https://github.com/flreey"><img src="https://github.com/flreey.png?size=80" width="40" height="40" alt="flreey" title="flreey"></a>
+<a href="https://github.com/hudijiang"><img src="https://github.com/hudijiang.png?size=80" width="40" height="40" alt="hudijiang" title="hudijiang"></a>
+<a href="https://github.com/iyazici00"><img src="https://github.com/iyazici00.png?size=80" width="40" height="40" alt="iyazici00" title="iyazici00"></a>
+<a href="https://github.com/kokusaitomita-blip"><img src="https://github.com/kokusaitomita-blip.png?size=80" width="40" height="40" alt="kokusaitomita-blip" title="kokusaitomita-blip"></a>
+<a href="https://github.com/ktwu1997"><img src="https://github.com/ktwu1997.png?size=80" width="40" height="40" alt="ktwu1997" title="ktwu1997"></a>
+<a href="https://github.com/vfseanm"><img src="https://github.com/vfseanm.png?size=80" width="40" height="40" alt="vfseanm" title="vfseanm"></a>
+<a href="https://github.com/SecondWindMC"><img src="https://github.com/SecondWindMC.png?size=80" width="40" height="40" alt="SecondWindMC" title="SecondWindMC"></a>
+</p>
+<!-- contributors:end -->
 
-## Engines
+<p align="center">See <a href="https://github.com/TMHSDigital/Free-Game-Dev-Assets/graphs/contributors">all contributors</a>. Thanks also to everyone who <a href="https://github.com/TMHSDigital/Free-Game-Dev-Assets/issues?q=is%3Aissue">opened an issue</a>, and to <a href="https://github.com/ellisonleao/magictools">magictools</a>, where many of the tool entries started.</p>
 
-**Godot.** [Free Game Dev Assets for Godot](https://github.com/TMHSDigital/free-game-dev-assets-godot)
-(MIT, Godot 4.3+) puts this catalog in an editor dock: search and filter with the licence on every
-row, copy credit lines, and export a `CREDITS.md` for what your project uses. It reads
-[`plugin-feed.json`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/plugin-feed.json) at most
-once a day and never downloads assets. It's made by this catalog's maintainers, and
-[its entry](catalog/tools/free-game-dev-assets-godot.md) is held to the same rules as any other.
-For add-ons, see the [Godot 4 shortlist](docs/godot-budget-stack.md) and check the
-[maintenance table](catalog/tools/README.md#godot-4-add-ons) before you adopt one.
+<h2 align="center">Support</h2>
 
-**Unreal Engine.** Epic samples, Megascans starter content and UE5 plugins carry the engine range
-each source states, and a **UE only** badge where Epic restricts the licence. Read
-[`docs/unreal.md`](docs/unreal.md) first: the Unreal Engine EULA forbids combining the engine with
-GPL, LGPL or CC-BY-SA material.
+If the catalog saves you time, you can [sponsor TMHSDigital on GitHub](https://github.com/sponsors/TMHSDigital). It's entirely optional, and it never buys a place in the catalog.
 
-## How it stays accurate
+<details>
+<summary>Funding and independence</summary>
+<br>
 
-`node site/validate.mjs` runs on every push and fails the build rather than publish a broken
-catalog. Among other things, it checks that:
+Sponsorship pays for the upkeep that keeps the license records honest: the monthly re-reading and the weekly link check. No sponsor, publisher or vendor can pay for an entry's position, `featured` flag, `active` status, a stack pick, or a softer license summary, and entries are written and reviewed the same way whoever publishes them. If a publisher of a listed source sponsors the project, they're named in this section with their entries, and nothing on the entries themselves changes.
 
-- a `verified` date is never newer than the newest date in the entry's own Evidence, so nobody can
-  bump a date without a fresh quote to back it
-- every `license` value comes from the documented vocabulary, and its SPDX identifier agrees with it
-- an attribution licence marked "no attribution" states the publisher's waiver
-- category indexes, counts and the badge above match the catalog
-- no third-party asset files are committed; the only publisher images are resized previews in
-  `site/public/thumbs/` and `docs/images/readme/`, and each thumbnail must pass the preview licence gate
+</details>
 
-The checks are tested against known-bad fixtures in [`site/checks.test.mjs`](site/checks.test.mjs).
-Every review pass and every correction it made is in [`docs/review-ledger.md`](docs/review-ledger.md),
-and the site's [licence freshness page](https://tmhsdigital.github.io/Free-Game-Dev-Assets/freshness/)
-lists when each licence was last read, oldest first.
+<h2 align="center"><a id="license"></a><a id="privacy"></a>License and privacy</h2>
 
-## Contributing
+The catalog's data and documentation are in the public domain under [CC0 1.0](LICENSE), and [contributions](CONTRIBUTING.md#licence-of-contributions) are too. The assets we link to keep their own licenses.
 
-New sources, licence corrections, dead links and clearer notes are all welcome.
+The site counts page views, empty searches and filters used, without cookies or anything that identifies you. [What it counts, in full](docs/privacy.md).
 
-1. Start an entry with `npm run new-entry -- <category> <id>`. It copies the template, sets the id
-   and date, and starts the entry as `needs-review`.
-2. Read the licence at the source and quote it, with the date, in the entry's Evidence section.
-3. Add a row for it to the category's `README.md`, then run `npm run counts` to update every count.
-4. Run `npm test && npm run validate` (quick), then open a pull request. CI also runs the full build.
-
-[`CONTRIBUTING.md`](CONTRIBUTING.md) has the full checklist, how to verify a licence, local
-commands and the repository layout. If you publish a source listed here,
-[`docs/for-publishers.md`](docs/for-publishers.md) says what's recorded about it and how to
-correct it or remove its preview. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
-
-**In scope:** free asset libraries, packs and aggregators with a clear free tier; tools for making
-or processing game assets; sources you can use in commercial games when their terms allow.
-**Out of scope:** rehosting or mirroring third-party files, paid-only marketplaces with no real
-free content, and guessing licences.
-
-## Privacy
-
-The site counts usage with [GoatCounter](https://www.goatcounter.com/), so we can see which
-searches find nothing and add what's missing. It sends the page path, title and referrer on each
-page view, plus two kinds of named event from the catalog: a search that found no results (the
-query, lowercased and cut to 40 characters) and the set of filters used. The counter sets no cookies,
-uses no local storage and has no identifiers, and its script is served from this site. The site
-itself keeps your shortlist, theme and view choice in your browser's local storage and sends them
-nowhere. Nothing is sent
-when the browser has Do Not Track or Global Privacy Control turned on, or when the site runs
-locally. Repeat views within a few hours are counted once; GoatCounter does that on its server
-without cookies. The [usage stats](https://tmhs.goatcounter.com/) are public. The code is
-[`site/public/count.js`](site/public/count.js).
-
-## Support
-
-If the catalog saves you time, you can [sponsor TMHSDigital on GitHub](https://github.com/sponsors/TMHSDigital). Entirely optional.
-
-**Funding and independence.** Sponsorship pays for the upkeep that keeps the licence records
-honest: the monthly re-verify batch (about a fifth of the catalog's licence pages re-read by hand each month) and the weekly link
-check. It never buys anything in the catalog. No sponsor, publisher or vendor can pay for an entry's
-position, `featured` flag, `active` status, a stack pick, or a softer licence summary, and entries
-are written and reviewed the same way whoever publishes them. If a publisher of a listed source
-sponsors the project, they're named in this section with their entries, and nothing on the entries
-themselves changes.
-
-## License
-
-Catalog metadata and documentation in this repository are dedicated to the public domain under
-[CC0 1.0 Universal](LICENSE). Third-party assets linked from the catalog keep their original
-licences: check the terms on the source site before use. Contributions are dedicated the same way;
-see [Licence of contributions](CONTRIBUTING.md#licence-of-contributions).
+The banner shows CC0 art by [Kenney](https://kenney.nl) ([Tiny Town](catalog/2d/kenney-tiny-town.md), [Castle Kit](catalog/3d/kenney-castle-kit.md)), [LuizMelo](catalog/2d/luizmelo-martial-hero.md), [Quaternius](catalog/3d/quaternius-stylized-nature-megakit.md), [GGBotNet](catalog/3d/ggbotnet-psx-cars.md) and [Open Peeps](catalog/2d/openpeeps.md). None of them asks for credit; here it is anyway.

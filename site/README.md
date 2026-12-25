@@ -198,13 +198,29 @@ with `node site/reverify-batch.mjs` (`npm run reverify`).
 
 `docs/images/readme/og-card.png` is a 1200x630 screenshot of this site's first screen.
 `build.mjs` copies it into `dist` and emits the `og:image` and `twitter:image` tags. The
-README shows it too, and the hero states the entry count, so it is retaken whenever the
+README shows it to readers who ask for reduced motion, and the hero states the entry count, so it is retaken whenever the
 home page can change. `.github/workflows/og-card.yml` runs after each push to main that
 touches `catalog/`, `docs/`, `site/` or the top-level Markdown: it builds the site, captures
-the top 1200x630 of the home page in light mode with no scrollbar (`site/og-card.mjs`,
+the top 1200x630 of the home page in its default dark theme with no scrollbar (`site/og-card.mjs`,
 headless Chrome), commits the PNG to main only when it differs, and redeploys Pages so the
 `og:image` matches. To retake it by hand: `npm run build && npm run og-card` (set
 `CHROME_PATH` if Chrome, Chromium or Edge is not found).
+
+## README pictures and contributors
+
+The top of the main README is made of files in `docs/images/readme/`, each in a light, dark,
+light-phone and dark-phone version that `<picture>` picks from:
+
+- `banner-*.webp`: the title beside six CC0 packs and one license quote. `npm run readme-art -- --only banner`
+  redraws it from the committed thumbnails, and stops if a pack is no longer an active CC0 entry or
+  the quote is no longer in its Evidence. It states no count, so new entries never make it stale.
+- `search-*.webp`: a search typed into the live site. `npm run readme-art -- --only clip` records it
+  again (needs ffmpeg); change the date in the README caption when you do.
+
+The README's numbers come from `npm run counts` and are checked by `npm run validate`, which also
+checks the README's HTML links and pictures. `npm run contributors` rewrites the pictures between the
+`contributors:start` and `contributors:end` comments from GitHub's contributor list. The empty
+`<a id="...">` tags in the README's headings keep links to older section names working: leave them in.
 
 ## Commands
 

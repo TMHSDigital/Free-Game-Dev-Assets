@@ -23,6 +23,21 @@ export function syncReadme(text, counts, total) {
     .replace(/searches all \d+ entries/g, `searches all ${total} entries`);
 }
 
+const CONTRIBUTORS_RE = /(<!-- contributors:start[^>]*-->\n)[\s\S]*?(<!-- contributors:end -->)/;
+
+/** The README's contributor pictures, each linked to its GitHub profile. */
+export function contributorsBlock(logins) {
+  return logins
+    .map((l) => `<a href="https://github.com/${l}"><img src="https://github.com/${l}.png?size=80" width="40" height="40" alt="${l}" title="${l}"></a>`)
+    .join("\n");
+}
+
+/** README text with the contributor pictures between the markers replaced. */
+export function syncContributors(readme, logins) {
+  if (!CONTRIBUTORS_RE.test(readme)) throw new Error("README.md has no contributors:start and contributors:end comments");
+  return readme.replace(CONTRIBUTORS_RE, (_, start, end) => `${start}<p align="center">\n${contributorsBlock(logins)}\n</p>\n${end}`);
+}
+
 export const syncCatalogReadme = (text, counts) => syncTable(text, counts, "`CAT/`");
 
 export const syncConfig = (text, total) => text.replace(/("expectedEntryCount":\s*)\d+/, `$1${total}`);

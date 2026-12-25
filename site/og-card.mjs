@@ -11,13 +11,14 @@
  * this after each push to main that can change the home page, and commits
  * the result when it differs.
  */
-import { spawn, spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { cliArgs } from "./lib/cli.mjs";
-import { chromeArgs, chromeCandidates, OG_CARD_HEIGHT, OG_CARD_WIDTH, pngSize } from "./lib/og-card.mjs";
+import { findChrome } from "./lib/devtools.mjs";
+import { chromeArgs, OG_CARD_HEIGHT, OG_CARD_WIDTH, pngSize } from "./lib/og-card.mjs";
 import { OG_CARD_NAME } from "./lib/shared.mjs";
 import { createSiteServer } from "./serve.mjs";
 
@@ -25,18 +26,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
 const DIST = path.join(__dirname, "dist");
 const DEFAULT_OUT = path.join(ROOT, "docs", "images", "readme", OG_CARD_NAME);
-
-/** The first candidate that runs `--version`, or null. */
-function findChrome() {
-  for (const bin of chromeCandidates(process.platform, process.env)) {
-    if (path.isAbsolute(bin) && !fs.existsSync(bin)) continue;
-    // Chrome on Windows prints nothing for --version; existing is enough there.
-    if (process.platform === "win32") return bin;
-    const r = spawnSync(bin, ["--version"], { encoding: "utf8", timeout: 20000 });
-    if (r.status === 0) return bin;
-  }
-  return null;
-}
 
 /** Runs `bin` to completion (or kills it after `timeoutMs`); resolves `{ status, stderr }`. */
 function run(bin, args, timeoutMs) {

@@ -23,6 +23,8 @@
     "reverify": "node site/reverify-batch.mjs",
     "serve": "node site/serve.mjs",
     "og-card": "node site/og-card.mjs",
+    "readme-art": "node site/readme-art.mjs",
+    "contributors": "node site/contributors.mjs",
     "coverage": "node site/coverage.mjs",
     "entry-cards": "node site/entry-cards.mjs"
   }
