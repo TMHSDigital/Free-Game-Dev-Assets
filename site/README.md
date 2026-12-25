@@ -219,7 +219,8 @@ light-phone and dark-phone version that `<picture>` picks from:
 
 The README's numbers come from `npm run counts` and are checked by `npm run validate`, which also
 checks the README's HTML links and pictures. `npm run contributors` rewrites the pictures between the
-`contributors:start` and `contributors:end` comments from GitHub's contributor list. The empty
+`contributors:start` and `contributors:end` comments from GitHub's contributor list;
+`.github/workflows/contributors.yml` does it on the first of each month and commits only a change. The empty
 `<a id="...">` tags in the README's headings keep links to older section names working: leave them in.
 
 ## Commands

@@ -2,8 +2,9 @@
 /**
  * Rewrites the contributor pictures in README.md from GitHub's contributor
  * list: everyone with a commit on main except bots and the maintainer, most
- * commits first. Run it now and then: npm run contributors. Set GITHUB_TOKEN
- * if GitHub's anonymous limit is reached. The README also links GitHub's own
+ * commits first. Run
+ * monthly by .github/workflows/contributors.yml, or by hand with
+ * npm run contributors. Set GITHUB_TOKEN if GitHub's anonymous limit is reached. The README also links GitHub's own
  * page, which is always current, so CI does not check this block.
  */
 import fs from "node:fs";

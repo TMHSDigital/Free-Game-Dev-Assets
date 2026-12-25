@@ -1,0 +1,50 @@
+name: Update the contributor pictures
+
+# On the first of each month: rewrite the pictures under "Thanks" in README.md
+# from GitHub's contributor list (site/contributors.mjs), and commit to main
+# only when that block changed. Start it by hand from the Actions tab.
+on:
+  schedule:
+    - cron: "30 9 1 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: contributors
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # push the one-file commit; nothing else
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Rewrite the block
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node site/contributors.mjs
+
+      - name: Commit to main if it changed
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "Contributors unchanged."
+            exit 0
+          fi
+          # A push made with GITHUB_TOKEN starts no CI, so check here.
+          node site/validate.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "Update the contributor pictures"
+          git pull --rebase --quiet origin main
+          git push origin HEAD:main
