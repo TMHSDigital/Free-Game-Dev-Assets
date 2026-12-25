@@ -1842,6 +1842,28 @@ input:focus-visible,
   color: var(--accent);
 }
 
+.show-more-results {
+  display: block;
+  margin: 0.75rem auto 1.25rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.show-more-results[hidden] {
+  display: none;
+}
+
+.show-more-results:hover {
+  border-color: var(--control-line);
+  color: var(--accent);
+}
+
 .group-tools {
   margin-left: auto;
 }
