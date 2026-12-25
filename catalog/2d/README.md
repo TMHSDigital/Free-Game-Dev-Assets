@@ -129,6 +129,7 @@ two carry obligations the rest do not.
 | [honeyfield-free-cozy-farm-pixel-starter](honeyfield-free-cozy-farm-pixel-starter.md) | Honeyfield Free Cozy Farm Pixel Starter | CC0 | yes | needs-review |
 | [honeyfield-free-cozy-nature-sample](honeyfield-free-cozy-nature-sample.md) | Honeyfield Free Cozy Nature Sample | CC0 | yes | needs-review |
 | [honeyfield-free-market-festival-sample](honeyfield-free-market-festival-sample.md) | Honeyfield Free Market & Festival Sample | CC0 | yes | needs-review |
+| [csaf-cloud-and-rail-00-airship-sampler](csaf-cloud-and-rail-00-airship-sampler.md) | CSAF Cloud and Rail 00 Airship Sprite Sampler | custom | yes | needs-review |
 
 † Commercial OK with attribution + share-alike / GPL obligations on asset derivatives — see [`docs/high-risk.md`](../../docs/high-risk.md).  
 †† CC0 on SVG copyright; brand trademarks still apply — identify brands only.

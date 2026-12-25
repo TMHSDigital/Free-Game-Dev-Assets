@@ -6,7 +6,7 @@ One markdown file per source under a category folder. To add one, run `npm run n
 | --- | ---: | --- | --- |
 | 3D | 81 | [`3d/`](3d/) | Models, scans, PBR textures |
 | Tools | 145 | [`tools/`](tools/) | Editors, pipeline, TTS, Godot add-ons |
-| 2D | 76 | [`2d/`](2d/) | Sprites, UI, icons, palettes |
+| 2D | 77 | [`2d/`](2d/) | Sprites, UI, icons, palettes |
 | Audio | 43 | [`audio/`](audio/) | SFX, music, foley, IRs |
 | Characters | 31 | [`characters/`](characters/) | Generators & modular humanoids |
 | Fonts | 25 | [`fonts/`](fonts/) | OFL / commercial-ok type |
