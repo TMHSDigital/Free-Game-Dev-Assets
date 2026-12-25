@@ -38,7 +38,7 @@ source). Two feeds, so a re-verification sweep of old entries cannot bury the ne
 Every deploy publishes the whole catalog as
 [`data.json`](https://tmhsdigital.github.io/Free-Game-Dev-Assets/data.json), for scripts
 and tools that want the metadata without scraping the page. The page itself loads
-`data.js`, the same payload assigned to `window.__CATALOG__`.
+`data.js`, the same payload without each entry's `evidence`, assigned to `window.__CATALOG__`.
 
 - Top-level keys: `generatedAt`, `version` (the calendar tag of the day, `vYYYY.MM.DD`),
   `site`, `categories`, `guides`, `stacks` (id and title), `featured`, `stats` (counts: `total`, `active`,
