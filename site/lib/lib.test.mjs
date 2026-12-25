@@ -12,7 +12,7 @@ import {
   verifiedAge,
 } from "./shared.mjs";
 import { atomFeed, catalogCsv } from "./exports.mjs";
-import { batchEntries, nextBatchLimit } from "./rendering.mjs";
+import { batchEntries, displayOrder, nextBatchLimit } from "./rendering.mjs";
 
 let passed = 0;
 const failures = [];
@@ -3320,6 +3320,11 @@ await section("incremental catalog rendering", async () => {
   eq("render batch: source list is not mutated", entries.length, 125);
   eq("render batch: zero limit is empty", batchEntries(entries, 0).length, 0);
   eq("render batch: negative limit is empty", batchEntries(entries, -5).length, 0);
+  const mixed = [["a", "2d"], ["b", "3d"], ["c", "x"], ["d", "2d"], ["e", "3d"]].map(([id, category]) => ({ id, category }));
+  const ids = (list) => list.map((e) => e.id).join("");
+  eq("render batch: grouped, a batch follows the category order", ids(displayOrder(mixed, ["3d", "2d"])), "beadc");
+  eq("render batch: ungrouped, the order is kept", ids(displayOrder(mixed)), "abcde");
+  eq("render batch: ordering leaves the source list alone", ids(mixed), "abcde");
   eq("render batch: next batch advances by size", nextBatchLimit(60, 125, 60), 120);
   eq("render batch: final batch clamps to total", nextBatchLimit(120, 125, 60), 125);
   eq("render batch: completed list stays capped", nextBatchLimit(125, 125, 60), 125);

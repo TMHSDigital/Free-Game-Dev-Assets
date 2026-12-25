@@ -3,7 +3,7 @@ import { CARD_LIMIT, LIST_LIMIT, entryCardHtml, escapeHtml, groupHeadingHtml, gr
 import { chooseView as storeChosenView, readChosenView, readStoredView } from "./views.js";
 import { catalogCsv } from "./exports.js";
 import { isListed, PERSPECTIVES } from "./shared.mjs";
-import { batchEntries, nextBatchLimit } from "./rendering.mjs";
+import { batchEntries, displayOrder, nextBatchLimit } from "./rendering.mjs";
 
 (() => {
   const data = window.__CATALOG__;
@@ -339,23 +339,34 @@ import { batchEntries, nextBatchLimit } from "./rendering.mjs";
   const moreNodes = new Map();
   let flatHeading = null;
   let placedKey = null;
+  // A search or filter shows its first batch of cards; "Show more" under the
+  // grid adds the next one (#346).
   const RESULT_BATCH_SIZE = 60;
   let visibleLimit = RESULT_BATCH_SIZE;
+  // The view visibleLimit was counted for: another search or filter starts
+  // again at one batch, a Cards / List switch keeps what is open.
+  let limitView = null;
   let lastRanked = false;
   const showMoreButton = document.createElement("button");
   showMoreButton.type = "button";
   showMoreButton.className = "show-more-results";
   showMoreButton.hidden = true;
   showMoreButton.addEventListener("click", () => {
+    const shownCards = () => $$("#entry-grid .entry-card:not([hidden])");
+    const before = new Set(shownCards());
     visibleLimit = nextBatchLimit(visibleLimit, lastList.length, RESULT_BATCH_SIZE);
     placedKey = null;
     renderGrid({ list: lastList, ranked: lastRanked });
+    // Reading goes on at the first new card. The button moves below the new
+    // batch, and is gone after the last one.
+    const next = shownCards().find((el) => !before.has(el));
+    next?.querySelector("a.entry-link")?.focus({ preventScroll: true });
   });
 
   function adoptNodes() {
     const grid = $("#entry-grid");
     grid.insertAdjacentElement("afterend", showMoreButton);
-    for (const el of $(".entry-card", grid)) cardNodes.set(el.getAttribute("data-id"), el);
+    for (const el of $$(".entry-card", grid)) cardNodes.set(el.getAttribute("data-id"), el);
     for (const el of $$(".group-heading", grid)) headingNodes.set(el.getAttribute("data-cat"), el);
     for (const el of $$(".group-more", grid)) moreNodes.set(el.getAttribute("data-cat"), el);
     const tpl = document.createElement("template");
@@ -449,15 +460,18 @@ import { batchEntries, nextBatchLimit } from "./rendering.mjs";
     host.append("?");
   }
 
-  /** Puts every node in `order` (visible ones first), moving nothing already in place. */
+  /** Puts every node in `order`, moving nothing already in place. `replace` also drops the nodes not in it. */
   function placeNodes(order, { replace = false } = {}) {
     const grid = $("#entry-grid");
+    const current = grid.children;
+    if (order.length === current.length && order.every((n, i) => current[i] === n)) return;
+    // A card that was out of the page missed any shortlist change made
+    // meanwhile, so have shortlist.js read the buttons again.
+    if (order.some((n) => !n.isConnected)) announceRendered = true;
     if (replace) {
       grid.replaceChildren(...order);
       return;
     }
-    const current = grid.children;
-    if (order.length === current.length && order.every((n, i) => current[i] === n)) return;
     grid.append(...order);
   }
 
@@ -479,12 +493,14 @@ import { batchEntries, nextBatchLimit } from "./rendering.mjs";
 
     // The default page (no search, no filter) previews each category and
     // links to its page, as the prerender does. Any filter or search shows
-    // the whole matching set, so each of its cards must exist by then.
+    // the matching set a batch at a time, cut in the order the page shows it,
+    // so the next batch always lands below the last.
     const preview = group && !stateQuery(state, DEFAULTS);
-    const visibleList = preview ? list : batchEntries(list, visibleLimit);
-    $("#result-count").textContent = preview
-      ? `${list.length} of ${pool} sources shown`
-      : `${visibleList.length} of ${list.length} matching sources shown`;
+    const visibleList = preview ? list : batchEntries(displayOrder(list, group ? Object.keys(categoryLabels) : null), visibleLimit);
+    $("#result-count").textContent =
+      visibleList.length < list.length
+        ? `${list.length} of ${pool} sources match, first ${visibleList.length} shown`
+        : `${list.length} of ${pool} sources shown`;
     lastRanked = ranked;
     if (!preview) ensureNodes(visibleList);
     else ensurePreviewNodes(list);
@@ -515,7 +531,8 @@ import { batchEntries, nextBatchLimit } from "./rendering.mjs";
       placeNodes(order, { replace: ranked });
     }
 
-    const shown = new Set(visibleList.map((e) => e.id));
+    const shown = new Set(visibleList.filter((e) => !group || categoryLabels[e.category]).map((e) => e.id));
+    const visibleCats = new Set(visibleList.map((e) => e.category));
     const perCat = new Map();
     for (const e of list) {
       if (group && !categoryLabels[e.category]) continue;
@@ -550,7 +567,8 @@ import { batchEntries, nextBatchLimit } from "./rendering.mjs";
     }
     flatHeading.hidden = group || !list.length;
     for (const [cat, el] of headingNodes) {
-      const n = group ? perCat.get(cat) || 0 : 0;
+      // The count is the category's whole match; the heading waits for its first card.
+      const n = group && visibleCats.has(cat) ? perCat.get(cat) || 0 : 0;
       el.hidden = !n;
       if (n) el.querySelector(".group-n").textContent = String(n);
       el.setAttribute("data-view", viewNow(cat));
@@ -655,7 +673,12 @@ import { batchEntries, nextBatchLimit } from "./rendering.mjs";
 
   function apply({ push = false } = {}) {
     clearTimeout(searchTimer);
-    visibleLimit = RESULT_BATCH_SIZE;
+    const view = stateQuery(state, DEFAULTS);
+    if (view !== limitView) {
+      // Null only on the first render, which may bring back a saved limit.
+      if (limitView !== null) visibleLimit = RESULT_BATCH_SIZE;
+      limitView = view;
+    }
     const results = computeResults();
     lastList = results.list;
     syncCategoryChips(results);
@@ -677,11 +700,27 @@ import { batchEntries, nextBatchLimit } from "./rendering.mjs";
   // browser reloads this page instead of restoring it from its cache.
   const scrollKey = () => `fgda:scroll:${location.pathname}${location.search}`;
 
+  const limitKey = () => `fgda:shown:${location.pathname}${location.search}`;
+
   function rememberScroll() {
     try {
       sessionStorage.setItem(scrollKey(), String(Math.round(window.scrollY)));
+      sessionStorage.setItem(limitKey(), String(visibleLimit));
     } catch {
       // Storage can be unavailable; scrolling back is a convenience.
+    }
+  }
+
+  const cameBack = () => performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+
+  /** Before the first render: as many cards as were open, so the saved position exists again. */
+  function restoreLimit() {
+    try {
+      const saved = Number(sessionStorage.getItem(limitKey()));
+      sessionStorage.removeItem(limitKey());
+      if (cameBack() && saved > RESULT_BATCH_SIZE) visibleLimit = saved;
+    } catch {
+      // Storage can be unavailable; the first batch is shown.
     }
   }
 
@@ -695,8 +734,7 @@ import { batchEntries, nextBatchLimit } from "./rendering.mjs";
     }
     // Only Back and Forward return to a position. A link to the homepage
     // (the brand, the breadcrumb) is a new visit and starts where it asks.
-    const nav = performance.getEntriesByType("navigation")[0];
-    if (y !== null && nav && nav.type === "back_forward") {
+    if (y !== null && cameBack()) {
       requestAnimationFrame(() => window.scrollTo(0, Number(y)));
     }
   }
@@ -707,6 +745,7 @@ import { batchEntries, nextBatchLimit } from "./rendering.mjs";
     if (!e.persisted) return;
     try {
       sessionStorage.removeItem(scrollKey());
+      sessionStorage.removeItem(limitKey());
     } catch {
       // Nothing to clear.
     }
@@ -975,6 +1014,7 @@ import { batchEntries, nextBatchLimit } from "./rendering.mjs";
   bindControls();
   bindViewActions();
   syncControls();
+  restoreLimit();
   apply();
   restoreScroll();
 

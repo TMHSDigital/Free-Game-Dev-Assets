@@ -1855,6 +1855,10 @@ input:focus-visible,
   cursor: pointer;
 }
 
+.show-more-results[hidden] {
+  display: none;
+}
+
 .show-more-results:hover {
   border-color: var(--control-line);
   color: var(--accent);
