@@ -82,6 +82,7 @@ two carry obligations the rest do not.
 | [screaming-brain-studios](screaming-brain-studios.md) | Screaming Brain Studios iso tiles | CC0 | yes | active |
 | [gameart2d-freebies](gameart2d-freebies.md) | GameArt2D freebies | CC0 | yes | active |
 | [bit-bonanza](bit-bonanza.md) | Bit Bonanza | CC0 | yes | active |
+| [taros-tarot-card-data](taros-tarot-card-data.md) | Taro's Tarot Card Data | CC-BY-4.0 | yes | needs-review |
 | [urizen-onebit](urizen-onebit.md) | Urizen 1Bit | CC0 | yes | active |
 | [openpeeps](openpeeps.md) | Open Peeps | CC0 | yes | active |
 | [paleto-vol01](paleto-vol01.md) | Paleto Vol.01 | CC0 | yes | active |
