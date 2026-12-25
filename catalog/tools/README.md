@@ -56,6 +56,7 @@ desktop, [sim-daltonism](sim-daltonism.md) is a live lens on macOS and iOS,
 | [sfxr](sfxr.md) | sfxr | MIT | active |
 | [audacity](audacity.md) | Audacity | GPL-3.0-only | active |
 | [blender-cell-fracture](blender-cell-fracture.md) | Cell Fracture (Blender extension) | GPL-3.0-or-later | active |
+| [scene-inventory-csv](scene-inventory-csv.md) | Scene Inventory CSV (Blender extension) | GPL-3.0-or-later | needs-review |
 | [godot-engine](godot-engine.md) | Godot Engine | MIT | active |
 | [trenchbroom](trenchbroom.md) | TrenchBroom | GPL-3.0-or-later | active |
 | [ogmo-editor](ogmo-editor.md) | Ogmo Editor 3 | MIT | active |
@@ -126,6 +127,7 @@ desktop, [sim-daltonism](sim-daltonism.md) is a live lens on macOS and iOS,
 | [ezspritesheet](ezspritesheet.md) | EzSpriteSheet | GPL-3.0-only | needs-review |
 | [gdx-texture-packer-gui](gdx-texture-packer-gui.md) | GDX Texture Packer GUI | Apache-2.0 | active |
 | [spritesheet-dev](spritesheet-dev.md) | SpriteSheet.dev | custom | needs-review |
+| [spriteai-sheet-slicer](spriteai-sheet-slicer.md) | SpriteAI Sprite Sheet Slicer | custom | active |
 | [imagealpha](imagealpha.md) | ImageAlpha | GPL-2.0-only | active |
 | [pnggauntlet](pnggauntlet.md) | PNGGauntlet | custom | active |
 | [pngyu](pngyu.md) | Pngyu | BSD | needs-review |

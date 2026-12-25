@@ -94,6 +94,18 @@
   },
   "$defs": {
     "stringList": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "evidenceItem": {
+      "type": "object",
+      "description": "Either date, source and quote (and url when the source is linked), or text alone for a bullet written another way",
+      "additionalProperties": false,
+      "properties": {
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "YYYY-MM-DD the source was read" },
+        "source": { "type": "string", "minLength": 1, "description": "Where it was read, as the entry words it" },
+        "quote": { "type": "string", "minLength": 1, "description": "What it says; the source's own words are in quotation marks" },
+        "url": { "type": "string", "description": "The page the source part links to" },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    },
     "entryBase": {
       "type": "object",
       "required": [
@@ -123,6 +135,11 @@
         "path": { "type": "string" },
         "page": { "type": "string" },
         "summary": { "type": "string" },
+        "evidence": {
+          "type": "array",
+          "description": "The bullets of the entry's Evidence section, in file order (#355)",
+          "items": { "$ref": "#/$defs/evidenceItem" }
+        },
         "review": { "type": "string", "description": "needs-review entries: the open question (the Notes' - Review: line)" },
         "perItem": { "type": "string", "description": "per-item entries: how to read each item's licence (the Notes' - Per item: line)" },
         "thumb": {
