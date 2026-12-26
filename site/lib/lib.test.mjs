@@ -1973,8 +1973,8 @@ await section("local preview server", async () => {
     eq("serve: bad percent-encoding is refused", resolveRequest(root, "/%E0%A4%A"), null);
     // #231: a directory URL without its slash redirects, as on Pages.
     const { slashRedirect } = await import("../serve.mjs");
-    eq("serve: a directory without its slash redirects", slashRedirect(root, "/entry/a"), "/entry/a/");
-    eq("serve: the redirect keeps the query", slashRedirect(root, "/entry/a?q=1#x"), "/entry/a/?q=1#x");
+    eq("serve: a directory without its slash redirects", slashRedirect(root, "/entry/a"), "./a/");
+    eq("serve: the redirect keeps the query", slashRedirect(root, "/entry/a?q=1#x"), "./a/?q=1#x");
     eq("serve: a slash URL does not redirect", slashRedirect(root, "/entry/a/"), null);
     eq("serve: a file does not redirect", slashRedirect(root, "/data.json"), null);
     eq("serve: index.html itself does not redirect", slashRedirect(root, "/entry/a/index.html"), null);

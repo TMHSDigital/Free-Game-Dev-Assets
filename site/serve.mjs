@@ -80,7 +80,8 @@ export function slashRedirect(root, urlPath) {
   if (/\/index\.html$/i.test(pathname)) return null;
   const file = resolveRequest(root, pathname);
   if (!file || path.basename(file) !== "index.html") return null;
-  return `${pathname}/${cut === -1 ? "" : raw.slice(cut)}`;
+  // Relative to the page asked for ("./audit/"), so it can never name another host.
+  return `./${pathname.slice(pathname.lastIndexOf("/") + 1)}/${cut === -1 ? "" : raw.slice(cut)}`;
 }
 
 function send(req, res, status, file) {
