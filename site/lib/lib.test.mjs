@@ -1387,6 +1387,7 @@ eq("thumbs: preview url cannot override license", previewEligibility({ license: 
 eq("thumbs: preview none", previewEligibility({ license: "CC0", status: "active", url: "https://a.b/", preview: "none" }).reason, "preview: none");
 eq("thumbs: og:image property-first", imageUrlFromHtml('<meta property="og:image" content="https://i.x/a.png?w=1&amp;h=2">', "https://x/"), "https://i.x/a.png?w=1&h=2");
 eq("thumbs: og:image content-first", imageUrlFromHtml('<meta content="/img/a.jpg" property="og:image">', "https://x.y/p/"), "https://x.y/img/a.jpg");
+eq("thumbs: entities are decoded once", imageUrlFromHtml('<meta property="og:image" content="https://i.x/a.png?q=%&amp;quot;">'.replace("%", ""), "https://x/"), "https://i.x/a.png?q=&quot;");
 eq("thumbs: twitter fallback", imageUrlFromHtml('<meta name="twitter:image" content="https://i/t.png">', "https://x/"), "https://i/t.png");
 eq("thumbs: no image", imageUrlFromHtml("<html></html>", "https://x/"), null);
 eq("thumbs: shared hash dropped at three", [...sharedImageIds({ a: { hash: "h1" }, b: { hash: "h1" }, c: { hash: "h1" }, d: { hash: "h2" }, e: { hash: "h2" } })].sort().join(), "a,b,c");
@@ -2725,6 +2726,20 @@ await section("validateRepo fixture repos (#348)", async () => {
   fails("checkRepoFiles", () => {}, "symlink in the repository: catalog/audio/link.md", {
     listFiles: () => [{ rel: "catalog/audio/link.md", symlink: true }],
   });
+});
+
+/* the ids the catalog page's scripts look up (#350) ----------------------- */
+await section("page ids: app.js and shortlist.js find their elements (#350)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const read = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), "utf8");
+  // The header, with the search box, comes from shared.mjs.
+  const markup = read("index.html") + readFileSync(new URL("./shared.mjs", import.meta.url), "utf8");
+  const ids = new Set([...markup.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  for (const f of ["app.js", "shortlist.js"]) {
+    const wanted = [...read(f).matchAll(/(?:\$\$?\(\s*["'`]#|getElementById\(\s*["'`])([\w-]+)/g)].map((m) => m[1]);
+    eq(`page ids: ${f} looks some up`, wanted.length > 3, true);
+    eq(`page ids: ${f} asks for none that index.html lacks`, [...new Set(wanted)].filter((id) => !ids.has(id)).join(), "");
+  }
 });
 
 /* shortlist owes and view actions (#110) ----------------------------------- */

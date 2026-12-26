@@ -43,8 +43,8 @@ jobs:
           fi
 
       # The one check sequence (package.json "check"): lint, tests, validate,
-      # check-added, build. A step added there runs here with no YAML change.
-      - name: Lint, test, validate, check added dates, build
+      # check-added, build, browser tests (the runners have Chrome). A step added there runs here with no YAML change.
+      - name: Lint, test, validate, check added dates, build, test the page
         run: npm run check
 
       # Pull requests only: a table of every changed license field, old and
@@ -89,7 +89,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Lint, test, validate, check added dates, build
+      - name: Lint, test, validate, check added dates, build, test the page
         run: npm run check
 
   # Contributors run the scripts on Windows too (path separators, CRLF
@@ -110,5 +110,5 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      - name: Lint, test, validate, check added dates, build
+      - name: Lint, test, validate, check added dates, build, test the page
         run: npm run check

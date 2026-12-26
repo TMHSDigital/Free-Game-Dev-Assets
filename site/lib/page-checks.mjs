@@ -64,8 +64,8 @@ function fragmentOf(href) {
 export function checkPage(html, { file, kindOf, idsOf = null }) {
   const errors = [];
   const text = html
-    .replace(/<script[\s\S]*?<\/script>/g, " ")
-    .replace(/<style[\s\S]*?<\/style>/g, " ")
+    .replace(/<script[\s\S]*?<\/script[^>]*>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style[^>]*>/gi, " ")
     .replace(/<code>[\s\S]*?<\/code>/g, " ")
     .replace(/<[^>]+>/g, " ");
   for (const [re, what] of LEAKS) if (re.test(text)) errors.push(`${file}: leaked markdown (${what})`);

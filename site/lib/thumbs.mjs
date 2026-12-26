@@ -131,7 +131,8 @@ function attrsOf(tag) {
   return out;
 }
 
-const decodeEntities = (s) => s.replaceAll("&amp;", "&").replaceAll("&quot;", '"').replaceAll("&#39;", "'").replaceAll("&lt;", "<").replaceAll("&gt;", ">");
+// "&amp;" goes last, so "&amp;lt;" stays the text "&lt;".
+const decodeEntities = (s) => s.replaceAll("&quot;", '"').replaceAll("&#39;", "'").replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
 
 /** The page's og:image (then twitter:image), absolute, or null. */
 export function imageUrlFromHtml(html, pageUrl) {

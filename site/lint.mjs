@@ -61,7 +61,7 @@ export function unusedImports(text) {
   for (const m of src.matchAll(IMPORT_RE)) {
     for (const name of importedNames(m[1])) {
       // Not a property (`x.name`), but a spread (`...name`) counts.
-      const re = new RegExp(`(^|[^\\w$.]|\\.\\.\\.)${name.replace(/\$/g, "\\$")}(?![\\w$])`, "m");
+      const re = new RegExp(`(^|[^\\w$.]|\\.\\.\\.)${name.replace(/[$\\]/g, "\\$&")}(?![\\w$])`, "m");
       if (!re.test(body)) unused.push(name);
     }
   }

@@ -80,6 +80,7 @@ Every pull request, every push to `main` (before the site deploys) and every rel
 3. `npm run validate` (`site/validate.mjs`): every entry, link, count table and file against the checks.
 4. `npm run check-added` (`site/check-added.mjs`): no entry's `added` date is later than the file's first commit, following renames. It needs the full git history; CI fetches it, and a shallow clone of your own will fail this step.
 5. `npm run build` (`site/build.mjs`): renders every page and runs the page checks.
+6. `npm run test:page` (`site/page.test.mjs`): opens the built site in headless Chrome and tests search, filters, shared links and the shortlist with real clicks and typing; any script error fails it. It uses the Chrome, Chromium or Edge you have (`CHROME_PATH` picks one) and is skipped on a computer with none, but never in CI. `TEST_ONLY=<words>` works here too.
 
 A pull request also gets a table on its run's summary page listing every license field it changes, old and new, beside the entry's newest Evidence line (`site/pr-diff.mjs`). It is for the reviewer and never fails the run.
 

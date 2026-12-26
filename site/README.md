@@ -74,7 +74,7 @@ with the file and line, as does a relative link to a file that does not exist.
 
 The build also writes `llms.txt` (one line per entry) and `llms-full.txt` (with each
 entry's Notes) for AI assistants, and checks every generated page before it succeeds.
-Tests: `node site/lib/lib.test.mjs`.
+Tests: `node site/lib/lib.test.mjs`, and `npm run test:page` for the catalog page in a headless browser (after a build).
 
 ## Entry template, cards and list views
 
@@ -228,7 +228,7 @@ checks the README's HTML links and pictures. `npm run contributors` rewrites the
 ## Commands
 
 ```bash
-npm run check   # what CI runs: lint, tests, validate, check-added, build (see CONTRIBUTING.md, "What CI runs")
+npm run check   # what CI runs: lint, tests, validate, check-added, build, browser tests (see CONTRIBUTING.md, "What CI runs")
 npm run serve   # preview site/dist
 npm run links   # the link check, printed to the terminal
 npm run thumbs  # fetch and resize the previews that are due (needs ffmpeg or magick)
