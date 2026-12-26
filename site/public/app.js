@@ -14,7 +14,7 @@ import { batchEntries, displayOrder, nextBatchLimit } from "./rendering.mjs";
     note.className = "empty";
     note.textContent =
       "Catalog data failed to load, so search and filters are off. The list below is the full catalog as built.";
-    document.querySelector("#catalog .section-head")?.append(note);
+    document.querySelector("#catalog .results-bar").after(note);
     return;
   }
 
@@ -851,6 +851,7 @@ import { batchEntries, displayOrder, nextBatchLimit } from "./rendering.mjs";
       lastSearch = location.search;
       readUrl();
       syncControls();
+      openMoreIfSet();
       apply();
     });
 
@@ -966,9 +967,7 @@ import { batchEntries, displayOrder, nextBatchLimit } from "./rendering.mjs";
       toggle.focus();
     });
 
-    // A link or Back that sets one of the filters under "More filters"
-    // opens it, so what is narrowing the list is on screen.
-    if (activeFilterChips(state, DEFAULTS, CHOICE_LABELS).some((c) => MORE_FIELDS.has(c.key))) $(".more-filters").open = true;
+    openMoreIfSet();
 
     const top = $("#to-top");
     // Returns to the catalog's search and filters, which on small screens have
@@ -995,6 +994,11 @@ import { batchEntries, displayOrder, nextBatchLimit } from "./rendering.mjs";
       }
     });
 
+  }
+
+  /** A link or Back that sets a filter under "More filters" opens it, so what is narrowing the list is on screen. */
+  function openMoreIfSet() {
+    if (activeFilterChips(state, DEFAULTS, CHOICE_LABELS).some((c) => MORE_FIELDS.has(c.key))) $(".more-filters").open = true;
   }
 
   function syncControls() {
