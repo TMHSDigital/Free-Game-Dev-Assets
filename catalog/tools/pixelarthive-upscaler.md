@@ -13,7 +13,7 @@ formats: [PNG, GIF]
 delivery: [web-app]
 tags: [browser]
 added: 2026-11-17
-verified: 2026-11-17
+verified: 2026-12-26
 status: needs-review
 ---
 
@@ -34,3 +34,5 @@ Free, no-account browser tool that scales pixel art up or down without blur. Nea
 - Same page (2026-11-17): "PixelArtHive does not require attribution for using your results."
 - Same page (2026-11-17): "The tools are free to use and process images in your browser."
 - Live tool page (2026-11-17): "It uses fixed algorithms, not generative AI, so the same image and settings always give the same result."
+- Re-read [terms page](https://pixelarthive.com/terms) (2026-12-26): "You may use your results for personal or commercial projects, provided you have the necessary rights to the source material."; "PixelArtHive does not require attribution for using your results."
+- Re-read [tool page](https://pixelarthive.com/pixel-art-upscaler) (2026-12-26): "This upscaler uses fixed algorithms instead, so every output pixel comes from your file"

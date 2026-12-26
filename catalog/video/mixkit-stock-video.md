@@ -12,7 +12,7 @@ attribution_required: false
 formats: [MP4]
 tags: [stock, b-roll]
 added: 2026-09-23
-verified: 2026-10-04
+verified: 2026-12-26
 status: needs-review
 ---
 
@@ -41,6 +41,9 @@ Envato's free stock video, under the Mixkit Stock Video Free License. Commercial
 - Live `mixkit.co/license/` Stock Video Free License, read in a browser (2026-10-04): use list "YouTube videos, Social Media video posts, Online marketing ads, Educational purposes, Music videos, Commercial projects, Filmmaking"; "You're permitted to download, copy, modify, distribute, publicly perform and broadcast the Items. Your rights are non-exclusive, worldwide, sub-licensable and ongoing. Attribution is not required, however, we would appreciate it if you credit Mixkit where reasonably possible."
 - Same page, Sound Effects Free License (2026-10-04): use list includes "Video games"; "You're permitted to download, copy, modify, distribute and publicly perform the Sound Effect Items on any web or social media platform, in podcasts and in video games"
 - Same page, Stock Video Restricted License (2026-10-04): "Items under the Mixkit Stock Video Restricted License can be used in personal projects only."
+- Re-read [user terms](https://mixkit.co/terms/) (2026-12-26): "You must be 18 years of age or over to access and use Mixkit."
+- Re-read [license page](https://mixkit.co/license/), Stock Video Free License (2026-12-26): "Items under the Mixkit Stock Video Free License can be used in your commercial and non-commercial projects, for free."
+- Same license (2026-12-26): the list of uses still does not name games. Envato's Acceptable Use Policy page refused the request on this date and was not re-read
 
 ## Related
 

@@ -12,7 +12,7 @@ attribution_string: "Video by Vidsplay.com"
 formats: [MP4]
 tags: [stock, b-roll]
 added: 2026-10-04
-verified: 2026-10-04
+verified: 2026-12-26
 status: needs-review
 ---
 
@@ -35,6 +35,7 @@ Free stock video footage under a one-paragraph terms page: personal and commerci
 - Live [Terms of Use](https://www.vidsplay.com/terms/) (2026-10-04): "Stock video footage can be used for both personal and commercial projects for free!"
 - Same page (2026-10-04): "visibly add a credit link to Vidsplay.com"
 - Same page (2026-10-04): "NOT allowed to rent, license, sublicense, sell or redistribute our videos"
+- Re-read [terms page](https://www.vidsplay.com/terms/) (2026-12-26): "Stock video footage can be used for both personal and commercial projects for free!"; "Only requirement is that you visibly add a credit link to Vidsplay.com"
 
 ## Related
 

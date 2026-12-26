@@ -12,7 +12,7 @@ formats: [PNG]
 delivery: [desktop-app]
 tags: [png, lossy-png, pngquant, batch, windows, macos]
 added: 2026-09-30
-verified: 2026-10-04
+verified: 2026-12-26
 status: needs-review
 ---
 
@@ -35,6 +35,8 @@ Qt front end for pngquant by nukesaq88: drop a folder of PNGs, pick color count 
 - Live homepage `https://nukesaq88.github.io/Pngyu/` (2026-09-30): "Pngyu is Free Software released under the BSD License."
 - GitHub API (2026-09-30): `license` null (no license file detected)
 - Re-check (2026-10-04): GitHub API `license` still null, `pushed_at` 2026-01-25; README still reads "Pngyu itself is distributed under the BSD license."; a grep of the cloned repository outside the bundled pngquant for "BSD", "license", "copyright" and "redistribut" matched only that README section
+- Re-read [project page](https://nukesaq88.github.io/Pngyu/) (2026-12-26): "Pngyu is Free Software released under the BSD License."
+- Re-read [repository](https://github.com/nukesaq88/Pngyu) (2026-12-26): "the pre-built binaries include pngquant, which is licensed under GPL v3 or later"
 
 ## Related
 

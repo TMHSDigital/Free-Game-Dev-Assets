@@ -11,7 +11,7 @@ attribution_required: false
 formats: [WAV, MP3]
 tags: [loops, one-shots, api, ai-generated]
 added: 2026-10-26
-verified: 2026-11-03
+verified: 2026-12-26
 status: needs-review
 ---
 
@@ -37,6 +37,7 @@ Free library of sound effects, music loops, ambience, one-shots and vocal chops,
 - Same page, Restrictions 1 (2026-11-03): "You may not share, resell, sublicense, give away, or make available any Sound (or a substantially unmodified version of a Sound) as a standalone audio file, in a sample pack, loop library, sound kit, or any format where the Sound is offered for others to use as a production element. Shipping a Sound inside a game or app you make is fine."
 - Same page, Disclaimer of warranties (2026-11-03): "Sounds on soundza come from a range of sources"; "soundza makes no representation that whoever created, uploaded, or released it held the rights to do so, that it is free of copyright, trademark, or other third-party claims, or that it will not be claimed by a content identification system. Soundza does not indemnify you against any claim arising from your use of a Sound."
 - Same page, Term and termination (2026-11-03): "If soundza receives a third-party rights claim about a Sound, or believes a Sound may infringe third-party rights, it may ask you (for example, by email or on the Sound's page) to stop using that Sound."
+- Re-read [license page](https://soundza.com/license) (2026-12-26): "Shipping a Sound inside a game or app you make is fine."; "No attribution is required."; "You may not use sounds from soundza to train, fine-tune, or otherwise develop any AI or machine-learning system."
 
 ## Related
 

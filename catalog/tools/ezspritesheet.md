@@ -13,7 +13,7 @@ formats: [PNG]
 delivery: [desktop-app]
 tags: [spritesheet, webp, windows]
 added: 2026-09-30
-verified: 2026-10-04
+verified: 2026-12-26
 status: needs-review
 ---
 
@@ -36,6 +36,7 @@ Sprite sheet packer by z64me. Point it at a folder and it packs, trims, rotates,
 - Same file (2026-09-30): "Visibly attribute `EzSpriteSheet <z64.me>` in your product's credits."
 - Same file (2026-09-30): "A commercial license is available for those wishing to reuse or rebrand its code"
 - Live GitHub `LICENSE.md` re-read (2026-10-04): unchanged; "EzSpriteSheet is released under the GNU GPL3 license." and "If you use EzSpriteSheet to build something awesome, you agree to do the following:". GitHub API `license.spdx_id` "NOASSERTION", `pushed_at` 2026-06-11. A grep of the cloned repository for "GPL", "licen" and "later version" found the same "GNU GPL3" sentence in `README.md`, an About-dialog string in `src/gui/qt/mainwindow.cpp` ("Updates, support, license, and source code are available on my website"), and third-party headers in `dep/`; no "or later" or "only" anywhere
+- Re-read [repository and its license](https://github.com/z64me/EzSpriteSheet) (2026-12-26): "EzSpriteSheet is released under the GNU GPL3 license."; "Visibly attribute `EzSpriteSheet <z64.me>` in your product's credits."
 
 ## Related
 

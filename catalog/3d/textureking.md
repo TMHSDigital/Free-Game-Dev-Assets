@@ -12,7 +12,7 @@ attribution_required: false
 formats: [JPG]
 tags: [photos, concrete, rust, metal]
 added: 2026-09-30
-verified: 2026-10-04
+verified: 2026-12-26
 status: needs-review
 ---
 
@@ -36,6 +36,7 @@ Free stock photo textures (grunge, concrete, plaster, rust, wood, stone, metal a
 - Same page (2026-09-30): "You may not resell or redistribute the textures in any other way"
 - Same page (2026-09-30): "modified, unmodified, standalone or combined with another product without prior written (email) consent"
 - Live [Terms of Use](https://www.textureking.com/terms/) (2026-10-04): unchanged: "Our textures may be used for any commercial or personal use."; "You may not resell or redistribute the textures in any other way, modified, unmodified, standalone or combined with another product without prior written (email) consent from us."; "You may not place any of our textures, modified or unmodified, on a diskette, CD, website or any other medium and offer them for redistribution or resale in a fashion that would violate this license."; license questions go to a `mailto:info@reh3.com` link
+- Re-read [terms page](https://www.textureking.com/terms/) (2026-12-26): "Our textures may be used for any commercial or personal use."; "You may not resell or redistribute the textures in any other way"
 
 ## Related
 

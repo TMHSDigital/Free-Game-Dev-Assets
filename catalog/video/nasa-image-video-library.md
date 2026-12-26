@@ -13,7 +13,7 @@ attribution_string: "NASA"
 formats: [JPG, MP4, WAV, TIFF]
 tags: [government, space, audio]
 added: 2026-08-24
-verified: 2026-10-04
+verified: 2026-12-26
 status: needs-review
 ---
 
@@ -41,6 +41,7 @@ Searchable NASA stills, video, and audio (launch audio, mission clips, press kit
 - Same page (2026-10-04): "NASA occasionally uses copyright-protected material of third parties with permission on its website. Those images will be marked identified as copyright protected with the name of the copyright holder. NASA's use does not convey any rights to others to use the same material."
 - Same page, COMMERCIAL USE (2026-10-04): "NASA imagery can be generally used editorially within published works that are not promotional in nature."; "If the NASA material is to be used for commercial purposes, including advertisements, it must not explicitly or implicitly convey NASA's endorsement of commercial goods or services."
 - Same page, Media including Identifiable Persons (2026-10-04): "using the media for commercial purposes may infringe that person's right of privacy or publicity, and permission should be obtained from the person."
+- Re-read [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/) (2026-12-26): "generally are not subject to copyright in the United States"; "If the NASA material is to be used for commercial purposes, including advertisements, it must not explicitly or implicitly convey NASA’s endorsement of commercial goods or services."
 
 ## Related
 

@@ -10,7 +10,7 @@ attribution_required: unknown
 formats: [PNG]
 tags: [roguelike, dungeon, monsters]
 added: 2026-08-24
-verified: 2026-10-04
+verified: 2026-12-26
 status: needs-review
 maintenance: inactive
 grid_dimensions: 32x32
@@ -42,6 +42,7 @@ Thousands of 32x32 top-down tiles covering monsters, items, dungeon features, an
 - `README.md` in `crawl/tiles` via `gh api` (2026-10-04): "Many of those artist making these changes have signed off their copyright, returning these tiles to a license similar to \"public domain\", CC Zero"; "While every care possible has been taken to separate those tiles released into CC Zero from those who have not or can not be contacted, if you happen to see a tile incorrectly included in this export, please contact the maintainer"
 - `TILES_UNDER_UNKNOWN_LICENSE.md` (2026-10-04): "The following tiles (as of 2010) had unclear ownership and/or the original author was unable to be reached. They will be excluded from any release."
 - `ARTISTS.md` (2026-10-04): "the list of artists that gave approval in 2010 for their artwork to be released under CC:0. It is asserted that this covers any new art submitted to Crawl."; repository `releases/` holds `Ancient` and `Nov-2015`
+- Re-read [LICENSE](https://raw.githubusercontent.com/crawl/crawl/master/LICENSE) (2026-12-26): "The majority of Crawl's tiles and artwork are released under the CC0 license"; "the licensing situation may be complex, especially for older pieces"
 
 ## Related
 

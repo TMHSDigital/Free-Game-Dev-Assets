@@ -12,7 +12,7 @@ attribution_required: false
 formats: [MP4]
 tags: [government, aggregator]
 added: 2026-09-06
-verified: 2026-10-04
+verified: 2026-12-26
 status: needs-review
 ---
 
@@ -45,6 +45,8 @@ CLIP-indexed shot search over FedFlix films on the Internet Archive. About 41,00
 - Live `www.destockd.com/content/legal.md`, the text behind the Legal page (2026-10-04): "Destockd believes all hosted footage to be in the public domain in the United States or otherwise unrestricted for reuse based on its FedFlix/government-production origin. Individual clips and embedded elements have not been independently verified by Destockd. You are responsible for verifying the rights status of any clip before commercial use."
 - Same page (2026-10-04): "Other films in FedFlix may be in the public domain or unrestricted for reuse on other grounds, including rights transfers, donor agreements, expired copyrights, or other source-specific circumstances."; "Destockd does not provide model, property, trademark, publicity, privacy, performance, or other releases."
 - Live `www.destockd.com/content/faq.md` (2026-10-04): "No. Destockd does not require attribution. If a particular film or archival source has its own requirements or restrictions, those are separate from Destockd."
+- Re-read [legal text](https://www.destockd.com/content/legal.md) (2026-12-26): "You are responsible for verifying the rights status of any clip before commercial use."; "Individual clips and embedded elements have not been independently verified by Destockd LLC."
+- Re-read [FAQ text](https://www.destockd.com/content/faq.md) (2026-12-26): "Destockd does not require attribution."
 
 ## Related
 

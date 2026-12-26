@@ -11,7 +11,7 @@ attribution_required: unknown
 formats: [gpl-palette, PAL, ASE, PNG]
 tags: [retro]
 added: 2026-07-19
-verified: 2026-10-04
+verified: 2026-12-26
 status: needs-review
 ---
 
@@ -35,6 +35,9 @@ Curated pixel palettes and tools. **No site-wide commercial grant** — most pal
 - Live [Sweetie 16](https://lospec.com/palette-list/sweetie-16) (2026-09-26): "Palette created by GrafxKid", tags and download count only; no license field
 - Live [Terms and Conditions](https://lospec.com/terms-and-conditions) (2026-10-04): unchanged; the only content clauses are about comments and prohibited uses ("You agree that your comments will not violate any right of any third-party, including copyright"), and no license is granted for palettes
 - Live [Sweetie 16](https://lospec.com/palette-list/sweetie-16) (2026-10-04): "Palette created by GrafxKid", "Number of colors: 16", tags "artist, grafxkid, skeddlespicks"; still no license field. Open question unchanged: palettes carry no per-item license, so `commercial` and `attribution_required` stay `unknown`
+- Re-read [terms page](https://lospec.com/terms-and-conditions) (2026-12-26): "This website is operated by Lospec"
+- Re-read [Sweetie 16 palette page](https://lospec.com/palette-list/sweetie-16) (2026-12-26): "Palette created by GrafxKid"
+- Same two pages (2026-12-26): no license is stated for palettes on either
 
 ## Related
 

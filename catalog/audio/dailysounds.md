@@ -11,7 +11,7 @@ attribution_required: false
 formats: [MP3, WAV, OGG]
 tags: [ui, sci-fi, horror, weapons, animals, vehicles, no-signup]
 added: 2026-10-29
-verified: 2026-10-29
+verified: 2026-12-26
 status: needs-review
 ---
 
@@ -41,6 +41,8 @@ Free sound effects site with over 1,100 clips: whooshes, impacts and foley, UI a
 - Same page (2026-10-29): "If you plan to use one of those clips in a commercial project, make sure that use is appropriate for you."
 - Live [home page](https://dailysounds.org/) (2026-10-29): "download it as an MP3, WAV or OGG in one tap. No account and no limits."
 - Live [packs page](https://dailysounds.org/packs) (2026-10-29): "The free single sounds in the DailySounds library are MP3s from the YouTube channel, and their WAV and OGG downloads get made from those MP3s."
+- Re-read [license page](https://dailysounds.org/license) (2026-12-26): "Last updated November 5, 2026"; "Use them in games, mobile and web apps, and other software."; "Credit isn't required, but it's always appreciated."
+- Re-read [home page](https://dailysounds.org/) (2026-12-26): "No account, no sign-up and no daily limit."
 
 ## Related
 

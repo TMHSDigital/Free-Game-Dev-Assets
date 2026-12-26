@@ -13,7 +13,7 @@ formats: [GLB, Blend]
 tags: [fantasy, architecture, ai-generated]
 limits: Do not resell or repackage the original model for redistribution
 added: 2026-10-22
-verified: 2026-11-21
+verified: 2026-12-26
 status: needs-review
 ---
 
@@ -36,3 +36,5 @@ A free static architectural model with a browser preview, a GLB download and a c
 - Live [license page](https://3dmodelhub.io/license/) (2026-11-21): "Models may be used in commercial games and animations." It prohibits standalone resale and repackaged redistribution of the original models and preserves third-party component terms.
 - Same [license page](https://3dmodelhub.io/license/) (2026-11-21): "Our assets use an AI-assisted creation process."
 - The [license page footer](https://3dmodelhub.io/license/) (2026-11-21) says "scene packs are free to download"; the sitewide notice also states that sign-in and payment are not required. The model page's older scene recommendation cards still describe paid packs, as noted above.
+- Re-read [license page](https://3dmodelhub.io/license/) (2026-12-26): "Models may be used in commercial games and animations."; "Models and all currently published scene packs are free to download, without sign-in or payment."
+- Re-read [model page](https://3dmodelhub.io/models/moon_gate/) (2026-12-26): "Third-party materials are subject to their provenance records."

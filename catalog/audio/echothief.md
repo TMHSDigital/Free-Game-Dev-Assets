@@ -11,7 +11,7 @@ attribution_required: unknown
 formats: [WAV]
 tags: [impulse-response, field-recording]
 added: 2026-08-29
-verified: 2026-10-04
+verified: 2026-12-26
 status: needs-review
 ---
 
@@ -36,6 +36,7 @@ Field IRs from unusual spaces (domes, kilns, lava tubes, fortresses) by Dr. Chri
 - License PDF in that zip (2026-10-04): "permits the use of the EchoThief Response Library and associated materials ("EchoThief") solely for the purpose of creating original musical compositions and other creative works of individuals."
 - Same PDF (2026-10-04): "EchoThief shall not be used, in whole or in part, for any video production purposes intended for wide distribution, including but not limited to synchronization with motion picture, television, streaming video, gaming, advertising, or other audiovisual works, without first obtaining a separate commercial license from SDSURF."
 - Same PDF (2026-10-04): "This restriction also applies to any training of artificial intelligence models and/or algorithms or embedding of EchoThief in software, applications, or other products intended for distribution, sale, or other commercial exploitation."
+- `EchoThief/_EchoThief License.pdf` in the [homepage](https://www.echothief.com/) zip (2026-12-26): "solely for the purpose of creating original musical compositions and other creative works of individuals"; "without first obtaining a separate commercial license from SDSURF"; "This restriction also applies to any training of artificial intelligence models"
 
 ## Related
 

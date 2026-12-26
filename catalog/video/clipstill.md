@@ -13,7 +13,7 @@ attribution_string: "Cinemagraph by Clipstill (https://www.clipstill.com)"
 formats: [MP4, GIF]
 tags: [looping]
 added: 2026-10-04
-verified: 2026-10-04
+verified: 2026-12-26
 status: needs-review
 ---
 
@@ -35,6 +35,7 @@ Free looping cinemagraphs, made by Clipstill as derivative works of CC0 source v
 - Live [License Agreement](https://www.clipstill.com/license) (2026-10-04): "Software, apps and video games - incidental use where the Cinemagraph is not important to the functioning of the software."
 - Same page (2026-10-04): "Please provide a note and link, such as 'Cinemagraph by Clipstill'"
 - Same page (2026-10-04): "Our Cinemagraphs are created from CC0 - Creative Commons video."
+- Re-read [license page](https://www.clipstill.com/license) (2026-12-26): "incidental use where the Cinemagraph is not important to the functioning of the software"; "If you choose to download an Cinemagraph free of charge please provide attribution to Clipstill wherever it’s used"
 
 ## Related
 

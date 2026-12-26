@@ -12,7 +12,7 @@ formats: []
 delivery: [desktop-app]
 tags: [retro, c64, color-clash, java]
 added: 2026-09-30
-verified: 2026-10-04
+verified: 2026-12-26
 status: needs-review
 ---
 
@@ -34,6 +34,8 @@ Paint program that enforces the color limits of 8-bit and 16-bit machines: Commo
 - Live homepage (2026-09-30): no license statement found; the source sketch zip contains no license file
 - `multipaint.pde` in the source zip (2026-09-30): header reads "Multipaint 2026", "Tero Heikkinen (Dr. Terrorz)", with no license line
 - Re-check (2026-10-04): live homepage still "Multipaint 2026.1 (Version 8.6.2026)" with no license statement; `mpsource_08_06_2026.zip` and `multipaint.zip` downloaded again, neither lists a license, COPYING or readme file, and a grep of the sketch sources for "license", "copyright", "GPL" and "all rights" found no match
+- Re-read [home page](https://multipaint.kameli.net/) (2026-12-26): "Multipaint 2026.1 (Version 8.6.2026)"
+- Same page (2026-12-26): still no license or terms statement for the program
 
 ## Related
 

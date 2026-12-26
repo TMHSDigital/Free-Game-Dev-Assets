@@ -13,7 +13,7 @@ formats: [JSON, PNG]
 delivery: [library]
 tags: [2d-animation]
 added: 2026-11-18
-verified: 2026-11-18
+verified: 2026-12-26
 status: needs-review
 ---
 
@@ -30,3 +30,4 @@ Runtimes for DragonBones 2D skeletal animation, for playing DragonBones exports 
 ## Evidence
 
 - Live GitHub [LICENSE](https://github.com/DragonBones/DragonBonesJS/blob/master/LICENSE) (2026-11-18): "The MIT License (MIT) Copyright (c) 2012-2025 The DragonBones team and other contributors."
+- Re-read [LICENSE](https://github.com/DragonBones/DragonBonesJS/blob/master/LICENSE) (2026-12-26): "The MIT License (MIT) Copyright (c) 2012-2025 The DragonBones team and other contributors."

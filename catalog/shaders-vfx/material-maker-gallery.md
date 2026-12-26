@@ -12,7 +12,7 @@ attribution_required: unknown
 formats: [mm, PNG]
 tags: [procedural, pbr]
 added: 2026-07-19
-verified: 2026-10-04
+verified: 2026-12-26
 status: needs-review
 ---
 
@@ -36,6 +36,8 @@ Community procedural materials/nodes/brushes/environments with **per-item** lice
 - Live [gallery](https://www.materialmaker.org/materials) (2026-09-26): License filter still lists only "CC-BY", "CC0", "CC-BY-SA"; types material, brush, node, environment
 - Live [gallery](https://www.materialmaker.org/materials) (2026-10-04): License filter unchanged, "CC-BY", "CC0", "CC-BY-SA"; [/terms](https://www.materialmaker.org/terms) still a privacy policy, "This Privacy Policy is effective as of 01/01/2021"
 - Live [api/getMaterials](https://www.materialmaker.org/api/getMaterials) (2026-10-04): every item has a `license` field, e.g. `{"id":1,"name":"Cookie",...,"author":"RodZilla","license":"CC-BY"}`; counts across 1826 items: CC-BY 912, CC0 892, CC-BY-SA 22
+- Re-read [terms page](https://www.materialmaker.org/terms) (2026-12-26): "This Privacy Policy is effective as of 01/01/2021"
+- [api/getMaterials](https://www.materialmaker.org/api/getMaterials) (2026-12-26): 1915 items, 960 CC-BY, 931 CC0, 24 CC-BY-SA, nothing else and still no CC version
 
 ## Related
 
