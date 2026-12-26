@@ -85,6 +85,7 @@ you sell or redistribute the IR files as a standalone product.
 | [adventure-kid-irs](adventure-kid-irs.md) | Adventure Kid IRs (AKRT) | CC-BY-4.0 | yes | active |
 | [echothief](echothief.md) | EchoThief IRs | custom | no (games need a separate license) | needs-review |
 | [convology-xt](convology-xt.md) | Convology XT Free Factory | custom | unknown | needs-review |
+| [free-studio-packs-cc0](free-studio-packs-cc0.md) | Free Studio Packs (CC0) | CC0 | yes | active |
 
 ## Music
 
