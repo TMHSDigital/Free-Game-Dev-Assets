@@ -65,6 +65,7 @@ you sell or redistribute the IR files as a standalone product.
 | [dailysounds](dailysounds.md) | DailySounds | custom | yes | needs-review |
 | [soundza](soundza.md) | Soundza | custom | yes | needs-review |
 | [retro-fps-sfx](retro-fps-sfx.md) | Retro FPS SFX Sampler (Assetsmith) | custom | yes | needs-review |
+| [retro-cyber-game-sfx](retro-cyber-game-sfx.md) | Retro Cyber Game SFX (free 15 WAV pack) | custom | yes | needs-review |
 | [sfxmint](sfxmint.md) | SFXMint | CC0 | yes | needs-review |
 | [yetiancai-cozy-ui-sfx-lite](yetiancai-cozy-ui-sfx-lite.md) | Cozy UI SFX Free Lite (yetiancai) | custom | yes | needs-review |
 | [mutopia](mutopia.md) | Mutopia Project | varies | yes | per-item |
