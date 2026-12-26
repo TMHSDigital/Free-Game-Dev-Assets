@@ -8,7 +8,7 @@ license: custom
 commercial: true
 attribution_required: false
 formats: [WAV]
-tags: [retro, cyber, laser, explosion, ui]
+tags: [retro, sci-fi, explosion, ui]
 added: 2026-12-26
 verified: 2026-12-26
 status: needs-review
@@ -27,7 +27,9 @@ Fifteen free retro cyber sound effects in WAV, 44.1 kHz, 16-bit, mono, published
 - License: the repository LICENSE.txt is a commercial royalty-free license. Commercial use is allowed and attribution is not required. The files may not be resold or redistributed as a standalone sound library or asset pack.
 - Price: the 15 sounds in this repository are free. The README also points to a separate paid 80-sound pack. This entry covers the free 15-sound sample only.
 - Engines: WAV files import directly. The README includes short Godot, Unity, and HTML5 usage notes.
-- Review: a maintainer still needs to re-read LICENSE.txt before this entry can move to active.
+- Access: free from the GitHub repository, with no account, email or payment.
+- Provenance: LICENSE.txt says the sounds "were synthesized by Lackin". Its text is the one written for the 80-sound pack, and it ships in the free repository.
+- Review: the repository description on GitHub says "(CC0)" while LICENSE.txt is a custom license that forbids repackaging, and the publisher has not said which one is meant or whether AI tools were used.
 
 ## Evidence
 
@@ -35,6 +37,7 @@ Fifteen free retro cyber sound effects in WAV, 44.1 kHz, 16-bit, mono, published
 - [LICENSE.txt](https://github.com/michaliskarwath-a11y/retro-cyber-game-sfx/blob/main/LICENSE.txt) (2026-12-26): "released for royalty-free use under the following terms (commercial use included)."
 - [LICENSE.txt](https://github.com/michaliskarwath-a11y/retro-cyber-game-sfx/blob/main/LICENSE.txt) (2026-12-26): "No attribution is required. No royalties are owed."
 - [LICENSE.txt](https://github.com/michaliskarwath-a11y/retro-cyber-game-sfx/blob/main/LICENSE.txt) (2026-12-26): "Resell, redistribute, or share the pack itself, or a substantially unchanged copy of these WAV files, as a standalone sound library, asset pack, or sample pack."
+- Repository description on GitHub (2026-12-26): "15 free royalty-free retro cyberpunk & chiptune WAV game sound effects for Godot, Unity, and HTML5 (CC0)". This entry follows LICENSE.txt, the stricter of the two.
 
 ## Related
 
