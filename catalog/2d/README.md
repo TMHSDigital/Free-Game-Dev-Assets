@@ -59,6 +59,7 @@ two carry obligations the rest do not.
 | [neon-cyber-ui-hud](neon-cyber-ui-hud.md) | Neon Cyber UI and HUD (free 24-asset pack) | custom | yes | needs-review |
 | [kenney-puzzle-pack-2](kenney-puzzle-pack-2.md) | Kenney Puzzle Pack 2 | CC0 | yes | active |
 | [kenney-playing-cards-pack](kenney-playing-cards-pack.md) | Kenney Playing Cards Pack | CC0 | yes | active |
+| [reussite-carte-playing-cards](reussite-carte-playing-cards.md) | Réussite Carte Playing Cards | CC-BY-4.0 | yes | needs-review |
 | [kenney-boardgame-pack](kenney-boardgame-pack.md) | Kenney Board Game Pack | CC0 | yes | active |
 | [bondoki-rotating-gems](bondoki-rotating-gems.md) | Rotating Gems for Match-3 (Bondoki) | CC0 | yes | active |
 | [sylly-gem-match-3](sylly-gem-match-3.md) | Gem Match 3 Set (Sylly) | CC0 | yes | active |
@@ -131,6 +132,8 @@ two carry obligations the rest do not.
 | [honeyfield-free-cozy-nature-sample](honeyfield-free-cozy-nature-sample.md) | Honeyfield Free Cozy Nature Sample | CC0 | yes | needs-review |
 | [honeyfield-free-market-festival-sample](honeyfield-free-market-festival-sample.md) | Honeyfield Free Market & Festival Sample | CC0 | yes | needs-review |
 | [csaf-cloud-and-rail-00-airship-sampler](csaf-cloud-and-rail-00-airship-sampler.md) | CSAF Cloud and Rail 00 Airship Sprite Sampler | custom | yes | needs-review |
+| [hardcoal-rpg-maker-icons](hardcoal-rpg-maker-icons.md) | Hardcoal Games 100 Icons for RPG Maker | custom | yes | needs-review |
+| [chirpdeck-pixel-pairs](chirpdeck-pixel-pairs.md) | Chirpdeck Pixel Pairs | custom | yes | needs-review |
 
 † Commercial OK with attribution + share-alike / GPL obligations on asset derivatives — see [`docs/high-risk.md`](../../docs/high-risk.md).  
 †† CC0 on SVG copyright; brand trademarks still apply — identify brands only.

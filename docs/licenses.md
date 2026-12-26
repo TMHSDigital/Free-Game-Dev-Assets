@@ -65,6 +65,7 @@ Most `tools/` entries and many libraries carry one of these. They all allow comm
 | --- | --- | --- | --- |
 | **MIT** | Yes | The copyright line and license text, in a notices file | Applies when you redistribute the code or a build containing it. Using an MIT editor to make assets owes nothing. |
 | **ISC** | Yes | Same as MIT | Functionally the MIT license in fewer words. |
+| **0BSD** | Yes | Nothing | BSD Zero Clause: the permission text with no condition to keep a notice. |
 | **Zlib** | Yes | Do not misrepresent the origin; mark altered versions; keep the notice in source copies | Permissive, like MIT, with no notice needed in binaries. |
 | **BSD-2-Clause** | Yes | Copyright line and license text | The bare value **BSD** is used where a project says "BSD" without naming the clause count; read its LICENSE before shipping. |
 | **BSD-3-Clause** | Yes | Copyright line and license text | Adds a no-endorsement clause: do not use the authors' names to promote your game. **BSD-3-Clause-Clear** is the same, but states that no patent rights are granted. |

@@ -4,14 +4,14 @@ One markdown file per source under a category folder. To add one, run `npm run n
 
 | Category | Entries | Path | Focus |
 | --- | ---: | --- | --- |
-| 3D | 81 | [`3d/`](3d/) | Models, scans, PBR textures |
-| Tools | 145 | [`tools/`](tools/) | Editors, pipeline, TTS, Godot add-ons |
-| 2D | 78 | [`2d/`](2d/) | Sprites, UI, icons, palettes |
-| Audio | 44 | [`audio/`](audio/) | SFX, music, foley, IRs |
+| 3D | 84 | [`3d/`](3d/) | Models, scans, PBR textures |
+| Tools | 148 | [`tools/`](tools/) | Editors, pipeline, TTS, Godot add-ons |
+| 2D | 81 | [`2d/`](2d/) | Sprites, UI, icons, palettes |
+| Audio | 47 | [`audio/`](audio/) | SFX, music, foley, IRs |
 | Characters | 31 | [`characters/`](characters/) | Generators & modular humanoids |
 | Fonts | 25 | [`fonts/`](fonts/) | OFL / commercial-ok type |
 | Environment | 20 | [`environment/`](environment/) | HDRI, terrain, geodata |
-| Shaders & VFX | 19 | [`shaders-vfx/`](shaders-vfx/) | Shaders, particle textures, FX |
+| Shaders & VFX | 20 | [`shaders-vfx/`](shaders-vfx/) | Shaders, particle textures, FX |
 | Animation | 18 | [`animation/`](animation/) | MoCap, character clips |
 | Video | 20 | [`video/`](video/) | Stock footage, archival clips |
 

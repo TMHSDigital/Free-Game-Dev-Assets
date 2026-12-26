@@ -49,6 +49,7 @@ desktop, [sim-daltonism](sim-daltonism.md) is a live lens on macOS and iOS,
 | [chiptone](chiptone.md) | ChipTone | CC0 | active |
 | [gimp](gimp.md) | GIMP | GPL-3.0-or-later | active |
 | [libresprite](libresprite.md) | LibreSprite | GPL-2.0-only | active |
+| [pixel-sprig](pixel-sprig.md) | Pixel Sprig | 0BSD | needs-review |
 | [goxel](goxel.md) | Goxel | GPL-3.0-or-later | active |
 | [materialize](materialize.md) | Materialize | GPL-3.0-only | active |
 | [lmms](lmms.md) | LMMS | GPL-2.0-or-later | active |
@@ -76,6 +77,7 @@ desktop, [sim-daltonism](sim-daltonism.md) is a live lens on macOS and iOS,
 | [multipaint](multipaint.md) | Multipaint | unknown | needs-review |
 | [nebula-forge](nebula-forge.md) | Nebula Forge | custom | active |
 | [normalpainter](normalpainter.md) | NormalPainter | MIT | active |
+| [mapgrain](mapgrain.md) | Mapgrain | custom | needs-review |
 | [paint-net](paint-net.md) | Paint.NET | custom | active |
 | [palette-extractor](palette-extractor.md) | Palette Extractor (SpriteWright) | MIT | active |
 | [piskel](piskel.md) | Piskel | Apache-2.0 | active |
@@ -241,6 +243,7 @@ only release are Godot 3.
 | [pixelrope](pixelrope.md) | PixelRope | MPL-2.0 | needs-review |
 | [rabbit-developer-console](rabbit-developer-console.md) | Rabbit Developer Console | MIT | needs-review |
 | [manage-user-data](manage-user-data.md) | Manage User Data | MIT | needs-review |
+| [perchpins](perchpins.md) | PerchPins | MIT | needs-review |
 | [free-game-dev-assets-godot](free-game-dev-assets-godot.md) | Free Game Dev Assets for Godot | MIT | active |
 
 ## Unreal Engine plugins
