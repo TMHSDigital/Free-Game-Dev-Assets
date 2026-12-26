@@ -1275,6 +1275,23 @@ export function checkRepoFiles(files) {
   return errors;
 }
 
+/**
+ * Every picture in docs/images/readme/ is shown by some Markdown file (#389).
+ * The folder may hold binaries, so one nothing displays would otherwise pass
+ * unnoticed. `texts` are the repository's Markdown files.
+ */
+export function checkReadmeImages(files, texts) {
+  const errors = [];
+  for (const { rel, symlink } of files) {
+    if (symlink || !rel.startsWith("docs/images/readme/")) continue;
+    const name = rel.slice("docs/".length);
+    if (!texts.some((t) => new RegExp(`${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w.-])`).test(t))) {
+      errors.push(`${rel} is shown by no Markdown file (use it, or delete it)`);
+    }
+  }
+  return errors;
+}
+
 const EMOJI_RE = /\p{Extended_Pictographic}/u;
 // C0 controls other than tab, LF and CR: invalid in XML, and NUL is the
 // markdown renderer's slot marker.

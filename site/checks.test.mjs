@@ -27,6 +27,7 @@ import {
   checkLicenseVocabulary,
   checkLicenseGuide,
   checkLineEndings,
+  checkReadmeImages,
   checkRepoFiles,
   checkEntryCount,
   checkEntryText,
@@ -889,6 +890,9 @@ accepts("repo files: text and allowed binaries pass", checkRepoFiles([{ rel: "ca
 rejects("repo files: a binary at any depth is refused", checkRepoFiles([{ rel: "catalog/2d/dist/pack.zip" }]), "binary asset file: catalog/2d/dist/pack.zip");
 rejects("repo files: a binary in a dot folder is refused", checkRepoFiles([{ rel: ".github/foo.ZIP" }]), "binary asset file: .github/foo.ZIP");
 rejects("repo files: a symlink is refused", checkRepoFiles([{ rel: "site/public/leak.txt", symlink: true }]), "symlink in the repository: site/public/leak.txt");
+accepts("readme images: a shown picture passes", checkReadmeImages([{ rel: "docs/images/readme/hero.png" }], ['<img src="docs/images/readme/hero.png">']));
+accepts("readme images: other folders are not its business", checkReadmeImages([{ rel: "site/public/thumbs/a.webp" }], [""]));
+rejects("readme images: a picture nothing shows is refused", checkReadmeImages([{ rel: "docs/images/readme/old.png" }], ["docs/images/readme/old.png.webp docs/images/readme/hero.png"]), "docs/images/readme/old.png is shown by no Markdown file");
 accepts("repo files: a dot in a folder name is not an extension", checkRepoFiles([{ rel: "docs/v1.png/README" }]));
 
 /* V31: non-commercial entries quote the restriction ----------------------- */

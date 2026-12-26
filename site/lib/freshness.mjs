@@ -110,12 +110,12 @@ export function freshnessPageHtml({ stats, site, stamp, total, hasCard }) {
       <h1>License freshness</h1>
       <p class="freshness-line">${freshnessLineHtml(stats, stamp, "#every-check")}</p>
       <div class="entry-lead"><p>An entry's verified date is when someone last read its license at the source. Each entry's page quotes that license with dates. Deprecated entries are not counted.</p></div>
-      <section aria-labeledby="recent">
+      <section aria-labelledby="recent">
         <h2 id="recent">Most recently checked</h2>
         <p>Checked on ${esc(stamp)} or in the ${RECENT_DAYS} days before it, newest first. The catalog keeps only the latest check date, so a first check and a recheck look the same.</p>
         ${recentHtml(stats.recent, stamp)}
       </section>
-      <section aria-labeledby="every-check">
+      <section aria-labelledby="every-check">
         <h2 id="every-check">Every check, oldest first</h2>
         <table class="fresh-table">
           <thead>

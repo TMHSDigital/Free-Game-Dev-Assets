@@ -50,7 +50,7 @@ export function categoryPageHtml({ cat, meta, entries, site, stamp, total, hasCa
               <span class="sr-only">Filter ${esc(label)} by name, tag or format</span>
               <input type="search" id="page-filter" placeholder="Name, tag or format" autocomplete="off" maxlength="200" />
             </label>
-            <div class="filter-switches" role="group" aria-labeledby="page-filters-title">
+            <div class="filter-switches" role="group" aria-labelledby="page-filters-title">
               <label class="check"><input type="checkbox" id="page-commercial" /> Commercial OK <span class="facet-n" data-facet="commercial"></span></label>
               <label class="check"><input type="checkbox" id="page-no-attr" /> No attribution <span class="facet-n" data-facet="noattr"></span></label>
             </div>

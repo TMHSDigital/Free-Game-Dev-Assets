@@ -202,6 +202,17 @@ const okPage = `<html><head>${CSP_META}<title>T</title><link rel="canonical" hre
 const kinds = new Map([["entry/e2", "dir"], ["", "dir"]]);
 const opts = { file: "entry/e1/index.html", kindOf: (p) => kinds.get(p) || null };
 eq("clean page passes", checkPage(okPage, opts).length, 0);
+await section("page checks: ARIA attributes", async () => {
+  const { checkAria } = await import("./page-checks.mjs");
+  eq("aria: real attributes and ids pass", checkAria('<h2 id="t">T</h2><nav aria-labelledby="t" aria-hidden="true"></nav>', "p").length, 0);
+  has("aria: a misspelled attribute fails", checkAria('<h2 id="t">T</h2><nav aria-labeledby="t"></nav>', "p").join(), "aria-labeledby is not an ARIA attribute");
+  has("aria: a label naming no id fails", checkAria('<nav aria-labelledby="gone"></nav>', "p").join(), 'aria-labelledby="gone" names no id');
+  has("aria: checkPage runs it", checkPage(okPage.replace("<h1", '<nav aria-labeledby="x"></nav><h1'), opts).join(), "aria-labeledby is not an ARIA attribute");
+  // theme.js sets its attributes by name, where no page check can read them.
+  for (const f of ["theme.js", "app.js", "shortlist.js", "views.js"]) {
+    lacks(`aria: ${f} spells aria-labelledby`, (await import("node:fs")).readFileSync(new URL(`../public/${f}`, import.meta.url), "utf8"), "aria-labeledby");
+  }
+});
 await section("block at line 201", async () => {
   const withLinks = (links) => okPage.replace("<h1>A</h1>", `<h1 id="top">A</h1>${links}`);
   const fopts = { ...opts, idsOf: (p) => (p === "entry/e2/index.html" ? new Set(["preview-images"]) : null) };
@@ -2353,7 +2364,7 @@ await section("reject branches and the guide page (#266)", async () => {
   has("guide toc: links each h2", guideTocHtml(three), '<li><a href="#b">B c</a></li>');
   has("guide toc: keeps entities", guideTocHtml(three), '<a href="#d">D &amp; E</a>');
   eq("guide toc: none under three headings", guideTocHtml('<h2 id="a">A</h2><h2 id="b">B</h2>'), "");
-  has("guide page: toc beside a long guide", page({ rendered: { title: "T", firstParagraph: "p", html: three } }), '<nav class="guide-toc" aria-labeledby="toc-title">');
+  has("guide page: toc beside a long guide", page({ rendered: { title: "T", firstParagraph: "p", html: three } }), '<nav class="guide-toc" aria-labelledby="toc-title">');
 
   const { plainText } = await import("./guide-render.mjs");
   eq("plainText: links and emphasis stripped", plainText("See **[the guide](a.md)** and `code`\n now"), "See the guide and code now");
@@ -2708,6 +2719,9 @@ await section("validateRepo fixture repos (#348)", async () => {
     f["site/public/thumbs/beta.webp"] = Buffer.from("RIFF");
     f["site/thumbs.json"] = { thumbs: { beta: { source: "https://beta.example.com/pack" } } };
   }, 'thumbnail for "beta" must be removed: preview: none');
+  fails("checkReadmeImages", () => {}, "docs/images/readme/old.webp is shown by no Markdown file", {
+    listFiles: () => [{ rel: "docs/images/readme/old.webp", symlink: false }],
+  });
   fails("checkRepoFiles", () => {}, "symlink in the repository: catalog/audio/link.md", {
     listFiles: () => [{ rel: "catalog/audio/link.md", symlink: true }],
   });

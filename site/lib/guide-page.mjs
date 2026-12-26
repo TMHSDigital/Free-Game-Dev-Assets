@@ -17,7 +17,7 @@ export function guideTocHtml(html) {
     text: m[2].replace(/<[^>]+>/g, "").trim(),
   }));
   if (heads.length < 3) return "";
-  return `<nav class="guide-toc" aria-labeledby="toc-title">
+  return `<nav class="guide-toc" aria-labelledby="toc-title">
         <h2 class="side-head" id="toc-title">On this page</h2>
         <ol>
           ${heads.map((h) => `<li><a href="#${h.id}">${h.text}</a></li>`).join("\n          ")}

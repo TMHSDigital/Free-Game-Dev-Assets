@@ -24,6 +24,7 @@ import {
   checkMarkdownLinks,
   categoryFormOptions,
   hasEmoji,
+  checkReadmeImages,
   checkRepoFiles,
   checkPublisherConsistency,
   checkStacks,
@@ -325,6 +326,7 @@ export function validateRepo({ root = ROOT, listFiles = repoFiles } = {}) {
   errors.push(...checkThumbManifest(manifest, metaById, thumbFiles));
 
   errors.push(...checkRepoFiles(files));
+  errors.push(...checkReadmeImages(files, mdFiles.map((file) => readText(file))));
 
   return { errors, entries, entryCount: entryFiles.length, idCount: ids.size, stackCount: stackFiles.length };
 }

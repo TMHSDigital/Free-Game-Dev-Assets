@@ -11,9 +11,8 @@ missing entry, so freshness and accuracy come before volume.
 - **Re-verify batch:** each month a [re-verify issue](https://github.com/TMHSDigital/Free-Game-Dev-Assets/issues?q=is%3Aissue+is%3Aopen+%22Re-verify+batch%22+in%3Atitle)
   lists the entries whose license was read longest ago. Re-read one source, add a dated
   Evidence line, and open a pull request.
-- **Starter stacks:** audio, a game-jam kit, Unity and VR are not covered yet (Unreal is, in
-  [stacks/3d-third-person-unreal.md](stacks/3d-third-person-unreal.md)). Use the "request an
-  asset" form to add to a stack's Gaps list.
+- **Starter stacks:** Unity and VR are not covered yet ([stacks/](stacks/README.md) lists the
+  ones there are). Use the "request an asset" form to add to a stack's Gaps list.
 - **Corrections:** a license that changed or a link that moved. The weekly link check opens an
   issue listing them.
 - **Small tasks:** issues labeled [`good first issue`](https://github.com/TMHSDigital/Free-Game-Dev-Assets/labels/good%20first%20issue)

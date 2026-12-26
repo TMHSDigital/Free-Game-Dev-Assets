@@ -10,6 +10,33 @@ const LEAKS = [
   [/`/, "a backtick"],
 ];
 
+// The ARIA 1.2 states and properties a page may use. A misspelled one
+// ("aria-labeledby") is ignored by every browser without a word.
+const ARIA_ATTRS = new Set(
+  ("activedescendant atomic autocomplete braillelabel brailleroledescription busy checked colcount colindex colspan controls current " +
+    "describedby description details disabled errormessage expanded flowto haspopup hidden invalid keyshortcuts label labelledby level live " +
+    "modal multiline multiselectable orientation owns placeholder posinset pressed readonly relevant required roledescription rowcount rowindex " +
+    "rowspan selected setsize sort valuemax valuemin valuenow valuetext").split(" ")
+);
+
+/** ARIA attributes that do not exist, and label references to ids the page lacks. */
+export function checkAria(html, file) {
+  const errors = [];
+  const ids = pageIds(html);
+  const seen = new Set();
+  for (const [tag] of String(html).matchAll(/<[a-z][^>]*>/gi)) {
+    for (const [, name, value] of tag.matchAll(/\saria-([a-z]+)(?:="([^"]*)")?/gi)) {
+      if (!ARIA_ATTRS.has(name)) seen.add(`${file}: aria-${name} is not an ARIA attribute, so browsers ignore it`);
+      if (name !== "labelledby" && name !== "describedby") continue;
+      for (const id of unescape(value || "").split(/\s+/).filter(Boolean)) {
+        if (!ids.has(id)) seen.add(`${file}: aria-${name}="${id}" names no id on this page`);
+      }
+    }
+  }
+  errors.push(...seen);
+  return errors;
+}
+
 /** Every id="..." in a page, unescaped. */
 export function pageIds(html) {
   return new Set([...String(html).matchAll(/\sid="([^"]+)"/g)].map((m) => unescape(m[1])));
@@ -49,6 +76,7 @@ export function checkPage(html, { file, kindOf, idsOf = null }) {
   if (!/<link rel="canonical" href="[^"]+"/.test(html)) errors.push(`${file}: missing canonical link`);
   if (!html.includes(CSP_META)) errors.push(`${file}: missing the Content-Security-Policy meta tag (shared.mjs CSP_META)`);
   if (!/<title>[^<\s][^<]*<\/title>/.test(html)) errors.push(`${file}: missing or empty title`);
+  errors.push(...checkAria(html, file));
   // Search results cut titles around 60 characters and descriptions around 160.
   const title = unescape(html.match(/<title>([^<]*)<\/title>/)?.[1] || "");
   if (title.length > SEO_TITLE_MAX) errors.push(`${file}: title is ${title.length} characters, over ${SEO_TITLE_MAX}`);

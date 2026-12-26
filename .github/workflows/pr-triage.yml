@@ -6,9 +6,9 @@ name: Label and welcome pull requests
 # pull_request_target runs with the base repository's token, so a fork's
 # pull request can be labeled. That is safe only because this job never
 # checks out or runs the pull request's code: it reads the changed file
-# list and the author association through the API and calls `gh`. Nothing
-# from the pull request (title, body, branch name) is put into a shell
-# command; file paths are only compared against fixed patterns.
+# list and the author's earlier pull requests through the API and calls
+# `gh`. Nothing from the pull request (title, body, branch name) is put into
+# a shell command; file paths are only compared against fixed patterns.
 on:
   pull_request_target:
     types: [opened, reopened, synchronize]
@@ -59,13 +59,24 @@ jobs:
             echo "labeled #$PR: $joined"
           fi
 
+      # Counts the author's other pull requests here. The event's
+      # author_association was used before and never matched, so nobody was
+      # welcomed (#367).
       - name: Welcome a first-time contributor
         if: >-
           github.event.action == 'opened' &&
-          (github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR' ||
-           github.event.pull_request.author_association == 'FIRST_TIMER')
+          github.event.pull_request.user.type != 'Bot' &&
+          github.event.pull_request.user.login != github.repository_owner
+        env:
+          AUTHOR_ID: ${{ github.event.pull_request.user.id }}
         run: |
           set -euo pipefail
+          earlier=$(gh api --paginate "repos/$GH_REPO/pulls?state=all&per_page=100" \
+            --jq ".[] | select(.user.id == $AUTHOR_ID and .number < $PR) | .number")
+          if [ -n "$earlier" ]; then
+            echo "not a first pull request"
+            exit 0
+          fi
           body_file=$(mktemp)
           cat > "$body_file" <<'EOF'
           Thanks for your first pull request here!

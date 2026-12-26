@@ -79,7 +79,7 @@
     if (!help) {
       help = document.createElement("dialog");
       help.className = "keys-help";
-      help.setAttribute("aria-labeledby", "keys-help-title");
+      help.setAttribute("aria-labelledby", "keys-help-title");
       const rows = KEYS.map(([k, what]) => `<div><dt><kbd>${k}</kbd></dt><dd>${what}</dd></div>`).join("");
       help.innerHTML = `<h2 id="keys-help-title">Keyboard shortcuts</h2><dl>${rows}</dl><form method="dialog"><button class="btn-ghost">Close</button></form>`;
       document.body.append(help);

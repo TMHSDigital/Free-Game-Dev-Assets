@@ -99,7 +99,7 @@ export function stackPageHtml({ stack, sections, gapsHtml, leadHtml, owed, site,
   const title = `${meta.title} | ${site.title}`;
   const sectionHtml = sections
     .map(
-      (s) => `<section class="stack-section" aria-labeledby="sec-${esc(s.name.toLowerCase())}">
+      (s) => `<section class="stack-section" aria-labelledby="sec-${esc(s.name.toLowerCase())}">
         <h2 id="sec-${esc(s.name.toLowerCase())}">${esc(s.name)}</h2>
         <ul class="pick-list entry-list">
           ${s.rows.map((r) => rowHtml(r, now, repo)).join("\n          ")}
@@ -108,7 +108,7 @@ export function stackPageHtml({ stack, sections, gapsHtml, leadHtml, owed, site,
     )
     .join("\n      ");
   const gaps = gapsHtml.length
-    ? `<section class="stack-section" aria-labeledby="sec-gaps">
+    ? `<section class="stack-section" aria-labelledby="sec-gaps">
         <h2 id="sec-gaps">Gaps</h2>
         <ul class="gap-list">${gapsHtml.map((g) => `<li>${g}</li>`).join("")}</ul>
       </section>`
@@ -142,7 +142,7 @@ export function stackPageHtml({ stack, sections, gapsHtml, leadHtml, owed, site,
       <h1>${esc(meta.title)}</h1>
       <div class="entry-lead"><p>${esc(meta.task)}</p>${leadHtml}</div>
       ${shortlistAll}
-      <section class="owes" aria-labeledby="owes-title">
+      <section class="owes" aria-labelledby="owes-title">
         <h2 id="owes-title">What this stack owes</h2>
         ${owesHtml(owed)}
       </section>

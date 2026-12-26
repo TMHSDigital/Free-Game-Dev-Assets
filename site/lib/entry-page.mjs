@@ -175,7 +175,7 @@ export function entryPageHtml({ entry, leadHtml, restHtml, deprecatedReasonHtml,
       ${strip}
       <div class="entry-lead">${leadHtml}</div>
       <aside class="entry-aside" aria-label="License and actions">
-      <section class="facts-panel" aria-labeledby="facts-title">
+      <section class="facts-panel" aria-labelledby="facts-title">
         <h2 id="facts-title">At a glance</h2>
         <dl class="facts">
           ${rows}

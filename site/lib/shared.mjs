@@ -293,13 +293,13 @@ export function categorySidebarHtml({ root, categories, current, total, tools = 
   return `<aside class="sidebar" id="sidebar" aria-label="Categories and filters">
         <button type="button" class="filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filter-panel" hidden>Categories and filters</button>
         <div class="controls" id="filter-panel">
-          <nav aria-labeledby="categories-title">
+          <nav aria-labelledby="categories-title">
             <h2 class="side-head" id="categories-title">Categories</h2>
             <div class="side-cats">${cats.join("")}</div>
           </nav>
           ${tools}
         </div>
-        <nav class="side-links" aria-labeledby="start-title">
+        <nav class="side-links" aria-labelledby="start-title">
           <h2 class="side-head" id="start-title">Start here</h2>
           <a href="${root}#stacks">Starter stacks</a>
           <a href="${root}#starters">Safe first picks</a>
@@ -307,7 +307,7 @@ export function categorySidebarHtml({ root, categories, current, total, tools = 
           <a href="${root}#guides">Guides</a>
           <a href="${root}freshness/">License freshness</a>
         </nav>
-        <nav class="side-links" aria-labeledby="agents-title">
+        <nav class="side-links" aria-labelledby="agents-title">
           <h2 class="side-head" id="agents-title">For agents and scripts</h2>
           <a href="${root}guide/data/">Use the data</a>
           <a href="${root}llms.txt">llms.txt</a>
