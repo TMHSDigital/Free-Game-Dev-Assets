@@ -10,11 +10,11 @@ Each open pull request to another repository has a tracking issue here, labeled 
 
 | Target | What to add | Status |
 | --- | --- | --- |
-| magictools | One line under the assets or resources section | PR [ellisonleao/magictools#538](https://github.com/ellisonleao/magictools/pull/538) opened 2026-11-18 (replaces #418, closed after the list's new submission rules) |
+| magictools | One line under the assets or resources section | PR [ellisonleao/magictools#538](https://github.com/ellisonleao/magictools/pull/538) opened and closed without merging on 2026-11-18 (replaces #418, closed after the list's new submission rules) |
 | awesome-gamedev | One line under free assets | PR [Calinou/awesome-gamedev#98](https://github.com/Calinou/awesome-gamedev/pull/98) open since 2026-09-25, still mergeable on 2026-11-18 |
 | awesome-godot | The Godot plugin under Plugins and scripts, Godot 4 | PR [Calinou/awesome-godot#555](https://github.com/Calinou/awesome-godot/pull/555) opened 2026-11-18 |
-| awesome-unity3d (insthync) | One line under Collections / Forums / Shops | PR [insthync/awesome-unity3d#73](https://github.com/insthync/awesome-unity3d/pull/73) opened 2026-11-18. RyanNielson/awesome-unity is archived |
-| Awesome Unreal Engine 4/5 (aiekick) | One line under Assets | PR [aiekick/Awesome_Unreal_Engine_4_-_5#10](https://github.com/aiekick/Awesome_Unreal_Engine_4_-_5/pull/10) opened 2026-11-18. insthync/awesome-unreal lists code repositories only (no resources section); terrehbyte/awesome-ue4 is inactive since 2023 |
+| awesome-unity3d (insthync) | One line under Collections / Forums / Shops | PR [insthync/awesome-unity3d#73](https://github.com/insthync/awesome-unity3d/pull/73) merged 2026-11-18. RyanNielson/awesome-unity is archived |
+| Awesome Unreal Engine 4/5 (aiekick) | One line under Assets | PR [aiekick/Awesome_Unreal_Engine_4_-_5#10](https://github.com/aiekick/Awesome_Unreal_Engine_4_-_5/pull/10) opened 2026-11-18, closed without merging 2026-12-06. insthync/awesome-unreal lists code repositories only (no resources section); terrehbyte/awesome-ue4 is inactive since 2023 |
 | A CC0 / public-domain awesome list | One line; the catalog's metadata is CC0 | Skipped 2026-11-18: madjin/awesome-cc0, the only active-looking one, has had no push since 2024 and five unmerged PRs |
 | Engine docs "community resources" pages | Only where the engine accepts external links | |
 
@@ -37,7 +37,7 @@ Keep each hub copy pointing at the live files, or re-upload on a schedule, so it
 | Hacker News (Show HN) | The validator and the data: a catalog that fails its own build when a claim has no evidence | |
 | Mastodon and Bluesky game-dev tags | Short post with one entry's card as the image | |
 
-## Game jams (#188)
+## Game jams (#118)
 
 | Target | What to send | Status |
 | --- | --- | --- |

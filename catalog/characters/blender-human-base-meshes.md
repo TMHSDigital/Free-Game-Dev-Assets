@@ -25,6 +25,7 @@ Production topology humanoid scaffolds from Blender Studio. The verified card on
 
 - Direct zip (v1.4.1, Blender 4.2 LTS+): listed `url`. Version bumps change the filename; re-check the Asset Bundles card if the zip 404s.
 - Same demo-files listing as [blender-ellie-poses](../animation/blender-ellie-poses.md). Ellie is CC-BY; this bundle is CC0. Do not mix the two grants.
+- Not verified on 2026-12-26: blender.org refused the request (403), so the license was not re-read and the date above stays 2026-08-24.
 
 ## Evidence
 

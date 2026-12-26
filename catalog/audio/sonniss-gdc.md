@@ -26,6 +26,7 @@ Annual professional SFX dumps (multi-GB WAV). Custom EULA grants commercial game
 - Bundle hub: [sonniss.com/gameaudiogdc](https://sonniss.com/gameaudiogdc/); seasonal portal often at [gdc.sonniss.com](https://gdc.sonniss.com/)
 - "May not sell any of the sound effects as they come" still allows shipping them inside a compiled game
 - Sonniss also sells small paid impact packs; those are not this free bundle
+- Not verified on 2026-12-26: sonniss.com refused the request (403), so the license was not re-read and the date above stays 2026-08-24.
 
 ## Evidence
 

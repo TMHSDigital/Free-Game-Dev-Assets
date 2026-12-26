@@ -22,6 +22,7 @@ Over a hundred themed sets of historical photographs, posters, maps and films th
 ## Notes
 
 - Each item also carries its own rights advisory on its catalog page.
+- Not verified on 2026-12-26: the loc.gov page answered "Service Unavailable" twice, so the license was not re-read and the date above stays 2026-11-18.
 - Review: read the rights advisory on each item, since the sets page calls them rights-free but states no commercial terms.
 - Source: added for #100 (catalog coverage gaps); the license was read at the source on 2026-11-18.
 

@@ -27,6 +27,7 @@ A looping loading indicator for games and apps: 12 transparent PNG frames at 128
 - The publisher states engine integration has not been tested, and suggests a text status and a reduced-motion alternative alongside the animation.
 - Ko-fi answers scripted requests with 403, so the weekly link check lists this entry as refused; read it in a browser.
 - Source: the publisher's representative submitted this source in issue #304 and said so. The license text was re-read on the live Ko-fi page on 2026-11-17.
+- Not verified on 2026-12-26: ko-fi.com refused the request (403), so the license was not re-read and the date above stays 2026-11-17.
 - Review: download the zip and confirm the files and any included license text match the page terms (commercial use and modification, no standalone redistribution), and whether credit is asked for.
 
 ## Evidence

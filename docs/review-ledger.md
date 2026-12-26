@@ -4,6 +4,17 @@ Newest section at the top. One section per review run. This is the record of wha
 run measured, what it changed, what it deliberately did not change, and what the next
 run should not spend time re-deciding.
 
+## 2026-12-26 (license check of the 121 entries due, #331)
+
+Every entry on the monthly batch, plus every `needs-review` entry with an open question, that had not been re-read since 2026-12-07: 76 active and 45 `needs-review`. 104 were read at their sources and carry a dated "Re-read" Evidence line; 17 could not be read and keep their old `verified` date.
+
+- **Method:** one plain request per page, several seconds apart per host, with a user agent that names this repository. A host that refused was left alone. A script checked that every quote written is on the page that was read.
+- **Changed at the source (7):** freepbr (commercial fee now $19, was $16), cascadeur (free plan is non-commercial and exports `.casc` only, so `commercial: false`), truebones-zoo (deprecated: the free code line is gone, $99+ only), free-tex-packer (its site is a parked domain; `license_url` is now the repository's LICENSE.md), barnabe-wild-lowpoly-rigged and nasa-deep-star-maps (new addresses), openclipart (FAQ reworded, same CC0).
+- **Settled (8):** renpy, rive, twemoji, sfxmint, retro-fps-sfx, csaf-psx-characters-sampler and csaf-verdant-00-tileset-sampler are now `active`; free-music-archive is `per-item`. sfxmint's paid AI Studio sounds are no longer CC0; its library still is.
+- **Read, question still open (21):** the status stays, because no page answered the entry's `Review:` line. The poly-pizza terms also forbid AI training and scraping, now noted.
+- **Unchanged (68):** no license, commercial or credit field changed.
+- **Not verified (17), each marked in its Notes:** sonniss-gdc, blender-ellie-poses, blender-human-base-meshes, nasadem, scan-the-world, orbit-loader, convology-xt, musopen, fracplanet, wwise (all 403), loc-free-to-use (service unavailable), and the Epic and Fab entries megascans-starter-content, stack-o-bot, game-animation-sample, city-sample, paragon-characters and metahuman. Fab put up a security check when opened in a browser, so nothing seen there was used. These need a person with a browser; as the oldest dates they come first in the next monthly batch.
+
 ## 2026-11-18 (re-verify the oldest readings, #94; backlog decisions)
 
 Re-read 68 licenses at their sources: the 53 entries last read on 2026-07-19/20 (#94) and the 15 others older than 90 days. Every quoted license line was still there, so no license, commercial or attribution field changed; each entry gained a dated "Re-read" Evidence line linking the page read, and `verified: 2026-11-18`. Pages that refuse scripts (itch.io, Ko-fi, MoCap Online) were read in a browser.

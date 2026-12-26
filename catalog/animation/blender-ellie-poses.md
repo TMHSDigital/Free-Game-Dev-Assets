@@ -27,6 +27,7 @@ Humanoid pose library from Blender Studio. The verified card on the [demo-files]
 - Direct zip (v2.0.0, Blender 4.0+): listed `url`. Version bumps change the filename; re-check the Asset Bundles card if the zip 404s.
 - License evidence lives on the demo-files listing, not inside the zip.
 - Attribution example: `Ellie Pose Library © Blender Studio — CC-BY`
+- Not verified on 2026-12-26: blender.org refused the request (403), so the license was not re-read and the date above stays 2026-08-24.
 
 ## Evidence
 
