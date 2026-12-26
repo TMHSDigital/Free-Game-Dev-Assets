@@ -11,7 +11,7 @@ formats: [OTF, TTF]
 tags: [aggregator, foundry]
 attribution_string: "See the license on the typeface's own GitHub or foundry page"
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -33,6 +33,7 @@ Curated gallery of open-source type (Work Sans, Inter, League Gothic, and others
 - Same page (2026-08-24): "Can I use these fonts for commercial projects? Often yes, but it depends"
 - Same page (2026-08-24): "Open Foundry is a display, not a distribution platform"
 - Same page (2026-08-24): "if Open Foundry displays incorrect licensing, the fonts original project page prevails"
+- Re-read [live page](https://open-foundry.com/about) (2026-12-26): "All featured fonts have an open-source licence such as SIL, MIT"; "Can I use these fonts for commercial projects? Often yes, but it depends"; "if Open Foundry displays incorrect licensing, the fonts original project page prevails"
 
 ## Related
 

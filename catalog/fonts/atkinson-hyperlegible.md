@@ -12,7 +12,7 @@ attribution_required: false
 formats: [OTF, TTF]
 tags: [low-vision]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -31,6 +31,8 @@ Braille Institute’s low-vision–first UI sans — maximized letter distinctio
 
 - Live `OFL.txt` (googlefonts/atkinson-hyperlegible, 2026-08-24): "This Font Software is licensed under the SIL Open Font License, Version 1.1."
 - Braille Institute `/freefont` (2026-08-24): page is script-heavy; commercial-use sentence from the prior check was not re-extracted as HTML on 2026-08-24. OFL file is the license evidence.
+- Re-read [OFL.txt](https://raw.githubusercontent.com/googlefonts/atkinson-hyperlegible/main/OFL.txt) (2026-12-26): "This Font Software is licensed under the SIL Open Font License, Version 1.1."
+- Re-read [live page](https://www.brailleinstitute.org/freefont/) (2026-12-26): "free for everyone—from personal use to all commercial applications"
 
 ## Related
 

@@ -12,7 +12,7 @@ attribution_required: false
 formats: [OTF, TTF, WOFF]
 tags: [variable-font]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -30,6 +30,7 @@ Adobe’s OFL UI/workhorse sans (static + variable). Broad Latin coverage for me
 
 - Live GitHub `adobe-fonts/source-sans`: “OFL-1.1 license”
 - Live `LICENSE.md` (2026-08-24): “licensed under the SIL Open Font License, Version 1.1.” Copyright 2010–2024 Adobe, Reserved Font Name “Source”.
+- Re-read [repository and its license](https://github.com/adobe-fonts/source-sans) (2026-12-26): "OFL-1.1 license"; "licensed under the SIL Open Font License, Version 1.1."
 
 ## Related
 

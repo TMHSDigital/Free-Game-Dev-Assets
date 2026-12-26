@@ -12,7 +12,7 @@ delivery: [npm-package]
 tags: [aggregator]
 attribution_string: "See the OFL.txt / LICENSE in the @fontsource/{family} package you installed"
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -33,6 +33,7 @@ NPM packaging of self-hostable open-source fonts (2000+ families). Closes the "G
 - Live GitHub README, Licensing (2026-08-24): "Most of the fonts in the collection use the SIL Open Font License, v1.1"
 - Same section (2026-08-24): "Some fonts use the Apache 2 license. The Ubuntu fonts use the Ubuntu Font License v1.0"
 - Live GitHub `LICENSE` (2026-08-24): "MIT License Copyright (c) 2024 Ayuhito"
+- Re-read [repository and its license](https://github.com/fontsource/fontsource) (2026-12-26): "Most of the fonts in the collection use the SIL Open Font License, v1.1"; "Some fonts use the Apache 2 license. The Ubuntu fonts use the Ubuntu Font License v1.0"; "MIT License Copyright (c) 2024 Ayuhito"
 
 ## Related
 
