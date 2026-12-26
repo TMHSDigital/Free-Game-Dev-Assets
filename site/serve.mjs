@@ -74,6 +74,8 @@ export function slashRedirect(root, urlPath) {
   const cut = raw.search(/[?#]/);
   const pathname = cut === -1 ? raw : raw.slice(0, cut);
   // "//host" would be a protocol-relative Location: never redirect it.
+  // Browsers read a backslash as a slash and drop tabs, so "/\host" is one too.
+  if (/[\\\x00-\x20]/.test(pathname)) return null;
   if (pathname.endsWith("/") || !pathname.startsWith("/") || pathname.startsWith("//")) return null;
   if (/\/index\.html$/i.test(pathname)) return null;
   const file = resolveRequest(root, pathname);

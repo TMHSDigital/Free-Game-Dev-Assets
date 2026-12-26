@@ -1980,6 +1980,9 @@ await section("local preview server", async () => {
     eq("serve: index.html itself does not redirect", slashRedirect(root, "/entry/a/index.html"), null);
     eq("serve: a missing path does not redirect", slashRedirect(root, "/nope"), null);
     eq("serve: a protocol-relative path never redirects", slashRedirect(root, "//entry/a"), null);
+    for (const url of ["/\\evil.example/../entry/a", "/\\/evil.example/../../entry/a", "/\t/evil.example/../../entry/a"]) {
+      eq(`serve: ${JSON.stringify(url)} never redirects to another host`, slashRedirect(root, url), null);
+    }
     // A link inside root that points outside it serves nothing (a junction
     // needs no privilege on Windows; elsewhere it is a plain dir symlink).
     const outside = nodeFs.mkdtempSync(nodePath.join(os.tmpdir(), "fgda-outside-"));
