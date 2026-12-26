@@ -12,7 +12,7 @@ attribution_required: false
 formats: [ldtk, JSON]
 tags: [2d, levels]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -31,6 +31,8 @@ status: active
 
 - Live [ldtk.io](https://ldtk.io) (2026-08-24): "LDtk can be used for free without any limitation."
 - Live GitHub `deepnight/ldtk` LICENSE (2026-08-24): "MIT License"
+- Re-read [live page](https://ldtk.io/) (2026-12-26): "LDtk can be used for free without any limitation."
+- Re-read [repository and its license](https://github.com/deepnight/ldtk) (2026-12-26): "MIT License"
 
 ## Related
 

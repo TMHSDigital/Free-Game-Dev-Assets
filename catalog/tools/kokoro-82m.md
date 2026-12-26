@@ -11,7 +11,7 @@ attribution_required: false
 formats: [ONNX]
 tags: [ai, tts, offline, local]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -29,6 +29,7 @@ Lightweight neural TTS. Hugging Face model card lists Apache-2.0 and calls the w
 
 - Live Hugging Face model card (2026-08-24): "License: apache-2.0"
 - Live README on the same card (2026-08-24): "With Apache-licensed weights"
+- Re-read [live page](https://huggingface.co/hexgrad/Kokoro-82M) (2026-12-26): "License: apache-2.0"; "With Apache-licensed weights"
 
 ## Related
 

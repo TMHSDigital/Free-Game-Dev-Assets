@@ -13,7 +13,7 @@ formats: []
 delivery: [godot-addon]
 tags: [cinematic]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -30,6 +30,7 @@ Godot 4 camera addon (Cinemachine-inspired) for target tracking, transitions, an
 
 - Live GitHub `LICENSE` (2026-08-24): "MIT License"
 - Same file (2026-08-24): "use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
+- Re-read [repository and its license](https://github.com/ramokz/phantom-camera) (2026-12-26): "MIT License"; "use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
 
 ## Related
 

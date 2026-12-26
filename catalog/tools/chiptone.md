@@ -13,7 +13,7 @@ formats: [WAV]
 delivery: [web-app]
 tags: [sfx, procedural, retro, chiptune, browser]
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -33,6 +33,7 @@ SFBGames HTML5 (plus Windows/Mac) sound-effect generator in the sfxr/Bfxr family
 
 - Live itch page, LICENCE (2026-08-24): "FREE to use for any purpose, commercial or otherwise, under the CC0 licence"
 - Same page, More information table (2026-08-24): Asset license "Creative Commons Zero v1.0 Universal"
+- Re-read [itch page](https://sfbgames.itch.io/chiptone) (2026-12-26): "FREE to use for any purpose, commercial or otherwise, under the CC0 licence"
 
 ## Related
 

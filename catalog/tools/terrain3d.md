@@ -13,7 +13,7 @@ formats: [EXR, R16, PNG]
 delivery: [godot-addon, gdextension]
 tags: [heightmap, gdextension]
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -33,6 +33,7 @@ Clipmap terrain system for Godot 4, built as a C++ GDExtension. This is the piec
 
 - `LICENSE.txt` in the repository, `main` branch (2026-08-24): "MIT License Copyright (c) 2023-2026 Cory Petkovsek, Roope Palmroos, and Contributors."
 - Same file (2026-08-24): "to deal in the Software without restriction"
+- Re-read [repository and its license](https://github.com/TokisanGames/Terrain3D) (2026-12-26): "MIT License Copyright (c) 2023-2026 Cory Petkovsek, Roope Palmroos, and Contributors."; "to deal in the Software without restriction"
 
 ## Related
 

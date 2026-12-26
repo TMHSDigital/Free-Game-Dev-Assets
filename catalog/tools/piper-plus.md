@@ -11,7 +11,7 @@ attribution_required: false
 formats: [model]
 tags: [ai, tts, offline, local]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -28,6 +28,8 @@ MIT fork of archived rhasspy/piper — local neural TTS (JA/EN/ZH/KO/ES/FR/PT/SV
 
 - Repo About + badge: **License: MIT**; README_EN (2026-08-24): “suitable for commercial and embedded use.”
 - Live `LICENSE.md` (dev) (2026-08-24): MIT License, Copyright Michael Hansen / ayutaz — use/modify/sell permitted.
+- Re-read [README_EN.md](https://raw.githubusercontent.com/ayutaz/piper-plus/dev/README_EN.md) (2026-12-26): "suitable for commercial and embedded use."
+- Re-read [repository and its license](https://github.com/ayutaz/piper-plus) (2026-12-26): "MIT License"
 
 ## Related
 

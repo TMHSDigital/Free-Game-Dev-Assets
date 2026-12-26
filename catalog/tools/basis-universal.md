@@ -12,7 +12,7 @@ attribution_required: false
 formats: [basis, ktx2]
 tags: [pipeline]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -27,6 +27,7 @@ Apache 2.0 GPU texture transcoder / supercompression (often paired with KTX2). S
 ## Evidence
 
 - Live GitHub `LICENSE` (2026-08-24): "Apache License Version 2.0, January 2004"
+- Re-read [repository and its license](https://github.com/BinomialLLC/basis_universal) (2026-12-26): "Apache License Version 2.0, January 2004"
 
 ## Related
 

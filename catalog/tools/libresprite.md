@@ -12,7 +12,7 @@ attribution_required: false
 formats: [ASE, PNG, GIF]
 tags: [editor]
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -32,6 +32,7 @@ Animated sprite editor forked from the last GPLv2 commit of Aseprite. This is th
 
 - Live GitHub description (2026-08-24): "Fork of the last GPLv2 commit of Aseprite"
 - Live `LICENSE.txt` (2026-08-24): "GNU GENERAL PUBLIC LICENSE Version 2, June 1991"
+- Re-read [repository and its license](https://github.com/LibreSprite/LibreSprite) (2026-12-26): "distributed under the GNU General Public License Version 2"; "GNU GENERAL PUBLIC LICENSE Version 2, June 1991"
 
 ## Related
 

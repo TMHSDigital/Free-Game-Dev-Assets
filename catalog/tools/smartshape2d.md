@@ -13,7 +13,7 @@ formats: []
 delivery: [godot-addon]
 tags: [2d]
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -34,6 +34,7 @@ Godot 4 addon for textured 2D polygons: place points, assign a shape material, g
 - Live `LICENSE` (2026-08-24): "MIT License Copyright (c) 2018 Robert Morse"
 - Same file (2026-08-24): "Permission is hereby granted, free of charge"
 - Live GitHub sidebar (2026-08-24): MIT license badge
+- Re-read [repository and its license](https://github.com/SirRamEsq/SmartShape2D) (2026-12-26): "MIT License Copyright (c) 2018 Robert Morse"; "Permission is hereby granted, free of charge"
 
 ## Related
 

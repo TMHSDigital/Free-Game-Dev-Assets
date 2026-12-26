@@ -12,7 +12,7 @@ attribution_required: false
 formats: [OBJ]
 tags: [retopo, remesh, quad]
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 maintenance: inactive
 ---
@@ -35,6 +35,7 @@ Interactive field-aligned remesher from Jakob / Tarini / Panozzo / Sorkine-Hornu
 
 - Live `LICENSE.txt` (2026-08-24): "Redistribution and use in source and binary forms, with or without modification, are permitted"
 - Same file (2026-08-24): "Neither the name of the copyright holder nor the names of its contributors may be used to endorse"
+- Re-read [repository and its license](https://github.com/wjakob/instant-meshes) (2026-12-26): "Redistribution and use in source and binary forms, with or without modification, are permitted"; "Neither the name of the copyright holder nor the names of its contributors may be used to endorse"
 
 ## Related
 

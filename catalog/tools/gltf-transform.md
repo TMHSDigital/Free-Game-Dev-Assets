@@ -13,7 +13,7 @@ formats: [JavaScript]
 delivery: [cli]
 tags: [gltf]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -28,6 +28,7 @@ MIT CLI/API for validating, compressing, and optimizing glTF/GLB (textures, mesh
 ## Evidence
 
 - Live GitHub `LICENSE.md` (2026-08-24): "The MIT License (MIT) Copyright (c) 2024 Don McCurdy"
+- Re-read [repository and its license](https://github.com/donmccurdy/glTF-Transform) (2026-12-26): "The MIT License (MIT) Copyright (c) 2024 Don McCurdy"
 
 ## Related
 

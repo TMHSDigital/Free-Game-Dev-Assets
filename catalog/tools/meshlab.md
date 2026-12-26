@@ -11,7 +11,7 @@ attribution_required: false
 formats: [OBJ, PLY, glTF, 3MF]
 tags: [cleanup]
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -32,6 +32,8 @@ ISTI-CNR Visual Computing Lab editor for triangle meshes: cleanup, hole fill, si
 - Live GitHub `LICENSE.txt` (2026-08-24): "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007"
 - Live GitHub SPDX (2026-08-24): "GPL-3.0"
 - Live homepage (2026-08-24): "the open source system for processing and editing 3D triangular meshes" (not a license name)
+- Re-read [live page](https://www.meshlab.net/) (2026-12-26): "MeshLab sources are distributed under the GPL 3.0 Licensing Scheme"
+- Re-read [repository and its license](https://github.com/cnr-isti-vclab/meshlab) (2026-12-26): "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007"
 
 ## Related
 

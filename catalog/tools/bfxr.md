@@ -13,7 +13,7 @@ formats: [WAV]
 delivery: [web-app]
 tags: [sfx, procedural, retro, browser, chiptune]
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -33,6 +33,8 @@ increpare's browser sfxr descendant (current app is Bfxr2 in JavaScript). More p
 - Live GitHub `LICENSE` (2026-08-24): "MIT License Copyright (c) 2021 Stephen Lavelle"
 - Same file (2026-08-24): "Permission is hereby granted, free of charge"
 - Live homepage About (2026-08-24): "Bfxr is an open-source tool based on drpetter's sfxr" (no output license)
+- Re-read [repository and its license](https://github.com/increpare/bfxr2) (2026-12-26): "MIT License Copyright (c) 2021 Stephen Lavelle"
+- Re-read [live page](https://www.bfxr.net/) (2026-12-26): "Permission is hereby granted, free of charge"
 
 ## Related
 

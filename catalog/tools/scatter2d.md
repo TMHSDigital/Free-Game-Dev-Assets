@@ -13,7 +13,7 @@ formats: []
 delivery: [godot-addon]
 tags: [2d, scatter]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -29,6 +29,7 @@ Godot 4 MIT 2D scatter addon (HungryProton fork by Alessandro Rasulo) — shapes
 ## Evidence
 
 - Live `LICENSE.md` (v4) (2026-08-24): MIT-style grant (“Permission is hereby granted… sell copies”) — HungryProton + Alessandro Rasulo.
+- Re-read [repository and its license](https://github.com/alex9978/scatter2d) (2026-12-26): "Permission is hereby granted… sell copies"
 
 ## Related
 

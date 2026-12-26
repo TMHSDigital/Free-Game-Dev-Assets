@@ -12,7 +12,7 @@ attribution_required: false
 formats: [KRA, PNG, TIFF, PSD, EXR]
 tags: [texture-work, dcc, raster, texturing]
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -34,6 +34,8 @@ Free, cross-platform raster painting application built for illustration, concept
 - Live FAQ, "Can I use Krita commercially?" (2026-08-24): "What you create with Krita is your sole property."
 - Same section (2026-08-24): "Krita's GPL license applies to Krita's source code."
 - `COPYING` in the KDE repository (2026-08-24): "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007"
+- Re-read [FAQ](https://docs.krita.org/en/KritaFAQ.html) (2026-12-26): "What you create with Krita is your sole property."
+- Re-read [repository and its license](https://github.com/KDE/krita) (2026-12-26): "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007"
 
 ## Related
 

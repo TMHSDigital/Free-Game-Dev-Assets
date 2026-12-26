@@ -12,7 +12,7 @@ attribution_required: false
 formats: [FBX, glTF, OBJ, DAE]
 tags: [importer]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -28,6 +28,7 @@ BSD-3-Clause multi-format 3D importer/converter for pipeline glue (FBX→glTF, e
 ## Evidence
 
 - Live LICENSE (2026-08-24): "Redistribution and use of this software in source and binary forms, with or without modification, are permitted"
+- Re-read [repository and its license](https://github.com/assimp/assimp) (2026-12-26): "Redistribution and use of this software in source and binary forms, with or without modification, are permitted"
 
 ## Related
 

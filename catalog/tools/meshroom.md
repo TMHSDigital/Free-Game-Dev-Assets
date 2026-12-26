@@ -11,7 +11,7 @@ attribution_required: false
 formats: [OBJ, ABC, EXR, SFMdata]
 tags: [alicevision]
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -32,6 +32,8 @@ Node-based photogrammetry GUI on the AliceVision library. You point it at a phot
 - Live Meshroom `COPYING.md` (2026-08-24): "Meshroom is licensed under the MPL2 license"
 - Live AliceVision `COPYING.md` (2026-08-24): "AliceVision is licensed under the MPL2 license"
 - Live Meshroom `COPYING.md` (2026-08-24): Qt/PySide6 "Distributed under the LGPL V3 license"
+- Re-read [repository and its license](https://github.com/alicevision/Meshroom) (2026-12-26): "Meshroom is licensed under the MPL2 license"; "Distributed under the LGPL V3 license"
+- Re-read [repository and its license](https://github.com/alicevision/AliceVision) (2026-12-26): "AliceVision is licensed under the MPL2 license"
 
 ## Related
 

@@ -12,7 +12,7 @@ attribution_required: false
 formats: [glTF, BBMODEL]
 tags: [low-poly, editor]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -31,6 +31,7 @@ Lightweight low-poly modeling / UV / animation editor. Ideal companion to Kenney
 - Live homepage (2026-08-24): "free to use for any type of project, forever, no strings attached"
 - Same page (2026-08-24): "open source under the GPL license"
 - Live GitHub SPDX (2026-08-24): "GPL-3.0"
+- Re-read [live page](https://blockbench.net/) (2026-12-26): "free to use for any type of project, forever, no strings attached"; "open source under the GPL license"
 
 ## Related
 

@@ -12,7 +12,7 @@ formats: [WAV]
 delivery: [web-app]
 tags: [sfx, procedural, retro, browser, chiptune]
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -32,6 +32,7 @@ Browser port of DrPetter's sfxr, the 8-bit sound effect generator. Press a categ
 
 - `UNLICENSE` in the repository (2026-08-24): "free and unencumbered software released into the public domain"
 - Same file (2026-08-24): "for any purpose, commercial or non-commercial, and by any means"
+- Re-read [repository and its license](https://github.com/chr15m/jsfxr) (2026-12-26): "free and unencumbered software released into the public domain"; "for any purpose, commercial or non-commercial, and by any means"
 
 ## Related
 

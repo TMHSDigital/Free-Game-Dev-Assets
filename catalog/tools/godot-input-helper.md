@@ -13,7 +13,7 @@ formats: []
 delivery: [godot-addon]
 tags: [gamepad]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -30,6 +30,7 @@ Lightweight Godot input utility by Nathan Hoad: device swap detection, prompt he
 
 - Live GitHub `LICENSE` (2026-08-24): "MIT License"
 - Same file (2026-08-24): "use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
+- Re-read [repository and its license](https://github.com/nathanhoad/godot_input_helper) (2026-12-26): "MIT License"; "use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
 
 ## Related
 

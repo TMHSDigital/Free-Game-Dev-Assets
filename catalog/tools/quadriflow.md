@@ -12,7 +12,7 @@ attribution_required: false
 formats: [OBJ]
 tags: [retopo, remesh, quad]
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 maintenance: inactive
 ---
@@ -34,6 +34,7 @@ Huang / Zhou / Niessner / Shewchuk / Guibas quadrangulation (SIGGRAPH 2018). Sam
 - Live `LICENSE.txt` (2026-08-24): "Redistribution and use in source and binary forms, with or without modification, are permitted"
 - Live README Licenses (2026-08-24): "QuadriFlow is released under MIT License" (contradicts `LICENSE.txt`; not used as the catalog license)
 - Live README (2026-08-24): enable `BUILD_FREE_LICENSE` to avoid Eigen LGPL Sparse Cholesky
+- Re-read [repository and its license](https://github.com/hjwdzh/QuadriFlow) (2026-12-26): "Redistribution and use in source and binary forms, with or without modification, are permitted"
 
 ## Related
 

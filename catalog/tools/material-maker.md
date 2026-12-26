@@ -12,7 +12,7 @@ attribution_required: false
 formats: [PNG, mm]
 tags: [pbr]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -31,6 +31,7 @@ Node-based procedural PBR / texture authoring. FOSS alternative pathway to Subst
 - Live GitHub `LICENSE.md` (2026-08-24): "MIT License"
 - Same file (2026-08-24): "use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
 - Live homepage (2026-08-24): "The open source procedural materials authoring tool"
+- Re-read [repository and its license](https://github.com/RodZill4/material-maker) (2026-12-26): "MIT License"; "use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
 
 ## Related
 

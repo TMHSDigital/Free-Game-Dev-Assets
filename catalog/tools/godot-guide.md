@@ -13,7 +13,7 @@ formats: []
 delivery: [godot-addon]
 tags: [steam-deck]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -31,6 +31,7 @@ Godot Unified Input Detection Engine. Structured input mapping and remapping for
 
 - Live GitHub `LICENSE.md` (2026-08-24): "use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
 - GitHub repo license metadata (2026-08-24): "MIT License" (`spdx_id: MIT`)
+- Re-read [repository and its license](https://github.com/godotneers/G.U.I.D.E) (2026-12-26): "use, copy, modify, merge, publish, distribute, sublicense, and/or sell"; "MIT License"
 
 ## Related
 

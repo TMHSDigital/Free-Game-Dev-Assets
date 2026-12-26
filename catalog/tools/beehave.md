@@ -13,7 +13,7 @@ formats: []
 delivery: [godot-addon]
 tags: [behavior-tree, ai]
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -33,6 +33,7 @@ Behavior tree addon for Godot 4 that gives enemy and NPC logic a visible structu
 
 - `LICENSE` in the repository, `godot-4.x` branch (2026-08-24): "MIT License Copyright (c) 2023 bitbrain"
 - Same file (2026-08-24): "to deal in the Software without restriction"
+- Re-read [repository and its license](https://github.com/bitbrain/beehave) (2026-12-26): "MIT License Copyright (c) 2023 bitbrain"; "to deal in the Software without restriction"
 
 ## Related
 

@@ -12,7 +12,7 @@ attribution_required: false
 formats: [pxo, PNG]
 tags: [editor]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -30,6 +30,7 @@ Open-source pixel art and animation editor with tileset-oriented features. MIT. 
 
 - Live itch page (2026-08-24): "licensed under the MIT license"
 - Live GitHub `LICENSE` (2026-08-24): "MIT License"
+- Re-read [itch page](https://orama-interactive.itch.io/pixelorama) (2026-12-26): "licensed under the MIT license"; "MIT License"
 
 ## Related
 

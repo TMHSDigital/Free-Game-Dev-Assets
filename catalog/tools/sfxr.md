@@ -12,7 +12,7 @@ attribution_required: false
 formats: [WAV]
 tags: [sfx, procedural, retro, chiptune]
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -30,6 +30,7 @@ DrPetter's original 2007 Ludum Dare sound-effect generator (win32 zip + SDL tarb
 
 - Live project page (2026-08-24): "I've put it under the MIT free software license"
 - Same page (2026-08-24): "you're free to use it for anything you please"
+- Re-read [live page](https://www.drpetter.se/project_sfxr.html) (2026-12-26): "I've put it under the MIT free software license"; "you're free to use it for anything you please"
 
 ## Related
 

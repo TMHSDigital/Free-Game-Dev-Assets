@@ -13,7 +13,7 @@ formats: []
 delivery: [godot-addon]
 tags: [branching-dialogue]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -32,6 +32,7 @@ Visual dialogue and timeline editor for Godot. Useful for in-game notifications,
 - Live GitHub `LICENSE` (2026-08-24): "MIT License"
 - Same file (2026-08-24): "use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
 - Live README (2026-08-24): "This project is licensed under the terms of the MIT license"
+- Re-read [repository and its license](https://github.com/dialogic-godot/dialogic) (2026-12-26): "MIT License"; "use, copy, modify, merge, publish, distribute, sublicense, and/or sell"; "This project is licensed under the terms of the MIT license"
 
 ## Related
 

@@ -13,7 +13,7 @@ formats: []
 delivery: [godot-addon, gdextension]
 tags: [behavior-tree, ai, gdextension]
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -33,6 +33,7 @@ Behavior trees plus hierarchical state machines for Godot 4, shipped as a GDExte
 
 - `LICENSE.md` in the repository, `master` branch (2026-08-24): "Copyright (c) 2023-2025 Serhii Snitsaruk and the LimboAI contributors."
 - Same file (2026-08-24): "to deal in the Software without restriction"
+- Re-read [repository and its license](https://github.com/limbonaut/limboai) (2026-12-26): "Copyright (c) 2023-2025 Serhii Snitsaruk and the LimboAI contributors."; "to deal in the Software without restriction"
 
 ## Related
 

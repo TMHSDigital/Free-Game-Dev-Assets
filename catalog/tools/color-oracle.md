@@ -12,7 +12,7 @@ formats: []
 delivery: [desktop-app]
 tags: [colorblind]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -29,6 +29,8 @@ Free full-screen colorblindness simulator (Windows/Mac/Linux) for deuteranopia/p
 
 - colororacle.org: “Color Oracle is open source, available on GitHub…” (homepage returned 406 on 2026-08-24)
 - Live `LICENSE.txt` (color-oracle-java) (2026-08-24): **The MIT License (MIT)** — use/modify/sell permitted.
+- Re-read [live page](https://colororacle.org/) (2026-12-26): "Color Oracle is open source, available on GitHub"
+- Re-read [repository and its license](https://github.com/nvkelso/color-oracle-java) (2026-12-26): "Permission is hereby granted, free of charge"
 
 ## Related
 

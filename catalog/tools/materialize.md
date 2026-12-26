@@ -11,7 +11,7 @@ attribution_required: false
 formats: [PNG, TGA]
 tags: [pbr, baker]
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -32,6 +32,7 @@ Standalone Bounding Box Software tool that builds a PBR set from a photo: height
 
 - Live homepage, Open Source (2026-08-24): "Materialize is open source under the GNU GPL v3"
 - Live GitHub `LICENSE` (2026-08-24): "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007"
+- Re-read [repository and its license](https://github.com/BoundingBoxSoftware/Materialize) (2026-12-26): "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007"
 
 ## Related
 
