@@ -3,7 +3,7 @@
 | ID | Name | License | Commercial | Status |
 | --- | --- | --- | --- | --- |
 | [cmu-mocap](cmu-mocap.md) | CMU MoCap Database | custom | yes | active |
-| [truebones-zoo](truebones-zoo.md) | Truebones ZOO | custom | yes | needs-review |
+| [truebones-zoo](truebones-zoo.md) | Truebones ZOO | custom | yes | deprecated |
 | [accad-mocap](accad-mocap.md) | ACCAD Open Motion | CC-BY-3.0 | yes | active |
 | [kaykit-character-animations](kaykit-character-animations.md) | KayKit Character Animations | CC0 | yes | active |
 | [quaternius-universal-animation-library](quaternius-universal-animation-library.md) | Quaternius UAL | CC0 | yes | active |

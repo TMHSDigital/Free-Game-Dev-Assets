@@ -12,7 +12,7 @@ One markdown file per source under a category folder. To add one, run `npm run n
 | Fonts | 25 | [`fonts/`](fonts/) | OFL / commercial-ok type |
 | Environment | 20 | [`environment/`](environment/) | HDRI, terrain, geodata |
 | Shaders & VFX | 20 | [`shaders-vfx/`](shaders-vfx/) | Shaders, particle textures, FX |
-| Animation | 18 | [`animation/`](animation/) | MoCap, character clips |
+| Animation | 17 | [`animation/`](animation/) | MoCap, character clips |
 | Video | 20 | [`video/`](video/) | Stock footage, archival clips |
 
 ## Pick by the job

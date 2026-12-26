@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-26",
   "thumbs": {
     "3dmodelscc0-city": {
       "source": "https://3dmodelscc0.itch.io/city-environment-pack",
@@ -101,12 +101,12 @@
       "license": "CC0"
     },
     "barnabe-wild-lowpoly-rigged": {
-      "source": "https://barnabe-wild.itch.io/low-poly-rigged-character",
-      "image": "https://img.itch.zone/aW1nLzI0Nzk2MzkwLnBuZw==/original/kmBK0X.png",
-      "fetched": "2026-10-23",
-      "hash": "a1ca4628998dacf7",
+      "source": "https://barnabe-wild.itch.io/low-poly-rigged-characters",
+      "image": "https://img.itch.zone/aW1nLzMyMjk4MDk5LnBuZw==/original/Ld64Yr.png",
+      "fetched": "2026-12-26",
+      "hash": "567d34be239c7cbc",
       "width": 640,
-      "height": 506,
+      "height": 476,
       "license": "CC0"
     },
     "bigsoundbank": {

@@ -12,7 +12,7 @@ formats: [SVG, PNG]
 tags: [svg]
 camera_perspective: 2d_flat
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -34,6 +34,7 @@ Large SVG clipart library (FAQ: 180,000+ files) that the site places under CC0 1
 - Live FAQ (2026-08-24): "Creative Commons Zero 1.0 Public Domain License"
 - Live FAQ (2026-08-24): "there is no need to cite Openclipart"
 - Live FAQ (2026-08-24): `pd_issue` "when there is a doubt on the provenance or the licensing"
+- Re-read [FAQ](https://openclipart.org/faq) (2026-12-26): "Yes — unlimited commercial and other uses are allowed."; "No citation required under CC0; referencing artists is appreciated."; "Artists release works under Creative Commons Zero / public domain."; "pd_issue means license/provenance needs human review."
 
 ## Related
 

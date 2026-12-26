@@ -2,10 +2,10 @@
 
 <p align="center"><strong>Free assets and tools for games you plan to sell, with every license read at its source, quoted and dated.</strong></p>
 
-<p align="center"><a href="https://tmhsdigital.github.io/Free-Game-Dev-Assets/"><strong>Browse 494 sources</strong></a> &nbsp;|&nbsp; <a href="#whats-inside">Categories</a> &nbsp;|&nbsp; <a href="#use-the-data">Use the data</a> &nbsp;|&nbsp; <a href="#add-a-source">Add a source</a></p>
+<p align="center"><a href="https://tmhsdigital.github.io/Free-Game-Dev-Assets/"><strong>Browse 493 sources</strong></a> &nbsp;|&nbsp; <a href="#whats-inside">Categories</a> &nbsp;|&nbsp; <a href="#use-the-data">Use the data</a> &nbsp;|&nbsp; <a href="#add-a-source">Add a source</a></p>
 
 <p align="center">
-  <a href="https://tmhsdigital.github.io/Free-Game-Dev-Assets/"><img alt="Number of sources" src="https://img.shields.io/badge/sources-494-17713f?style=flat-square&amp;labelColor=2c2e33"></a>
+  <a href="https://tmhsdigital.github.io/Free-Game-Dev-Assets/"><img alt="Number of sources" src="https://img.shields.io/badge/sources-493-17713f?style=flat-square&amp;labelColor=2c2e33"></a>
   <a href="https://github.com/TMHSDigital/Free-Game-Dev-Assets/actions/workflows/pages.yml"><img alt="Checks and site build" src="https://img.shields.io/github/actions/workflow/status/TMHSDigital/Free-Game-Dev-Assets/pages.yml?branch=main&amp;style=flat-square&amp;label=checks%20and%20site&amp;labelColor=2c2e33"></a>
   <a href="https://github.com/TMHSDigital/Free-Game-Dev-Assets/releases/latest"><img alt="Latest data release" src="https://img.shields.io/github/v/release/TMHSDigital/Free-Game-Dev-Assets?style=flat-square&amp;label=data%20release&amp;labelColor=2c2e33&amp;color=5c5f66"></a>
   <a href="LICENSE"><img alt="Catalog data: CC0 1.0" src="https://img.shields.io/badge/catalog%20data-CC0--1.0-5c5f66?style=flat-square&amp;labelColor=2c2e33"></a>
@@ -29,7 +29,7 @@ Plenty of lists tell you something is free. This one tells you what the license 
 | [**2D**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/2d/) | 81 | Sprites, tilesets, UI and HUD, icons, palettes ([files](catalog/2d/)) |
 | [**Audio**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/audio/) | 47 | Sound effects, music, foley, impulse responses ([files](catalog/audio/)) |
 | [**Characters**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/characters/) | 31 | Rigged packs, generators, modular humanoids ([files](catalog/characters/)) |
-| [**Animation**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/animation/) | 18 | Motion capture and character clips ([files](catalog/animation/)) |
+| [**Animation**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/animation/) | 17 | Motion capture and character clips ([files](catalog/animation/)) |
 | [**Environment**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/environment/) | 20 | HDRIs, terrain, geodata ([files](catalog/environment/)) |
 | [**Shaders & VFX**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/shaders-vfx/) | 20 | Shaders, particles and effects ([files](catalog/shaders-vfx/)) |
 | [**Fonts**](https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/fonts/) | 25 | Typefaces you can ship in a game, including CJK ([files](catalog/fonts/)) |

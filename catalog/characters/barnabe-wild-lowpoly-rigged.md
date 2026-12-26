@@ -1,7 +1,7 @@
 ---
 id: barnabe-wild-lowpoly-rigged
 name: Barnabe Wild Low-poly Rigged Character
-url: https://barnabe-wild.itch.io/low-poly-rigged-character
+url: https://barnabe-wild.itch.io/low-poly-rigged-characters
 publisher: Barnabe Wild
 category: characters
 subcategories: [rigged]
@@ -12,7 +12,7 @@ attribution_required: false
 formats: [Blend, FBX]
 tags: [low-poly, psx, itch]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -29,6 +29,8 @@ Single CC0 low-poly humanoid with IK helpers and an editable texture — quick P
 ## Evidence
 
 - itch page metadata (2026-08-24): Asset license "Creative Commons Zero v1.0 Universal"
+- Re-read [itch page](https://barnabe-wild.itch.io/low-poly-rigged-characters) (2026-12-26): "Creative Commons Zero v1.0 Universal"
+- The old address ending in `low-poly-rigged-character` (2026-12-26) redirects to this page
 
 ## Related
 
