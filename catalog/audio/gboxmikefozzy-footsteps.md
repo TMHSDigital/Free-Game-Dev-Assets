@@ -12,7 +12,7 @@ attribution_required: false
 formats: [OGG]
 tags: [field-recording]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -29,6 +29,7 @@ Small CC0 footstep set recorded in a subway and cleaned in Audacity. Handy start
 ## Evidence
 
 - Live OGA page (2026-08-24): license badge: **CC0**; Copyright/Attribution Notice: “None at all, use freely :)”
+- Re-read [live page](https://opengameart.org/content/footsteps-0) (2026-12-26): "None at all, use freely :)"; "CC0"
 
 ## Related
 

@@ -12,7 +12,7 @@ attribution_required: false
 formats: [FBX, glTF]
 tags: [low-poly]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -30,6 +30,7 @@ CC0 humanoid clips for KayKit characters (also retargetable onto other humanoids
 
 - Live itch page (2026-08-24): "Free for personal and commercial use, no attribution required."
 - Same page (2026-08-24): "(CC0 Licensed)"
+- Re-read [itch page](https://kaylousberg.itch.io/kaykit-character-animations) (2026-12-26): "Free for personal and commercial use, no attribution required."; "(CC0 Licensed)"
 
 ## Related
 

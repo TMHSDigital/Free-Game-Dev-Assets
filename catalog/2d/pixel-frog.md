@@ -12,7 +12,7 @@ formats: [PNG]
 tags: [itch, modular]
 camera_perspective: side_scroller
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -35,6 +35,8 @@ Modular pixel packs for 2D platformers and tiny RTS-style games (Pixel Adventure
 - Treasure Hunters and Kings and Pigs itch metadata (2026-08-24): Asset license "Creative Commons Zero v1.0 Universal"
 - Tiny Swords live page (2026-08-24): "personal and commercial projects, modifying the assets as needed"
 - Same page (2026-08-24): "You may not redistribute, resell, or repackage the assets"
+- Re-read [itch page](https://pixelfrog-assets.itch.io/pixel-adventure-1) (2026-12-26): "released under a Creative Commons Zero (CC0) license"; "even for commercial purposes. Attribution is not required"
+- Re-read [itch page](https://pixelfrog-assets.itch.io/tiny-swords) (2026-12-26): "personal and commercial projects, modifying the assets as needed"; "You may not redistribute, resell, or repackage the assets"
 
 ## Related
 

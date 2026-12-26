@@ -12,7 +12,7 @@ attribution_required: false
 formats: [WAV, MP3]
 tags: [field-recording]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -30,6 +30,7 @@ status: active
 
 - Live [licenses.html](https://bigsoundbank.com/licenses.html) (2026-08-24): "Creative Commons CC0 1.0 Universal"
 - Same page (2026-08-24): "including for commercial purposes. Without any restrictions"
+- Re-read [license page](https://bigsoundbank.com/licenses.html) (2026-12-26): "Creative Commons CC0 1.0 Universal"; "including for commercial purposes. Without any restrictions"
 
 ## Related
 

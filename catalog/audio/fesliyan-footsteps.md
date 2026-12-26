@@ -12,7 +12,7 @@ attribution_required: false
 formats: [MP3]
 tags: [sfx]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -30,6 +30,7 @@ Royalty-free footstep SFX category from Fesliyan. Free downloads for use in proj
 
 - Live [sound-effects-policy](https://www.fesliyanstudios.com/sound-effects-policy) (2026-08-24): proper usage includes “video games”; crediting optional; modify OK; no repost as standalone library.
 - Same page (2026-08-24): "video games, dj and other similar projects or contexts"
+- Re-read [live page](https://www.fesliyanstudios.com/sound-effects-policy) (2026-12-26): "video games, dj and other similar projects or contexts"; "we do not allow them to be used in other sound libraries"; "Crediting is very helpful to me, and I appreciate it very much, but it is optional."
 
 ## Related
 

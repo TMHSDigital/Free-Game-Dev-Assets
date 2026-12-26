@@ -13,7 +13,7 @@ formats: [SVG, WOFF, WOFF2]
 tags: [svg]
 camera_perspective: 2d_flat
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -30,6 +30,7 @@ status: active
 
 - Live site (2026-08-24): "MIT, docs CC BY 3.0"
 - Live GitHub `LICENSE` (2026-08-24): "The MIT License (MIT) Copyright (c) 2019-2024 The Bootstrap Authors"
+- Re-read [repository and its license](https://github.com/twbs/icons) (2026-12-26): "The MIT License (MIT) Copyright (c) 2019-2024 The Bootstrap Authors"
 
 ## Related
 

@@ -13,7 +13,7 @@ attribution_string: "GEBCO Compilation Group. Users must acknowledge the source 
 formats: [netCDF, GeoTIFF, ASCII]
 tags: [ocean, terrain, 15-arc-second]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -30,6 +30,7 @@ Global ocean + land terrain model (~15″). Best free bathymetry source for unde
 ## Evidence
 
 - Live [Terms of use](https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use) (2026-08-24): “The GEBCO Grid is placed in the public domain and may be used free of charge… Commercially exploit The GEBCO Grid… Users must: Acknowledge the source…”
+- Re-read [terms page](https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use) (2026-12-26): "The GEBCO Grid is placed in the public domain and may be used free of charge… Commercially exploit The GEBCO Grid… Users must: Acknowledge the source…"
 
 ## Related
 

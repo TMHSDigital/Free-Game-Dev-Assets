@@ -13,7 +13,7 @@ attribution_required: false
 formats: [FBX, OBJ, glTF, Blend]
 tags: [low-poly, atlas, animation]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -32,6 +32,7 @@ CC0 character and modular environment packs. Models share a single 1024x1024 gra
 
 - Live pack page [KayKit Adventurers](https://kaylousberg.itch.io/kaykit-adventurers) (2026-08-24): "Free for personal and commercial use, no attribution required."
 - Same page (2026-08-24): "(CC0 Licensed)"
+- Re-read [itch page](https://kaylousberg.itch.io/kaykit-adventurers) (2026-12-26): "Free for personal and commercial use, no attribution required."; "(CC0 Licensed)"
 
 ## Related
 

@@ -13,7 +13,7 @@ attribution_string: "Contains modified Copernicus Sentinel data / ESA WorldCover
 formats: [GeoTIFF]
 tags: [sentinel]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -29,6 +29,7 @@ status: active
 ## Evidence
 
 - Live data-access License (2026-08-24): “provided free of charge, without restriction of use… Creative Commons Attribution 4.0 International License.”
+- Re-read [live page](https://esa-worldcover.org/en/data-access) (2026-12-26): "provided free of charge, without restriction of use… Creative Commons Attribution 4.0 International License."
 
 ## Related
 

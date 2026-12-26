@@ -13,7 +13,7 @@ formats: [PNG, WAV]
 tags: [itch, audio]
 camera_perspective: side_scroller
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -32,6 +32,7 @@ Free all-in-one 16-bit platformer kit: animated player and enemies, items, props
 ## Evidence
 
 - Live itch "More information" table (2026-08-24): Asset license "Creative Commons Zero v1.0 Universal"
+- Re-read [itch page](https://ansimuz.itch.io/sunny-land-pixel-game-art) (2026-12-26): "Creative Commons Zero v1.0 Universal"
 
 ## Related
 

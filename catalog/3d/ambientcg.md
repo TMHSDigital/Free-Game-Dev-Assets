@@ -12,7 +12,7 @@ attribution_required: false
 formats: [PNG, EXR, SBSAR]
 tags: [pbr, seamless, concrete, metal, brick]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -28,6 +28,7 @@ status: active
 ## Evidence
 
 - Live homepage (2026-08-24): "released under the Creative Commons CC0 license, making them free to use without attribution - even in commercial circumstances"
+- Re-read [live page](https://ambientcg.com/) (2026-12-26): "released under the Creative Commons CC0 license, making them free to use without attribution - even in commercial circumstances"
 
 ## Related
 

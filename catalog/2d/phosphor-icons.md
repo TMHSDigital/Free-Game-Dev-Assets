@@ -14,7 +14,7 @@ tags: [svg]
 grid_dimensions: 16x16
 camera_perspective: 2d_flat
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -34,6 +34,8 @@ MIT vector icon family with six weights (thin through fill and duotone). Designe
 - Live GitHub `phosphor-icons/core` LICENSE (2026-08-24): "MIT License"
 - Same file (2026-08-24): "use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
 - Live homepage README (2026-08-24): "MIT © Phosphor Icons"
+- Re-read [repository and its license](https://github.com/phosphor-icons/core) (2026-12-26): "MIT License"
+- Re-read [repository and its license](https://github.com/phosphor-icons/homepage) (2026-12-26): "MIT © Phosphor Icons"
 
 ## Related
 

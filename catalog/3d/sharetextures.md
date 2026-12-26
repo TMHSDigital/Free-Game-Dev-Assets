@@ -11,7 +11,7 @@ attribution_required: false
 formats: [PNG, glTF]
 tags: [pbr, metal, models]
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -33,6 +33,8 @@ Free PBR textures and some 3D models, marketed as CC0. The live license page cal
 - Same page (2026-08-24): "personal and commercial projects, without the need for permission or attribution"
 - Same page (2026-08-24): "No asset redistribution on other websites"
 - Live `/p/terms` (2026-08-24): "provided under the Creative Commons CC0 1.0 Universal Public Domain Dedication"
+- Re-read [license page](https://www.sharetextures.com/p/license) (2026-12-26): "licensed under the Custom CC0 (Creative Commons Zero) license with specific restrictions"; "personal and commercial projects, without the need for permission or attribution"; "No asset redistribution on other websites"
+- Re-read [terms page](https://www.sharetextures.com/p/terms) (2026-12-26): "provided under the Creative Commons CC0 1.0 Universal Public Domain Dedication"
 
 ## Related
 

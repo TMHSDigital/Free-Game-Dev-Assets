@@ -13,7 +13,7 @@ attribution_string: "Open Motion Project by ACCAD/The Ohio State University is l
 formats: [BVH, C3D, FBX, AMC]
 tags: [academic, locomotion]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -31,6 +31,7 @@ Ohio State ACCAD free mocap samples (walk/run/gestures/dance/breakdance, etc.) i
 
 - Live page footer (2026-08-24): "Open Motion Project by ACCAD/The Ohio State University is licensed under a Creative Commons Attribution 3.0 Unported License."
 - CC BY 3.0 deed: share/adapt “for any purpose, even commercially” with attribution.
+- Re-read [live page](https://accad.osu.edu/research/motion-lab/mocap-system-and-data) (2026-12-26): "Open Motion Project by ACCAD/The Ohio State University is licensed under a Creative Commons Attribution 3.0 Unported License."
 
 ## Related
 

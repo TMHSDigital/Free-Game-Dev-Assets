@@ -12,7 +12,7 @@ attribution_required: false
 formats: [OGG]
 tags: [ui]
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -32,6 +32,7 @@ status: active
 
 - Live asset page (2026-08-24): License field reads "Creative Commons CC0", linking creativecommons.org/publicdomain/zero/1.0/
 - Same page (2026-08-24): Files count 85, Category Audio
+- Re-read [live page](https://kenney.nl/assets/music-jingles) (2026-12-26): "CC0 License"; "85 assets"
 
 ## Related
 

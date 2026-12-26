@@ -11,7 +11,7 @@ attribution_required: false
 formats: [FBX, BVH]
 tags: [ai]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -30,6 +30,7 @@ Markerless video to skeleton (Vision 3.0) inside Rokoko Create, plus text-to-mot
 
 - Live Create FAQ (2026-08-24): “Can I use the generated motion data commercially? Yes, all generated data with text-to-motion and with video-to-motion can be used commercially.”
 - Live Vision page (2026-08-24): Starter $0 — “Record & export mocap”, “Export to .FBX”, “Vision AI video processing: 30s/month”.
+- Re-read [live page](https://create.rokoko.com/) (2026-12-26): "Can I use the generated motion data commercially? Yes, all generated data with text-to-motion and with video-to-motion can be used commercially."
 
 ## Related
 

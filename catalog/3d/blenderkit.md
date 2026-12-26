@@ -10,7 +10,7 @@ attribution_required: false
 formats: [Blend, glTF, HDR]
 tags: [blender, marketplace, models]
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -32,6 +32,7 @@ In-Blender (and now Godot/Maya/Rhino) asset library, formerly BlenderKit. Live s
 - Live Licenses (2026-08-24): "Blendkit (formerly BlenderKit) only has 2 available licenses"
 - Same page (2026-08-24): "Everything you download is available for commercial use"
 - Same page (2026-08-24): "doesn't allow for re-sale of the asset in the same form"
+- Re-read [license page](https://www.blendkit.com/docs/licenses/) (2026-12-26): "Blendkit (formerly BlenderKit) only has 2 available licenses"; "Everything you download is available for commercial use"
 
 ## Related
 

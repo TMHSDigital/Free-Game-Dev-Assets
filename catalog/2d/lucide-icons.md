@@ -14,7 +14,7 @@ formats: [SVG]
 tags: [svg]
 camera_perspective: 2d_flat
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -33,6 +33,8 @@ status: active
 
 - Live [lucide.dev/license](https://lucide.dev/license) (2026-08-24): "ISC License"
 - Same page (2026-08-24): "distribute this software for any purpose with or without fee"
+- Re-read [live page](https://lucide.dev/) (2026-12-26): "ISC License"
+- Re-read [license page](https://lucide.dev/license) (2026-12-26): "distribute this software for any purpose with or without fee"
 
 ## Related
 

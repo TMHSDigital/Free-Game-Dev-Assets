@@ -12,7 +12,7 @@ attribution_required: false
 formats: [GeoTIFF, netCDF]
 tags: [15-arc-second]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -28,6 +28,7 @@ NOAA global relief model integrating topo + bathy (15″ / 30″ / 60″; ice-su
 ## Evidence
 
 - NCEI metadata Constraints (2026-08-24): “produced by NOAA and are not subject to copyright protection in the United States. NOAA waives … rights … through Creative Commons Zero 1.0” (SPDX CC0-1.0).
+- Re-read [live page](https://data.noaa.gov/metaview/page?xml=NOAA/NESDIS/NGDC/MGG/DEM/iso/xml/etopo_2022.xml&view=getDataView) (2026-12-26): "NOAA waives any potential copyright and related rights in these data worldwide through the Creative Commons Zero 1.0 Universal Public Domain Dedication (CC0-1.0)."
 
 ## Related
 

@@ -14,7 +14,7 @@ formats: [glTF]
 delivery: [godot-project]
 tags: [godot]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 maintenance: inactive
 ---
@@ -35,6 +35,7 @@ Open mannequin mesh plus a third-person controller sample for Godot. Good placeh
 - Root `LICENSE` (2026-08-24): dual license — source MIT; art assets CC-BY-4.0 with attribution to GDQuest and contributors.
 - README restates the same split.
 - Live LICENSE (2026-08-24): "Art assets (images, audio files) are CC-By 4.0"
+- Re-read [repository and its license](https://github.com/gdquest-demos/godot-3d-mannequin) (2026-12-26): "Art assets (images, audio files) are CC-By 4.0"
 
 ## Related
 

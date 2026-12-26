@@ -13,7 +13,7 @@ formats: [PNG]
 tags: [pixel, platformer, spritesheet]
 camera_perspective: side_scroller
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -30,6 +30,7 @@ CC0 2D animated enemy pack (Skeleton, Mushroom, Goblin, Flying Eye) with idle/wa
 
 - Live itch page (2026-08-24): “can be used in commercial and non-commercial projects… License: CC0 (Creative Commons Zero).”
 - Same page (2026-08-24): Asset license "Creative Commons Zero v1.0 Universal"
+- Re-read [itch page](https://luizmelo.itch.io/monsters-creatures-fantasy) (2026-12-26): "can be used in commercial and non-commercial projects… License: CC0 (Creative Commons Zero)."
 
 ## Related
 

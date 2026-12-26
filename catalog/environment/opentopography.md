@@ -11,7 +11,7 @@ formats: [GeoTIFF, LAS, LAZ]
 tags: [terrain]
 attribution_string: "Cite the dataset landing page plus OpenTopography (see opentopography.org/citations)"
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -32,6 +32,7 @@ NSF-backed portal for lidar point clouds and DEMs (US, global SRTM-class, countr
 - Live Citations (2026-08-24): "fully and freely available for both non-commercial and commercial uses"
 - Same page (2026-08-24): "Certain datasets may have open data licenses (e.g., Creative Common CC BY 4.0)"
 - Same page (2026-08-24): "you must cite the use of OpenTopography data"
+- Re-read [live page](https://opentopography.org/citations) (2026-12-26): "fully and freely available for both non-commercial and commercial uses"; "Certain datasets may have open data licenses (e.g., Creative Common CC BY 4.0)"; "you must cite the use of OpenTopography data"
 
 ## Related
 

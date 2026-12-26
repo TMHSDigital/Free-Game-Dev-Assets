@@ -13,7 +13,7 @@ formats: [PNG]
 tags: [pixel, platformer]
 camera_perspective: side_scroller
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -31,6 +31,7 @@ CC0 2D animated boss/enemy wizard (idle/move/attack/hit/death). Quick boss kit f
 
 - Live itch page (2026-08-24): “used freely and commercially — CC0(creative commons zero).”
 - Same page (2026-08-24): Asset license "Creative Commons Zero v1.0 Universal"
+- Re-read [itch page](https://luizmelo.itch.io/evil-wizard) (2026-12-26): "used freely and commercially — CC0(creative commons zero)."
 
 ## Related
 

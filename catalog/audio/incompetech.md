@@ -14,7 +14,7 @@ attribution_string: "{title} Kevin MacLeod (incompetech.com) Licensed under Crea
 formats: [MP3, WAV]
 tags: [loops]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2026-12-26
 status: active
 ---
 
@@ -34,6 +34,7 @@ Large library of tracks by Kevin MacLeod under CC BY 4.0. Commercial use includi
 
 - Live [Music FAQ](https://incompetech.com/music/royalty-free/faq.html) (2026-08-24): "Licensed under Creative Commons: By Attribution 4.0"
 - Same page (2026-08-24): "Video Games — Most commonly, credits are placed on a Credits screen"
+- Re-read [FAQ](https://incompetech.com/music/royalty-free/faq.html) (2026-12-26): "Licensed under Creative Commons: By Attribution 4.0"
 
 ## Related
 
