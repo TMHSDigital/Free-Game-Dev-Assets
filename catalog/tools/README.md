@@ -95,14 +95,14 @@ desktop, [sim-daltonism](sim-daltonism.md) is a live lens on macOS and iOS,
 | [laigter](laigter.md) | Laigter | GPL-3.0-or-later | active |
 | [sprytile](sprytile.md) | Sprytile | MIT | active |
 | [dragonbones](dragonbones.md) | DragonBones runtimes | MIT | needs-review |
-| [rive](rive.md) | Rive | custom | needs-review |
+| [rive](rive.md) | Rive | custom | active |
 | [cascadeur](cascadeur.md) | Cascadeur | custom | needs-review |
 | [freemocap](freemocap.md) | FreeMoCap | AGPL-3.0-only | active |
 | [armorpaint](armorpaint.md) | ArmorPaint | Zlib | active |
 | [gdevelop](gdevelop.md) | GDevelop | MIT | active |
 | [defold](defold.md) | Defold | custom | active |
 | [tic-80](tic-80.md) | TIC-80 | MIT | active |
-| [renpy](renpy.md) | Ren'Py | custom | needs-review |
+| [renpy](renpy.md) | Ren'Py | custom | active |
 | [ultimate-doom-builder](ultimate-doom-builder.md) | Ultimate Doom Builder | GPL-3.0-only | active |
 | [slade](slade.md) | SLADE | GPL-2.0-only | active |
 

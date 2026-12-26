@@ -12,8 +12,8 @@ formats: [PNG, JSON, tmx]
 tags: [16x16, autotile, top-down, rpg-maker, godot, ai-generated]
 grid_dimensions: 16x16
 added: 2026-11-21
-verified: 2026-11-21
-status: needs-review
+verified: 2026-12-26
+status: active
 limits: "The art may not be resold or redistributed as an asset pack"
 ---
 
@@ -27,7 +27,6 @@ A free sampler of the Verdant pixel art tileset series from the studio Core Syst
 - Made with AI: the page states it in its own words (quoted in Evidence), and the itch.io AI disclosure on the page reads "AI Assisted, Code, Graphics"
 - Engines: the page says importers for RPG Maker MZ, Tiled and Godot ship in the download, "and each was run by the engine it targets"
 - This entry covers the free sampler only. The publisher sells the full tilesets as paid packs and as one paid Verdant Library on the same itch.io account; those are not covered here
-- Review: a maintainer reading of the publisher's own terms (commercial use, no credit, no resale or redistribution of the art itself) on the live page.
 
 ## Evidence
 
@@ -35,3 +34,4 @@ A free sampler of the Verdant pixel art tileset series from the studio Core Syst
 - Same page (2026-11-21): "You may not resell or redistribute the art itself."
 - Same page (2026-11-21): "every tile is drawn by a procedural generator written for this series, and that generator's code was written with AI assistance."
 - Same page (2026-11-21): "878 tiles at 16x16, one complete autotile set and its grounds from each of 16 paid packs."
+- Re-read [itch page](https://csaf.itch.io/verdant-00-sample) (2026-12-26): "Free, and commercial use is permitted in unlimited projects including paid games, with no attribution required."; "In short: ship it inside your game, not as a rival download."; "every tile is drawn pixel by pixel by a procedural generator whose code was written with AI, with no image model"

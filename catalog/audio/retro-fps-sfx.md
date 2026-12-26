@@ -10,8 +10,8 @@ attribution_required: false
 formats: [WAV, OGG]
 tags: [retro, fps, shooter, game-sfx]
 added: 2026-11-19
-verified: 2026-11-24
-status: needs-review
+verified: 2026-12-26
+status: active
 publisher: Assetsmith
 limits: "No reselling or redistributing the raw sound files, on their own or as an asset pack / sound library"
 ---
@@ -28,7 +28,7 @@ Eleven free retro first-person-shooter sound effects on their own download page:
 - Size: 11 sounds, a little under the dozen suggested in review.
 - Upsell: the page links the paid full Retro FPS SFX pack (235 sounds) on itch.io. It is not covered by this entry.
 - Source: the publisher submitted this source in PR #315 and said so. The license quote was re-read on the live sampler page on 2026-11-24.
-- Review: read CREDITS.txt in the download and confirm the license matches the page.
+- The LICENSE.txt and CREDITS.txt in the zip match the page (read 2026-12-26): CREDITS.txt lists each Freesound source by ID as CC0 1.0 and says crediting them is optional
 
 ## Evidence
 
@@ -36,3 +36,6 @@ Eleven free retro first-person-shooter sound effects on their own download page:
 - Same page (2026-11-24): "11 free, game-ready retro first-person-shooter sound effects (WAV 44.1 kHz 16-bit mono + OGG Vorbis), plus a Godot 4 demo project with one button per sound."
 - Same page (2026-11-24): "11 of 235 sounds (4.7%)."
 - Same page (2026-11-24): "Ten of the eleven sounds are edits of CC0 Freesound recordings (IDs in CREDITS.txt in the zip)" and "No AI audio generator was used" and "An AI assistant helped write the build script and this text."
+- Re-read [sampler page](https://crtforge.pages.dev/retro-fps-sfx-sampler/) (2026-12-26): "Use these sounds in unlimited commercial and non-commercial games and edit them freely. No credit required."
+- `LICENSE.txt` in the zip (2026-12-26): "No credit required (appreciated)."
+- `CREDITS.txt` in the zip (2026-12-26): "Credit is not required."; "No AI-generated audio."

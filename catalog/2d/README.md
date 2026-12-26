@@ -124,10 +124,10 @@ two carry obligations the rest do not.
 | [loc-free-to-use](loc-free-to-use.md) | Library of Congress Free to Use and Reuse | unknown | unknown | needs-review |
 | [unsplash](unsplash.md) | Unsplash | custom | yes | active |
 | [openmoji](openmoji.md) | OpenMoji | CC-BY-SA-4.0 | yes | active |
-| [twemoji](twemoji.md) | Twemoji | CC-BY-4.0 | yes | needs-review |
+| [twemoji](twemoji.md) | Twemoji | CC-BY-4.0 | yes | active |
 | [noto-emoji](noto-emoji.md) | Noto Emoji | SIL OFL | yes | active |
 | [freedoom](freedoom.md) | Freedoom | BSD-3-Clause | yes | active |
-| [csaf-verdant-00-tileset-sampler](csaf-verdant-00-tileset-sampler.md) | CSAF Verdant 00 Tileset Sampler | custom | yes | needs-review |
+| [csaf-verdant-00-tileset-sampler](csaf-verdant-00-tileset-sampler.md) | CSAF Verdant 00 Tileset Sampler | custom | yes | active |
 | [honeyfield-free-cozy-farm-pixel-starter](honeyfield-free-cozy-farm-pixel-starter.md) | Honeyfield Free Cozy Farm Pixel Starter | CC0 | yes | needs-review |
 | [honeyfield-free-cozy-nature-sample](honeyfield-free-cozy-nature-sample.md) | Honeyfield Free Cozy Nature Sample | CC0 | yes | needs-review |
 | [honeyfield-free-market-festival-sample](honeyfield-free-market-festival-sample.md) | Honeyfield Free Market & Festival Sample | CC0 | yes | needs-review |
