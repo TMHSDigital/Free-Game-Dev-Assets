@@ -149,5 +149,6 @@ than pack-wide. Triangle counts are geometry and survive re-hosting; file sizes 
 | [grab3d](grab3d.md) | Grab3D | CC0 | yes | needs-review |
 | [cosindra-free-3d-objects](cosindra-free-3d-objects.md) | Cosindra Free 3D Objects | custom | yes | needs-review |
 | [lowbit-lab-free-psx-starter-pack](lowbit-lab-free-psx-starter-pack.md) | Lowbit Lab Free PSX Starter Pack | CC0 | yes | needs-review |
+| [csaf-free-low-poly-weapons-sampler](csaf-free-low-poly-weapons-sampler.md) | CSAF Free Low Poly Weapons Sampler | custom | yes | needs-review |
 
 \* Fab Standard vs Epic Content License — verify per asset; Fab/Epic license pages unreachable this harden pass. Poly Haven models are under [`environment/poly-haven`](../environment/poly-haven.md) (CC0).
