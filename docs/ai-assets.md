@@ -52,6 +52,7 @@ the same set.
 - [Chirpdeck Pixel Pairs](../catalog/2d/chirpdeck-pixel-pairs.md)
 - [Cosindra Free 3D Objects](../catalog/3d/cosindra-free-3d-objects.md)
 - [CSAF Cloud and Rail 00 Airship Sprite Sampler](../catalog/2d/csaf-cloud-and-rail-00-airship-sampler.md)
+- [CSAF Free Low Poly Weapons Sampler](../catalog/3d/csaf-free-low-poly-weapons-sampler.md)
 - [CSAF Godot 4 Shader and VFX Sampler](../catalog/shaders-vfx/csaf-godot-4-shader-and-vfx-sampler.md)
 - [CSAF Hearthlight 00 Cozy Sound Effects Sampler](../catalog/audio/csaf-hearthlight-00-cozy-sfx-sampler.md)
 - [CSAF Overture Free Game Music Sampler](../catalog/audio/csaf-overture-free-game-music-sampler.md)
