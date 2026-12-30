@@ -70,6 +70,7 @@ you sell or redistribute the IR files as a standalone product.
 | [sfxmint](sfxmint.md) | SFXMint | CC0 | yes | active |
 | [yetiancai-cozy-ui-sfx-lite](yetiancai-cozy-ui-sfx-lite.md) | Cozy UI SFX Free Lite (yetiancai) | custom | yes | needs-review |
 | [game-starter-sfx](game-starter-sfx.md) | Game Starter SFX (Wood Between Studio) | custom | yes | needs-review |
+| [wbs-godot-sfx-starter](wbs-godot-sfx-starter.md) | WBS Game SFX Starter for Godot 4 (Wood Between Studio) | CC-BY-4.0 | yes | needs-review |
 | [mutopia](mutopia.md) | Mutopia Project | varies | yes | per-item |
 | [csaf-hearthlight-00-cozy-sfx-sampler](csaf-hearthlight-00-cozy-sfx-sampler.md) | CSAF Hearthlight 00 Cozy Sound Effects Sampler | custom | yes | needs-review |
 | [csaf-overture-free-game-music-sampler](csaf-overture-free-game-music-sampler.md) | CSAF Overture Free Game Music Sampler | custom | yes | needs-review |
