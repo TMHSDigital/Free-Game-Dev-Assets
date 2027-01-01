@@ -13,7 +13,7 @@ attribution_required: false
 formats: [PNG, SBSAR]
 tags: [pbr, seamless, substance]
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2027-01-01
 status: active
 ---
 
@@ -33,6 +33,7 @@ CC0 4K seamless PBR sets; many include SBSAR sources for parameter tweaks. Compl
 - Live [Terms of Use](https://www.texturecan.com/terms/) (2026-08-24): "Creative Commons CC0 1.0 Universe License"
 - Same page (2026-08-24): "including commercial use"
 - Same page (2026-08-24): "No credit or attribution is required while using the textures."
+- Re-read [terms page](https://www.texturecan.com/terms/) (2027-01-01): "All textures can be used for any purposes, including commercial use."; "No credit or attribution is required while using the textures."
 
 ## Related
 
