@@ -12,7 +12,7 @@ attribution_required: false
 formats: [FBX, glTF]
 tags: [low-poly, enemies]
 added: 2026-08-25
-verified: 2026-08-25
+verified: 2027-01-01
 status: active
 ---
 
@@ -31,6 +31,7 @@ Four stylized low-poly skeletons (two more on the paid extra tier), rigged and a
 - Live itch page (2026-08-25): "Free for personal and commercial use"
 - Same page (2026-08-25): "(CC0 Licensed)"
 - Same page (2026-08-25): "suitable for all ranges of games"
+- Re-read [itch page](https://kaylousberg.itch.io/kaykit-skeletons) (2027-01-01): "Free for personal and commercial use, no attribution required."; "(CC0 Licensed)"
 
 ## Related
 

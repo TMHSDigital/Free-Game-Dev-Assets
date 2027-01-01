@@ -12,7 +12,7 @@ attribution_required: false
 formats: [OBJ, FBX, glTF]
 tags: [restaurant, food]
 added: 2026-08-25
-verified: 2026-08-25
+verified: 2027-01-01
 status: active
 ---
 
@@ -31,6 +31,7 @@ status: active
 ## Evidence
 
 - Live itch page (2026-08-25): "Free for personal and commercial use, no attribution required. (CC0 Licensed)"
+- Re-read [itch page](https://kaylousberg.itch.io/restaurant-bits) (2027-01-01): "Free for personal and commercial use, no attribution required."; "(CC0 Licensed)"
 
 ## Related
 

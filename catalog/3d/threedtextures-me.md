@@ -11,7 +11,7 @@ attribution_required: false
 formats: [PNG, SBSAR]
 tags: [pbr, seamless, concrete, metal, brick]
 added: 2026-08-24
-verified: 2026-08-24
+verified: 2027-01-01
 status: active
 ---
 
@@ -32,6 +32,7 @@ Seamless PBR materials aimed at Blender, Unreal, Unity, and Godot. The F.A.Q. / 
 - Live about / Textures License (2026-08-24): "these textures no longer belong to me. They belong to the public"
 - Same page (2026-08-24): "You can use the textures for any purpose, including commercial"
 - Same page (2026-08-24): "You do not need to give credit"
+- Re-read [about page](https://3dtextures.me/about/) (2027-01-01): "All textures on this site are licensed as CC0."; "You can use the textures for any purpose, including commercial."
 
 ## Related
 

@@ -13,7 +13,7 @@ formats: [PNG]
 tags: [gamepad, keyboard, hud]
 camera_perspective: 2d_flat
 added: 2026-07-19
-verified: 2026-08-24
+verified: 2027-01-01
 status: active
 ---
 
@@ -31,6 +31,7 @@ Keyboard and gamepad prompt icon sets from Those Awesome Guys (Nicolae Berbece /
 
 - Live [prompts page](https://thoseawesomeguys.com/prompts/) (2026-08-24): "public domain license under Creative Commons 0 (CC0)"
 - Same page (2026-08-24): "completely free to use in any personal or commercial project"
+- Re-read [prompts page](https://thoseawesomeguys.com/prompts/) (2027-01-01): "All the assets are in the public domain license under Creative Commons 0 (CC0)"; "completely free to use in any personal or commercial project"
 
 ## Related
 

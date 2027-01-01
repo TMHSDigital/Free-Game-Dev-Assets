@@ -12,7 +12,7 @@ attribution_required: false
 formats: [OBJ, FBX, glTF]
 tags: [low-poly]
 added: 2026-08-25
-verified: 2026-08-25
+verified: 2027-01-01
 status: active
 ---
 
@@ -32,6 +32,7 @@ status: active
 
 - Live itch page (2026-08-25): "Free for personal and commercial use, no attribution required. (CC0 Licensed)"
 - Same page (2026-08-25): FREE tier "completely free to use in any project of your choosing (yes, also commercially)"
+- Re-read [itch page](https://kaylousberg.itch.io/block-bits) (2027-01-01): "Free for personal and commercial use, no attribution required."; "(CC0 Licensed)"
 
 ## Related
 
