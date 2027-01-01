@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26",
+  "generated": "2027-01-01",
   "thumbs": {
     "3dmodelscc0-city": {
       "source": "https://3dmodelscc0.itch.io/city-environment-pack",
@@ -937,6 +937,15 @@
       "height": 360,
       "license": "public-domain"
     },
+    "nasa-svs": {
+      "source": "https://svs.gsfc.nasa.gov",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/a000000/a003900/a003912/ecco2_and_grid_crop1.jpg?w=320&h=180&fit=clip",
+      "fetched": "2027-01-01",
+      "hash": "4a5469738ac61e48",
+      "width": 320,
+      "height": 180,
+      "license": "public-domain"
+    },
     "nasadem": {
       "source": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001",
       "image": "https://earthdata.nasa.gov/s3fs-public/2024-09/earthdata-default-4-th.jpg?VersionId=sTLhNnXuuAKMpL_J3.N4HsBXKSQJQhVN",
@@ -1304,6 +1313,15 @@
       "hash": "a6fbbf791392b56f",
       "width": 508,
       "height": 254,
+      "license": "CC0"
+    },
+    "sfxmint": {
+      "source": "https://sfxmint.com/",
+      "image": "https://sfxmint.com/og.png",
+      "fetched": "2027-01-01",
+      "hash": "260e2056402173e8",
+      "width": 640,
+      "height": 336,
       "license": "CC0"
     },
     "subspaceaudio-5-chiptunes": {
